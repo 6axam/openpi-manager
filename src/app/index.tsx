@@ -95,7 +95,7 @@ function DeviceRow({ device, index, count }: { device: Device; index: number; co
           {device.name}
         </Text>
         <Text numberOfLines={1} style={{ color: t.textMuted, fontSize: 13, marginTop: 3 }}>
-          {status === 'error' && error ? error : `${device.lastModel?.replace(/ Model .*/, '') ?? 'Linux'} · ${device.host}`}
+          {status === 'error' && error ? error : `${device.lastModel?.replace(/ Model .*| Rev [\d.]+$/, '') ?? 'Linux'} · ${device.host}`}
         </Text>
       </View>
       <View style={{ alignItems: 'flex-end', gap: 4 }}>

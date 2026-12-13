@@ -169,7 +169,6 @@ export default function Dashboard() {
           <Pill led={online ? t.primary : status === 'connecting' ? t.warning : t.danger} label={online ? 'Online' : status === 'connecting' ? 'Connecting' : 'Offline'} />
           {m && <Pill icon="time-outline" label={`up ${formatDuration(m.uptimeSec)}`} />}
           {m?.ips[0] && <Pill icon="globe-outline" label={m.ips[0]} />}
-          {device.demo && <Pill icon="flask-outline" label="Simulated" />}
         </Row>
 
         {loadError ? <ErrorBanner error={loadError ?? connError} onRetry={refresh} /> : null}

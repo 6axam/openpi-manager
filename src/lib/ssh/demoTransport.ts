@@ -82,6 +82,21 @@ function buildFs(): Map<string, FsNode> {
   return fs;
 }
 
+export interface DemoProfile {
+  hostname: string;
+  model: string;
+  baseTemp: number;
+}
+
+/** Simulated boards for the demo fleet (see app/demo-fleet.tsx). */
+export const DEMO_PROFILES: Record<string, DemoProfile> = {
+  demo: { hostname: 'demo-pi', model: 'Raspberry Pi 5 Model B Rev 1.0', baseTemp: 48 },
+  'demo-ha': { hostname: 'homelab', model: 'Raspberry Pi 5 Model B Rev 1.0', baseTemp: 52 },
+  'demo-dns': { hostname: 'pihole', model: 'Raspberry Pi 4 Model B Rev 1.5', baseTemp: 44 },
+  'demo-cam': { hostname: 'birdcam', model: 'Raspberry Pi Zero 2 W Rev 1.0', baseTemp: 41 },
+  'demo-desk': { hostname: 'desk-400', model: 'Raspberry Pi 400 Rev 1.1', baseTemp: 39 },
+};
+
 interface DemoService {
   name: string;
   description: string;
@@ -178,7 +193,9 @@ export class DemoTransport implements Transport {
     root: '0 4 * * 0 /usr/bin/apt-get update -qq\n',
   };
 
-  constructor() {
+  constructor(private readonly profile: DemoProfile = DEMO_PROFILES.demo) {
+    this.hostname = profile.hostname;
+    this.temp = profile.baseTemp;
     [4, 17, 22, 23, 24, 25, 27].forEach((p) => (this.gpio[p] = { mode: 'ip', level: 0, pull: 'pd' }));
     this.gpio[18] = { mode: 'op', level: 1, pull: 'pn' };
   }
@@ -225,7 +242,7 @@ export class DemoTransport implements Transport {
         return [
           [
             `hostname=${this.hostname}`,
-            'model=Raspberry Pi 5 Model B Rev 1.0',
+            `model=${this.profile.model}`,
             'os=Debian GNU/Linux 12 (bookworm)',
             'kernel=6.6.51+rpt-rpi-2712',
             'arch=aarch64',

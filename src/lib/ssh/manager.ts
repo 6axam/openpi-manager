@@ -4,7 +4,7 @@ import { secrets } from '../store/secrets';
 import type { Device } from '../types';
 import { useAppStore } from '../store/appStore';
 import { Connection } from './connection';
-import { DemoTransport } from './demoTransport';
+import { DEMO_PROFILES, DemoTransport } from './demoTransport';
 import { confirm } from '../../components/dialogs';
 import { HostKeyInfo, hostKeys, NativeTransport } from './nativeTransport';
 import type { Credentials } from './transport';
@@ -39,7 +39,7 @@ export async function credentialsFor(device: Device): Promise<Credentials> {
 }
 
 function buildConnection(device: Device, creds: Credentials | null): Connection {
-  const transport = device.demo ? new DemoTransport() : new NativeTransport(creds!);
+  const transport = device.demo ? new DemoTransport(DEMO_PROFILES[device.id] ?? DEMO_PROFILES.demo) : new NativeTransport(creds!);
   return new Connection(transport, async () => {
     if (!device.sudoWithPassword) return null;
     return secrets.getDevicePassword(device.id);

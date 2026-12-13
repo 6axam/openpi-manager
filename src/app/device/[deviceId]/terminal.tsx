@@ -1,7 +1,7 @@
 import * as Clipboard from 'expo-clipboard';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { Text } from '../../../components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -85,6 +85,58 @@ export default function TerminalScreen() {
     shell.current?.write(data).catch(() => setState('closed'));
   }, []);
 
+  // ---- keyboard capture -------------------------------------------------
+  // A hidden native input owns the soft keyboard. It disables predictive text
+  // (Android "visible password" variation, like Termux), which avoids the
+  // duplicated characters IME composition causes inside xterm's textarea.
+  // The input always holds a one-character sentinel so backspace is observable.
+  const SENTINEL = ' ';
+  const input = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const [inputValue, setInputValue] = useState(SENTINEL);
+  const focusInput = useCallback(() => {
+    input.current?.blur();
+    setTimeout(() => input.current?.focus(), 30);
+  }, []);
+  const sendTyped = useCallback(
+    (text: string) => {
+      let data = text;
+      if (modsRef.current.ctrl) data = applyCtrl(data.slice(0, 1)) + data.slice(1);
+      if (modsRef.current.alt) data = `\x1b${data}`;
+      if (modsRef.current.ctrl || modsRef.current.alt) setMods({ ctrl: false, alt: false });
+      send(data.replace(/\n/g, '\r'));
+    },
+    [send]
+  );
+  // Diff against what the field held last time: robust to fast input and to
+  // keyboards that replace whole words (autocorrect, swipe typing).
+  const lastText = useRef(SENTINEL);
+  const onInputChange = useCallback(
+    (text: string) => {
+      const prev = lastText.current;
+      let common = 0;
+      while (common < prev.length && common < text.length && prev[common] === text[common]) common++;
+      const removed = prev.length - common;
+      const added = text.slice(common);
+      if (removed > 0) send('\x7f'.repeat(removed));
+      if (added) sendTyped(added);
+      if (text.length === 0) {
+        // Backspaced past the sentinel: restore it so the next backspace is seen too.
+        lastText.current = SENTINEL;
+        setInputValue(SENTINEL);
+        return;
+      }
+      lastText.current = text;
+      setInputValue(text);
+    },
+    [send, sendTyped]
+  );
+  const onInputSubmit = useCallback(() => {
+    send('\r');
+    lastText.current = SENTINEL;
+    setInputValue(SENTINEL);
+  }, [send]);
+
+
   const resizeRemote = useCallback(() => {
     const { cols, rows } = size.current;
     // Leading space keeps it out of bash history.
@@ -135,6 +187,10 @@ export default function TerminalScreen() {
     } catch {
       return;
     }
+    if (msg.type === 'tap') {
+      focusInput();
+      return;
+    }
     if (msg.type === 'ready') {
       size.current = { cols: msg.cols ?? 80, rows: msg.rows ?? 24 };
       setReady(true);
@@ -153,7 +209,7 @@ export default function TerminalScreen() {
     haptic();
     if (k.mod) {
       setMods((m) => ({ ...m, [k.mod!]: !m[k.mod!] }));
-      web.current?.injectJavaScript('window.termFocus(); true;');
+      focusInput();
       return;
     }
     let seq = k.seq ?? '';
@@ -220,6 +276,23 @@ export default function TerminalScreen() {
           textInteractionEnabled={false}
           javaScriptEnabled
         />
+        <TextInput
+          ref={input}
+          value={inputValue}
+          onChangeText={onInputChange}
+          onSubmitEditing={onInputSubmit}
+          submitBehavior="submit"
+          autoCorrect={false}
+          autoCapitalize="none"
+          autoComplete="off"
+          spellCheck={false}
+          contextMenuHidden
+          importantForAutofill="no"
+          keyboardType={Platform.OS === 'android' ? 'visible-password' : 'ascii-capable'}
+          caretHidden
+          style={styles.hiddenInput}
+          accessibilityLabel="Terminal input"
+        />
         {state === 'closed' && (
           <View style={styles.overlay}>
             <Text style={{ color: '#e6edf3', marginBottom: 12 }}>Session closed</Text>
@@ -250,5 +323,6 @@ const styles = StyleSheet.create({
   bar: { backgroundColor: '#161b22', paddingTop: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#30363d' },
   key: { minWidth: 42, height: 36, paddingHorizontal: 10, borderRadius: 8, backgroundColor: '#21262d', alignItems: 'center', justifyContent: 'center' },
   keyText: { color: '#e6edf3', fontSize: 14, fontWeight: '600' },
+  hiddenInput: { position: 'absolute', left: 0, bottom: 0, width: 2, height: 2, opacity: 0.01, color: 'transparent' },
   overlay: { ...StyleSheet.absoluteFill, backgroundColor: '#0d1117cc', alignItems: 'center', justifyContent: 'center' },
 });

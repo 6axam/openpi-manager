@@ -33,10 +33,30 @@ const bridge = `
     post({ type: 'resize', cols: term.cols, rows: term.rows });
   };
   window.addEventListener('resize', doFit);
-  term.onData(function (data) { post({ type: 'data', data: data }); });
+  // Typing is captured natively by the app (a hidden input without predictive
+  // text) because Android keyboards' composition events duplicate characters
+  // in xterm's textarea. xterm only renders; we never let its textarea own focus.
+  var ta = term.textarea;
+  if (ta) {
+    ta.setAttribute('readonly', 'readonly');
+    ta.setAttribute('inputmode', 'none');
+    ta.addEventListener('focus', function () { ta.blur(); });
+  }
+  // Forward only xterm's automatic replies to terminal queries (device
+  // attributes, cursor position, status, OSC/DCS). Anything typed is ignored
+  // here: the app's native input already sent it, and Android IME composition
+  // makes xterm emit duplicated text.
+  var REPLY = /^\x1b(\[[?>=]?[\d;]*[cRnt]|\][\s\S]*|P[\s\S]*)$/;
+  term.onData(function (data) {
+    if (REPLY.test(data)) post({ type: 'data', data: data });
+  });
+  var downY = 0, moved = false;
+  document.addEventListener('touchstart', function (e) { downY = e.touches[0].clientY; moved = false; }, { passive: true });
+  document.addEventListener('touchmove', function (e) { if (Math.abs(e.touches[0].clientY - downY) > 8) moved = true; }, { passive: true });
+  document.addEventListener('touchend', function () { if (!moved) post({ type: 'tap' }); }, { passive: true });
   window.termWrite = function (data) { term.write(data); };
   window.termClear = function () { term.clear(); };
-  window.termFocus = function () { term.focus(); };
+  window.termFocus = function () { post({ type: 'tap' }); };
   window.termSetFontSize = function (size) { term.options.fontSize = size; doFit(); };
   window.termSetTheme = function (theme) { term.options.theme = theme; };
   setTimeout(function () { doFit(); post({ type: 'ready', cols: term.cols, rows: term.rows }); }, 50);

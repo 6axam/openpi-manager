@@ -57,6 +57,8 @@ interface AppState {
   removeDevice(id: string): Promise<void>;
   markSeen(id: string, model?: string): void;
   addDemoDevice(): void;
+  /** Several simulated boards (screenshots, trying the fleet view). */
+  addDemoFleet(): void;
   moveDevice(id: string, dir: -1 | 1): void;
 
   addKey(k: Omit<SshKey, 'id' | 'createdAt'>, privateKey: string, passphrase?: string): Promise<SshKey>;
@@ -107,6 +109,16 @@ export const useAppStore = create<AppState>()(
       addDemoDevice() {
         if (get().devices.some((d) => d.id === DEMO_DEVICE.id)) return;
         set({ devices: [...get().devices, { ...DEMO_DEVICE, createdAt: Date.now() }] });
+      },
+      addDemoFleet() {
+        const fleet: Device[] = [
+          { ...DEMO_DEVICE, id: 'demo-ha', name: 'Home Lab', host: 'homelab.local', color: '#22B35E', lastModel: 'Raspberry Pi 5 Model B Rev 1.0' },
+          { ...DEMO_DEVICE, id: 'demo-dns', name: 'Pi-hole', host: 'pihole.local', color: '#2F81F7', lastModel: 'Raspberry Pi 4 Model B Rev 1.5' },
+          { ...DEMO_DEVICE, id: 'demo-cam', name: 'Bird Cam', host: 'birdcam.local', color: '#D29922', lastModel: 'Raspberry Pi Zero 2 W Rev 1.0' },
+          { ...DEMO_DEVICE, id: 'demo-desk', name: 'Desk 400', host: 'desk-400.local', color: '#A371F7', lastModel: 'Raspberry Pi 400 Rev 1.1' },
+        ].map((d) => ({ ...d, createdAt: Date.now(), lastSeenAt: Date.now() }));
+        const existing = new Set(get().devices.map((d) => d.id));
+        set({ devices: [...get().devices, ...fleet.filter((d) => !existing.has(d.id))] });
       },
       moveDevice(id, dir) {
         const list = [...get().devices];
