@@ -20,7 +20,8 @@ export function parseListing(dir: string, out: string): FileEntry[] {
     const parts = line.split('\t');
     if (parts.length < 7) continue;
     const [y, Y, size, mtime, mode, owner, ...rest] = parts;
-    const [name, linkTarget] = rest.join('\t').split('\t->\t');
+    // "name\t->\ttarget" — the trailing tab may be trimmed away on the last line.
+    const [name, linkTarget] = rest.join('\t').split(/\t->(?:\t|$)/);
     if (!name) continue;
     const type = y === 'd' ? 'dir' : y === 'f' ? 'file' : y === 'l' ? 'link' : 'other';
     entries.push({

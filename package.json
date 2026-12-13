@@ -35,8 +35,10 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/react": "~19.3.0",
     "patch-package": "^8.0.1",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -48,7 +50,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "build:terminal": "node scripts/build-xterm.mjs",
-    "test": "node --experimental-strip-types --test src/**/*.test.ts"
+    "test": "tsx --test src/lib/__tests__/*.test.ts"
   },
   "private": true,
   "description": "Free & open-source Raspberry Pi manager for Android and iOS",
