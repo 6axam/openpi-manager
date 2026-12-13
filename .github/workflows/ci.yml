@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Shells for the login-shell tests
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fish zsh
       - run: npm ci
       - run: npm run typecheck
       - run: npm test

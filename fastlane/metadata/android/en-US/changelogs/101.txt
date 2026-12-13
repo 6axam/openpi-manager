@@ -1,0 +1,4 @@
+• Works with any login shell (fish, zsh, bash…): fixes empty metrics and lists
+• Fixes connecting in release builds and lost command output
+• Terminal: no more duplicated characters with Android keyboards
+• Raspberry Pi 5 GPIO and Wi-Fi signal fixes
