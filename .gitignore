@@ -48,3 +48,4 @@ src/lib/terminal/terminalHtml.generated.ts
 # Firebase config for official builds (provided via EAS file env vars)
 google-services.json
 GoogleService-Info.plist
+dist-apk/
