@@ -38,7 +38,7 @@ One-time setup:
 3. **Push credentials**:
    - Android: upload an FCM v1 service-account key in Expo dashboard → Credentials.
    - iOS: let EAS generate an APNs key (`eas credentials`).
-4. Privacy: publish [PRIVACY.md](PRIVACY.md) at https://gd03.me/openpi-manager/privacy (the app's Settings links there) and use that URL as the store privacy policy. Declare analytics and crash data as optional, user-consented data in the Play Data safety form and App Store privacy labels.
+4. Privacy: use https://gd03.me/work/openpi-manager/privacy as the store privacy-policy URL (terms: `/terms`). The app's Settings links to both; keep them in sync with [PRIVACY.md](PRIVACY.md). Declare analytics and crash data as optional, user-consented data in the Play Data safety form and App Store privacy labels.
 
 Build:
 

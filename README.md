@@ -23,7 +23,9 @@
   <a href="#-security--privacy">Security</a> ·
   <a href="#-faq">FAQ</a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
-  <a href="https://gd03.me/openpi-manager">Website</a>
+  <a href="https://gd03.me/work/openpi-manager">Website</a> ·
+  <a href="https://gd03.me/work/openpi-manager/privacy">Privacy</a> ·
+  <a href="https://gd03.me/work/openpi-manager/terms">Terms</a>
 </p>
 
 ---
@@ -117,7 +119,7 @@ patches/                  fixes to the native SSH library (output, channels, hos
 - **Host keys are verified (Android).** The Pi's SSH fingerprint is shown on first connect and checked during every later key exchange, before any credential is sent. A changed key blocks the connection. On iOS the bundled SSH library doesn't support this yet.
 - **sudo passwords never touch a command line.** They're typed into a private terminal session only when sudo prompts, so they can't appear in `ps` or shell history.
 - **Alert secrets** (ntfy, Telegram or webhook URLs) live on your Pi, readable only by your user, and reach `curl` via stdin, not as arguments.
-- **No tracking** in F-Droid or source builds. Store builds ask once whether to share anonymous crash and usage stats (off by default). See [PRIVACY.md](PRIVACY.md).
+- **No tracking** in F-Droid or source builds. Store builds ask once whether to share anonymous crash and usage stats (off by default). See the [privacy policy](https://gd03.me/work/openpi-manager/privacy) and [terms of use](https://gd03.me/work/openpi-manager/terms).
 
 Found a vulnerability? Please open a private security advisory on GitHub instead of a public issue.
 

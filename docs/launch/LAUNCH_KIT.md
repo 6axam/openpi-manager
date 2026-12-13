@@ -7,8 +7,8 @@ Maintainer notes and post drafts for launching OpenPi Manager. Adjust the tone t
 - [ ] Publish a release with the latest fixes (`v0.1.1`). The current public `v0.1.0` has the fish-shell bug.
 - [ ] Install the release APK on a phone and test it against a real Pi.
 - [ ] Repo **Settings → General → Social preview**: upload `docs/assets/social-card.png`. This is the image X and Reddit show for the link.
-- [ ] Repo **About** (⚙️ next to "About"): description *"Free & open-source Raspberry Pi manager for your phone — over plain SSH"*, website `https://gd03.me/openpi-manager`, topics `raspberry-pi`, `ssh`, `android`, `react-native`, `expo`, `homelab`, `self-hosted`, `docker`, `open-source`.
-- [ ] Publish `PRIVACY.md` at `https://gd03.me/openpi-manager/privacy` (the app links there).
+- [ ] Repo **About** (⚙️ next to "About"): description *"Free & open-source Raspberry Pi manager for your phone — over plain SSH"*, website `https://gd03.me/work/openpi-manager`, topics `raspberry-pi`, `ssh`, `android`, `react-native`, `expo`, `homelab`, `self-hosted`, `docker`, `open-source`.
+- [x] Privacy policy and terms are live at `https://gd03.me/work/openpi-manager/privacy` and `/terms` (the app links to both).
 - [ ] Turn on **Issues** and, optionally, **Discussions**; pin a "Feedback & feature requests" discussion.
 - [ ] Block out time to reply to comments for the first few hours. That's what makes posts rise.
 
