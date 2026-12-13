@@ -15,6 +15,7 @@ import { useAppStore } from '../lib/store/appStore';
 import { spacing } from '../theme';
 
 const REPO_URL = 'https://github.com/gd03champ/open-pi-manager';
+const WEBSITE_URL = 'https://gd03.me/openpi-manager';
 
 export default function SettingsScreen() {
   const settings = useAppStore((s) => s.settings);
@@ -102,6 +103,8 @@ export default function SettingsScreen() {
       <SectionLabel>About</SectionLabel>
       <ListCard>
         <ListItem icon="information-circle-outline" title="OpenPi Manager" subtitle={`Version ${Constants.expoConfig?.version ?? '—'} · ${FLAVOR} build · ${isNativeSshAvailable() ? 'native SSH' : 'demo only (no native SSH)'}${hostKeys.supported() ? ' · host keys verified' : ''}${pushAvailable() ? ' · push' : ''}`} />
+        <ListItem icon="globe-outline" title="Website" subtitle="gd03.me/openpi-manager" chevron onPress={() => Linking.openURL(WEBSITE_URL)} />
+        <ListItem icon="shield-checkmark-outline" title="Privacy policy" chevron onPress={() => Linking.openURL(`${WEBSITE_URL}/privacy`)} />
         <ListItem icon="logo-github" title="Source code" subtitle="Free & open source (MIT). Contributions welcome!" chevron onPress={() => Linking.openURL(REPO_URL)} />
         <ListItem icon="bug-outline" title="Report an issue" chevron onPress={() => Linking.openURL(`${REPO_URL}/issues`)} />
       </ListCard>

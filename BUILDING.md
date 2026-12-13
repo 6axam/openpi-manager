@@ -32,13 +32,13 @@ npx eas-cli@latest build --profile foss-apk --platform android
 One-time setup:
 
 1. **Expo project**: run `npx eas-cli@latest init` and set `EAS_PROJECT_ID` in your EAS environment variables. It's read by `app.config.ts` and used for Expo push tokens.
-2. **Firebase**: create a project with Android (`io.github.pimanager`) and iOS (same bundle id) apps. Enable Analytics and Crashlytics. Download `google-services.json` and `GoogleService-Info.plist`.
+2. **Firebase**: create a project with Android (`me.gd03.openpimanager`) and iOS (same bundle id) apps. Enable Analytics and Crashlytics. Download `google-services.json` and `GoogleService-Info.plist`.
    - On EAS, upload them as **file** environment variables named `GOOGLE_SERVICES_JSON` and `GOOGLE_SERVICES_PLIST`.
    - Locally, put them in the repo root. They're git-ignored.
 3. **Push credentials**:
    - Android: upload an FCM v1 service-account key in Expo dashboard → Credentials.
    - iOS: let EAS generate an APNs key (`eas credentials`).
-4. Privacy: publish [PRIVACY.md](PRIVACY.md) (or its contents) as the store privacy policy URL. Declare analytics and crash data as optional, user-consented data in the Play Data safety form and App Store privacy labels.
+4. Privacy: publish [PRIVACY.md](PRIVACY.md) at https://gd03.me/openpi-manager/privacy (the app's Settings links there) and use that URL as the store privacy policy. Declare analytics and crash data as optional, user-consented data in the Play Data safety form and App Store privacy labels.
 
 Build:
 
@@ -51,7 +51,7 @@ How alerts reach the official app: the phone gets an Expo push token, which is s
 
 ## F-Droid
 
-F-Droid builds the `foss` flavor from source. Store metadata is in `fastlane/metadata/android/`. A starting point for the recipe in `fdroiddata` (`metadata/io.github.pimanager.yml`):
+F-Droid builds the `foss` flavor from source. Store metadata is in `fastlane/metadata/android/`. A starting point for the recipe in `fdroiddata` (`metadata/me.gd03.openpimanager.yml`):
 
 ```yaml
 Builds:

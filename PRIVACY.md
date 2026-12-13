@@ -31,4 +31,6 @@ Builds from F-Droid or from source contain no analytics, crash-reporting or push
 
 ## Contact
 
-Open an issue at https://github.com/gd03champ/open-pi-manager/issues.
+Open an issue at https://github.com/gd03champ/open-pi-manager/issues or see https://gd03.me/openpi-manager.
+
+This policy is published at https://gd03.me/openpi-manager/privacy.

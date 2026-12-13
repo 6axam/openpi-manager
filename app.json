@@ -9,14 +9,14 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "io.github.pimanager",
+      "bundleIdentifier": "me.gd03.openpimanager",
       "infoPlist": {
         "NSLocalNetworkUsageDescription": "OpenPi Manager connects to Raspberry Pi devices on your local network over SSH.",
         "NSFaceIDUsageDescription": "Unlock OpenPi Manager with Face ID."
       }
     },
     "android": {
-      "package": "io.github.pimanager",
+      "package": "me.gd03.openpimanager",
       "adaptiveIcon": {
         "backgroundColor": "#F1F4F7",
         "foregroundImage": "./assets/android-icon-foreground.png",

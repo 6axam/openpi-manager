@@ -1,6 +1,6 @@
 # 🍓 OpenPi Manager
 
-[github.com/gd03champ/open-pi-manager](https://github.com/gd03champ/open-pi-manager)
+**Website:** [gd03.me/openpi-manager](https://gd03.me/openpi-manager) · **Source:** [github.com/gd03champ/open-pi-manager](https://github.com/gd03champ/open-pi-manager)
 
 **A free, open-source Raspberry Pi manager for Android and iOS.** No subscriptions, accounts or tracking, and nothing to install on your Pi. It all runs over plain SSH.
 
