@@ -28,6 +28,10 @@ Built with Expo (SDK 58) and React Native.
 | **Security** | Passwords and private keys live only in the iOS Keychain / Android Keystore. Generate Ed25519/ECDSA/RSA keys and install them on a Pi with one tap. SSH host key pinning on Android. Optional biometric app lock. See [How it works & security](#how-it-works--security). |
 | **Demo device** | A simulated Pi 5, so you can explore every screen without hardware. |
 
+## Download
+
+Get the latest APK from [GitHub Releases](https://github.com/gd03champ/open-pi-manager/releases/latest). Pick `arm64-v8a` for almost any modern phone.
+
 ## Getting started
 
 ```bash

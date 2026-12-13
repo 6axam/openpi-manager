@@ -24,10 +24,13 @@ function existing(...candidates: (string | undefined)[]): string | undefined {
 
 export default ({ config }: ConfigContext): ExpoConfig => {
   const official = FLAVOR === 'official';
-  const plugins = [...(config.plugins ?? [])];
+  const plugins = [...(config.plugins ?? []), './plugins/withAndroidRelease.js'];
   const base = config as ExpoConfig;
 
   const android = { ...base.android };
+  // CI sets the version from the git tag (v1.2.3) and a monotonically increasing code.
+  if (process.env.PIM_VERSION_CODE) android.versionCode = Number(process.env.PIM_VERSION_CODE);
+  const version = process.env.PIM_VERSION_NAME || base.version;
   const ios = { ...base.ios };
 
   if (official) {
@@ -62,6 +65,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ...base,
     name: base.name,
     slug: base.slug,
+    version,
     android,
     ios,
     plugins,

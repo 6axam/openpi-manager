@@ -49,6 +49,28 @@ npx eas-cli@latest submit --profile production
 
 How alerts reach the official app: the phone gets an Expo push token, which is saved on the Pi with the alert rules. The Pi's alert script posts to `https://exp.host/--/api/v2/push/send`, and Expo delivers it through FCM/APNs. Keep **Enhanced push security** turned off in the Expo project. If it's on, every Pi would need your Expo access token.
 
+## GitHub releases (APK downloads)
+
+`.github/workflows/release.yml` builds signed FOSS APKs on GitHub's servers when you push a version tag. The APKs are split by CPU (arm64-v8a, armeabi-v7a, x86_64) plus a universal APK, with `SHA256SUMS.txt`. They're attached to a GitHub Release with auto-generated notes.
+
+One-time setup, on the machine where you'll keep the signing key:
+
+```bash
+./scripts/release-key.sh gd03champ/open-pi-manager   # creates ~/.openpi-manager/release.jks + uploads 4 secrets
+```
+
+Back up `~/.openpi-manager/`. If the key is lost, people can't update without reinstalling. You can also add the secrets by hand in GitHub → Settings → Secrets and variables → Actions: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+
+Release:
+
+```bash
+git tag v0.1.0 && git push origin v0.1.0        # v0.2.0-beta.1 → marked as pre-release
+```
+
+The version name comes from the tag. The versionCode is `major*10000 + minor*100 + patch`. Without the secrets (e.g. in forks), the workflow still runs but the APKs are debug-signed.
+
+Local signed build: `set -a; . ~/.openpi-manager/release.env; set +a; PIM_ABI_SPLITS=1 ./gradlew assembleRelease` (in `android/`).
+
 ## F-Droid
 
 F-Droid builds the `foss` flavor from source. Store metadata is in `fastlane/metadata/android/`. A starting point for the recipe in `fdroiddata` (`metadata/me.gd03.openpimanager.yml`):
