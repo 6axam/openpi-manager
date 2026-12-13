@@ -6,7 +6,7 @@ import { parseListing } from '../pi/files';
 import { parsePinctrl, parseRaspiGpio } from '../pi/gpio';
 import { splitNmcli } from '../pi/network';
 import { parseUpgradable } from '../pi/packages';
-import { parseProcesses } from '../pi/processes';
+import { buildTree, computeProcs, ownerFromCgroup, parsePidStat, parseProcDetail, parseProcSample } from '../pi/processes';
 import { parseServices } from '../pi/services';
 import { cpuPercent, decodeThrottled, parseMetrics } from '../pi/system';
 import { cleanTerminalOutput } from '../ssh/connection';
@@ -69,11 +69,61 @@ test('parseServices merges units and unit files', () => {
   assert.equal(s.find((x) => x.name === 'nginx')!.enabled, 'disabled');
 });
 
-test('parseProcesses', () => {
-  const out = 'PID USER %CPU %MEM RSS ELAPSED COMMAND COMMAND\n  812 pi  12.5  1.2 24000 01:02:03 python3 python3 /home/pi/app.py --flag\n    1 root  0.0  0.1 11520 3-01:12:44 systemd /sbin/init';
-  const p = parseProcesses(out);
-  assert.equal(p.length, 2);
-  assert.deepEqual(p[0], { pid: 812, user: 'pi', cpu: 12.5, mem: 1.2, rssKb: 24000, elapsed: '01:02:03', command: 'python3', args: 'python3 /home/pi/app.py --flag' });
+test('parsePidStat handles comm with spaces and parens', () => {
+  const st = parsePidStat('1234 (Web (Content) x) S 1 1234 1234 0 -1 4194560 100 0 0 0 150 50 0 0 20 5 7 0 9999 0');
+  assert.ok(st);
+  assert.equal(st!.comm, 'Web (Content) x');
+  assert.equal(st!.state, 'S');
+  assert.equal(st!.ppid, 1);
+  assert.equal(st!.ticks, 200);
+  assert.equal(st!.nice, 5);
+  assert.equal(st!.threads, 7);
+});
+
+test('computeProcs derives live CPU from tick deltas (top-style)', () => {
+  const mk = (jiffies: number, ticksA: number, ticksB: number) =>
+    parseProcSample(
+      [
+        '@@stat', `cpu  ${jiffies} 0 0 0 0 0 0 0`,
+        '@@ncpu', '4',
+        '@@mem', '1000',
+        '@@ps', '  10     1 pi                     100 01:00 99.0 python3 app.py', '  11    10 root                   250 02:00 0.5 worker --x',
+        '@@pstat', `10 (python3) R 1 10 10 0 -1 0 0 0 0 0 ${ticksA} 0 0 0 20 0 2 0 1 0`, `11 (worker) S 10 11 11 0 -1 0 0 0 0 0 ${ticksB} 0 0 0 20 0 1 0 1 0`,
+      ].join('\n')
+    );
+  const a = mk(1000, 100, 50);
+  const first = computeProcs(undefined, a);
+  assert.equal(first[0].cpu, 99); // falls back to ps lifetime average
+  const b = mk(1400, 200, 50); // 400 jiffies across 4 cores; pid 10 used 100 ticks = one full core
+  const procs = computeProcs(a, b);
+  assert.equal(procs[0].cpu, 100);
+  assert.equal(procs[1].cpu, 0);
+  assert.equal(procs[0].mem, 10);
+  assert.equal(procs[1].command, 'worker');
+  const tree = buildTree(procs, 'cpu');
+  assert.deepEqual(tree.map((r) => [r.pid, r.depth]), [[10, 0], [11, 1]]);
+});
+
+test('ownerFromCgroup maps cgroups to services and containers', () => {
+  assert.deepEqual(ownerFromCgroup('0::/system.slice/nginx.service'), { kind: 'service', unit: 'nginx.service' });
+  assert.deepEqual(ownerFromCgroup('0::/system.slice/docker-0123456789abcdef0123.scope'), { kind: 'container', id: '0123456789abcdef0123' });
+  assert.equal(ownerFromCgroup('0::/user.slice/user-1000.slice/session-3.scope')!.kind, 'session');
+  assert.equal(ownerFromCgroup('0::/user.slice/user-1000.slice/user@1000.service/app.slice/x.scope')!.kind, 'other');
+});
+
+test('parseProcDetail', () => {
+  const d = parseProcDetail(
+    42,
+    ['@@stat', '42 (node) S 1 42 42 0 -1 0 0 0 0 0 30 10 0 0 20 0 11 0 5 0', '@@cmd', 'node server.js ', '@@status', 'VmRSS:\t72000 kB', 'VmSize:\t300000 kB',
+      '@@cgroup', '0::/system.slice/app.service', '@@exe', '/usr/bin/node', '@@cwd', '/srv', '@@fds', '0', '@@user', 'pi', '@@start', 'Tue Dec 10 08:12:44 2024',
+      '@@children', '  43 worker', '@@ports', 'tcp 0.0.0.0:3000', '@@sys', 'cpu  1000 0 0 0 0 0 0 0', '4', '8000000'].join('\n')
+  );
+  assert.equal(d.comm, 'node');
+  assert.equal(d.ticks, 40);
+  assert.equal(d.openFiles, null); // fd dir unreadable
+  assert.deepEqual(d.children, [{ pid: 43, comm: 'worker' }]);
+  assert.deepEqual(d.owner, { kind: 'service', unit: 'app.service' });
+  assert.equal(d.rssKb, 72000);
 });
 
 test('parseListing handles dirs, symlinks and names with spaces', () => {

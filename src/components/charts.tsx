@@ -105,3 +105,50 @@ export function Bar({ value, color, height = 6 }: { value: number; color?: strin
     </View>
   );
 }
+
+/** Sparkline that fills its container's width. */
+export function AutoSparkline(props: Omit<React.ComponentProps<typeof Sparkline>, 'width'>) {
+  const [width, setWidth] = React.useState(0);
+  return (
+    <View onLayout={(e) => setWidth(Math.floor(e.nativeEvent.layout.width))} style={{ width: '100%' }}>
+      <Sparkline {...props} width={width} />
+    </View>
+  );
+}
+
+/** A labelled live metric with value and history chart. */
+export function MetricChart({
+  label,
+  value,
+  data,
+  color,
+  max,
+  min,
+  height = 44,
+}: {
+  label: string;
+  value: string;
+  data: number[];
+  color?: string;
+  max?: number;
+  min?: number;
+  height?: number;
+}) {
+  const t = useTheme();
+  return (
+    <View style={{ marginBottom: 12 }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
+        <Text style={{ color: t.textMuted, fontSize: 13, fontWeight: '600' }}>{label}</Text>
+        <Text style={{ color: t.text, fontSize: 13, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{value}</Text>
+      </View>
+      <AutoSparkline data={data.length ? data : [0]} color={color} max={max} min={min} height={height} />
+    </View>
+  );
+}
+
+/** Keep a rolling window of values; push returns the new array. */
+export function pushHistory(list: number[], value: number, size = 40): number[] {
+  const next = list.length >= size ? list.slice(list.length - size + 1) : list.slice();
+  next.push(value);
+  return next;
+}
