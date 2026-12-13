@@ -1,0 +1,45 @@
+diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt
+index d3e638b..241b933 100644
+--- a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt
++++ b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt
+@@ -123,22 +123,28 @@ class RNSSHClientModule : Module() {
+           val client = clientOrThrow(key)
+           val channel = client.session!!.openChannel("shell") as ChannelShell
+           channel.setPtyType(ptyType)
++          channel.setPtySize(80, 24, 640, 480)
+           channel.connect()
+ 
+           client.channel = channel
+-          client.bufferedReader = BufferedReader(InputStreamReader(channel.inputStream))
++          client.bufferedReader = BufferedReader(InputStreamReader(channel.inputStream, Charsets.UTF_8))
+           client.dataOutputStream = DataOutputStream(channel.outputStream)
+ 
+           promise.resolve(null)
+ 
++          // pi-manager patch: stream raw chunks instead of whole lines so prompts
++          // and interactive programs (top, nano, sudo password) render immediately.
++          val buffer = CharArray(8192)
+           while (true) {
+-            val line = client.bufferedReader?.readLine() ?: break
++            val count = client.bufferedReader?.read(buffer) ?: -1
++            if (count < 0) break
++            if (count == 0) continue
+             sendEvent(
+               "Shell",
+               Bundle().apply {
+                 putString("name", "Shell")
+                 putString("key", key)
+-                putString("value", "$line\n")
++                putString("value", String(buffer, 0, count))
+               }
+             )
+           }
+@@ -152,7 +158,7 @@ class RNSSHClientModule : Module() {
+     AsyncFunction("writeToShell") { str: String, key: String, promise: Promise ->
+       try {
+         val client = clientOrThrow(key)
+-        client.dataOutputStream!!.writeBytes(str)
++        client.dataOutputStream!!.write(str.toByteArray(Charsets.UTF_8))
+         client.dataOutputStream!!.flush()
+         promise.resolve(null)
+       } catch (e: Exception) {
