@@ -32,6 +32,7 @@ const TOOLS: { key: string; label: string; icon: IconName; color: string }[] = [
   { key: 'packages', label: 'Updates', icon: 'cloud-download', color: '#39C5CF' },
   { key: 'network', label: 'Network', icon: 'wifi', color: '#D29922' },
   { key: 'logs', label: 'Logs', icon: 'document-text', color: '#8B949E' },
+  { key: 'cron', label: 'Cron', icon: 'calendar', color: '#E3B341' },
   { key: 'commands', label: 'Commands', icon: 'flash', color: '#F778BA' },
   { key: 'config', label: 'Config', icon: 'options', color: '#56D364' },
 ];

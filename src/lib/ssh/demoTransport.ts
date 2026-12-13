@@ -168,6 +168,10 @@ export class DemoTransport implements Transport {
     { pid: 2300, ppid: 1, user: 'pi', comm: 'node', args: 'node /home/pi/apps/dashboard/server.js', rssKb: 72000, load: 0.08, ticks: 25000, threads: 11 },
   ];
   private jiffies = 4_000_000;
+  private crontabs: Record<'user' | 'root', string> = {
+    user: '# Edit this file to introduce tasks to be run by cron.\nMAILTO=""\n# pim: Log weather station\n*/5 * * * * /usr/bin/python3 /home/pi/projects/weather-station/sensor.py >> /home/pi/weather.log 2>&1\n# pim: Nightly backup\n30 2 * * * tar -czf /home/pi/backups/home-$(date +\\%F).tgz /home/pi/Documents\n#pim-off# @reboot /home/pi/start-kiosk.sh\n',
+    root: '0 4 * * 0 /usr/bin/apt-get update -qq\n',
+  };
 
   constructor() {
     [4, 17, 22, 23, 24, 25, 27].forEach((p) => (this.gpio[p] = { mode: 'ip', level: 0, pull: 'pd' }));
@@ -658,6 +662,34 @@ export class DemoTransport implements Transport {
       case 'net.ports':
         return [
           'tcp   LISTEN 0 128 0.0.0.0:22 0.0.0.0:* users:(("sshd",pid=650,fd=3))\ntcp   LISTEN 0 4096 0.0.0.0:8123 0.0.0.0:* users:(("python3",pid=1200,fd=8))\ntcp   LISTEN 0 100 0.0.0.0:1883 0.0.0.0:* users:(("mosquitto",pid=520,fd=5))\nudp   UNCONN 0 0 0.0.0.0:53 0.0.0.0:* users:(("pihole-FTL",pid=1300,fd=4))',
+          0,
+        ];
+
+      case 'cron.read.user':
+      case 'cron.read.root': {
+        const scope = tag.endsWith('root') ? 'root' : 'user';
+        return this.crontabs[scope] ? [this.crontabs[scope].replace(/\n$/, ''), 0] : [`no crontab for ${scope === 'root' ? 'root' : 'pi'}`, 1];
+      }
+      case 'cron.write.user':
+      case 'cron.write.root': {
+        const b64 = words[2] ?? '';
+        this.crontabs[tag.endsWith('root') ? 'root' : 'user'] = fromBase64(b64);
+        return ['', 0];
+      }
+      case 'cron.service':
+        return ['active', 0];
+      case 'cron.system':
+        return [
+          '@@/etc/crontab\nSHELL=/bin/sh\n17 *\t* * *\troot\tcd / && run-parts --report /etc/cron.hourly\n25 6\t* * *\troot\ttest -x /usr/sbin/anacron || run-parts --report /etc/cron.daily\n@@/etc/cron.d/e2scrub_all\n30 3 * * 0 root test -e /run/systemd/system || SERVICE_MODE=1 /usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_all_cron',
+          0,
+        ];
+      case 'cron.timers':
+        return [
+          [
+            'Id=apt-daily.timer\nUnit=apt-daily.service\nDescription=Daily apt download activities\nNextElapseUSecRealtime=Sun 2024-12-15 06:12:01 GMT\nLastTriggerUSec=Sat 2024-12-14 06:40:11 GMT\nActiveState=active',
+            'Id=logrotate.timer\nUnit=logrotate.service\nDescription=Daily rotation of log files\nNextElapseUSecRealtime=Sun 2024-12-15 00:00:00 GMT\nLastTriggerUSec=Sat 2024-12-14 00:00:00 GMT\nActiveState=active',
+            'Id=fstrim.timer\nUnit=fstrim.service\nDescription=Discard unused filesystem blocks once a week\nNextElapseUSecRealtime=Mon 2024-12-16 00:41:09 GMT\nLastTriggerUSec=Mon 2024-12-09 00:12:44 GMT\nActiveState=active',
+          ].join('\n\n'),
           0,
         ];
 

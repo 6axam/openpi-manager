@@ -82,10 +82,10 @@ export default function ConfigScreen() {
         />
         <ListItem
           icon="calendar-outline"
-          title="Edit crontab"
-          subtitle="Scheduled jobs for your user (/var/spool/cron)"
+          title="Scheduled jobs (cron)"
+          subtitle="Add, edit and toggle cron jobs; view systemd timers"
           chevron
-          onPress={() => router.push(`/device/${id}/terminal?cmd=${encodeURIComponent('crontab -e')}`)}
+          onPress={() => router.push(`/device/${id}/cron`)}
         />
       </ListCard>
 
