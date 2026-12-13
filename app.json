@@ -64,7 +64,8 @@
             "deploymentTarget": "18.0"
           },
           "android": {
-            "minSdkVersion": 26
+            "minSdkVersion": 26,
+            "extraProguardRules": "# JSch (SSH) instantiates key exchange, cipher, MAC and signature classes by name\n# (Class.forName(\"com.jcraft.jsch.DHEC256\") etc.). R8 must not rename or drop them.\n-keep class com.jcraft.jsch.** { *; }\n-keep interface com.jcraft.jsch.** { *; }\n-dontwarn com.jcraft.jsch.**\n# Optional JSch integrations not present on Android\n-dontwarn org.bouncycastle.**\n-dontwarn org.newsclub.**\n-dontwarn com.sun.jna.**\n-dontwarn org.apache.logging.log4j.**\n-dontwarn org.slf4j.**\n-dontwarn org.ietf.jgss.**"
           }
         }
       ],

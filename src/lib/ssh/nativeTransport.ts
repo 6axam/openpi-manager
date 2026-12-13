@@ -62,7 +62,12 @@ export const hostKeys = {
   /** True where the native layer verifies host keys during the handshake. */
   supported: () => pinningModule() !== null,
   /** Read the server's host key without authenticating. */
-  probe: (host: string, port: number) => pinningModule()!.probeHostKey(host, port, 10000),
+  probe: (host: string, port: number) =>
+    pinningModule()!
+      .probeHostKey(host, port, 10000)
+      .catch((e: unknown) => {
+        throw describeError(e);
+      }),
 };
 
 export class HostKeyChangedError extends Error {
@@ -89,6 +94,9 @@ function describeError(e: unknown): Error {
   if (/timed? ?out|timeout/i.test(msg)) return new Error(`Connection timed out — is the Pi online and reachable? (${msg})`);
   if (/refused/i.test(msg)) return new Error(`Connection refused — is SSH enabled on the Pi? (${msg})`);
   if (/unknownhost|resolve|nodename/i.test(msg)) return new Error(`Host not found — check the hostname/IP. (${msg})`);
+  if (/ENETUNREACH|EHOSTUNREACH|no route|network is unreachable/i.test(msg))
+    return new Error(`Network unreachable — is this phone on the same network as the Pi (Wi-Fi, not mobile data/VPN)? (${msg})`);
+  if (/negotiation fail|algorithm/i.test(msg)) return new Error(`No common SSH algorithms with the server. Please report this with the details. (${msg})`);
   return e instanceof Error ? e : new Error(msg);
 }
 
