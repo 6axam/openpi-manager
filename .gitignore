@@ -49,3 +49,6 @@ src/lib/terminal/terminalHtml.generated.ts
 google-services.json
 GoogleService-Info.plist
 dist-apk/
+
+# Maintainer-only notes (launch drafts etc.)
+docs/launch/
