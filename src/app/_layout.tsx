@@ -1,0 +1,89 @@
+import { Ionicons } from '@expo/vector-icons';
+import * as LocalAuthentication from 'expo-local-authentication';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import React, { useEffect, useRef, useState } from 'react';
+import { AppState, Platform, StyleSheet, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { DialogHost } from '../components/dialogs';
+import { Button, H2, Loading, Muted } from '../components/ui';
+import { useAppStore } from '../lib/store/appStore';
+import { useTheme } from '../theme';
+
+function AppLock({ children }: { children: React.ReactNode }) {
+  const enabled = useAppStore((s) => s.settings.appLock);
+  const [locked, setLocked] = useState(enabled && Platform.OS !== 'web');
+  const t = useTheme();
+  const backgroundedAt = useRef<number | null>(null);
+
+  const unlock = async () => {
+    const r = await LocalAuthentication.authenticateAsync({ promptMessage: 'Unlock Pi Manager' });
+    if (r.success) setLocked(false);
+  };
+
+  useEffect(() => {
+    if (!enabled || Platform.OS === 'web') return;
+    if (locked) unlock();
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'background') backgroundedAt.current = Date.now();
+      // Re-lock after 60s in the background.
+      if (s === 'active' && backgroundedAt.current && Date.now() - backgroundedAt.current > 60_000) {
+        setLocked(true);
+        unlock();
+      }
+    });
+    return () => sub.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled]);
+
+  return (
+    <View style={{ flex: 1 }}>
+      {children}
+      {locked && (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center', gap: 12 }]}>
+          <Ionicons name="lock-closed" size={48} color={t.primary} />
+          <H2>Pi Manager is locked</H2>
+          <Muted>Authenticate to continue</Muted>
+          <Button title="Unlock" icon="finger-print" onPress={unlock} style={{ marginTop: 12 }} />
+        </View>
+      )}
+    </View>
+  );
+}
+
+export default function RootLayout() {
+  const t = useTheme();
+  const hydrated = useAppStore((s) => s.hydrated);
+
+  return (
+    <SafeAreaProvider>
+      <StatusBar style={t.dark ? 'light' : 'dark'} />
+      {!hydrated ? (
+        <View style={{ flex: 1, backgroundColor: t.bg }}>
+          <Loading />
+        </View>
+      ) : (
+        <AppLock>
+          <Stack
+            screenOptions={{
+              headerStyle: { backgroundColor: t.surface },
+              headerTintColor: t.text,
+              headerTitleStyle: { color: t.text, fontWeight: '600' },
+              headerShadowVisible: false,
+              contentStyle: { backgroundColor: t.bg },
+              headerBackButtonDisplayMode: 'minimal',
+            }}
+          >
+            <Stack.Screen name="index" options={{ title: 'Pi Manager' }} />
+            <Stack.Screen name="device-form" options={{ title: 'Device', presentation: 'modal' }} />
+            <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+            <Stack.Screen name="keys" options={{ title: 'SSH Keys' }} />
+            <Stack.Screen name="device/[deviceId]/terminal" options={{ title: 'Terminal', headerStyle: { backgroundColor: '#0d1117' }, headerTintColor: '#e6edf3', headerTitleStyle: { color: '#e6edf3' } }} />
+          </Stack>
+          <DialogHost />
+        </AppLock>
+      )}
+    </SafeAreaProvider>
+  );
+}
