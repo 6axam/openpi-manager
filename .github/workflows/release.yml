@@ -42,7 +42,12 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      # ubuntu-latest ships the Android SDK (ANDROID_HOME) with licenses accepted;
+      # Gradle downloads anything missing (platform, NDK) on demand.
+      - name: Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME" || { echo "::error::Android SDK not found on runner"; exit 1; }
 
       - uses: gradle/actions/setup-gradle@v4
 
