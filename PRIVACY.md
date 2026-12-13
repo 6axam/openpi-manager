@@ -1,8 +1,8 @@
-# Privacy Policy — Pi Manager
+# Privacy Policy — OpenPi Manager
 
 _Last updated: 2026-12-13_
 
-Pi Manager is a free, open-source app (MIT) for managing your own devices over SSH. It has no accounts and no ads, and the developer runs no servers.
+OpenPi Manager is a free, open-source app (MIT) for managing your own devices over SSH. It has no accounts and no ads, and the developer runs no servers.
 
 ## Data that stays on your phone
 

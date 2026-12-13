@@ -21,7 +21,7 @@ export default function ConfigScreen() {
 
   const toggle = async (ifaceId: string, value: boolean) => {
     if (ifaceId === 'ssh' && !value) {
-      const ok = await confirm({ title: 'Disable SSH?', message: 'Pi Manager uses SSH. You will lose access until you re-enable it on the Pi.', destructive: true, confirmText: 'Disable' });
+      const ok = await confirm({ title: 'Disable SSH?', message: 'OpenPi Manager uses SSH. You will lose access until you re-enable it on the Pi.', destructive: true, confirmText: 'Disable' });
       if (!ok) return;
     }
     ifaces.setData((d) => (d ? { ...d, [ifaceId]: value } : d));

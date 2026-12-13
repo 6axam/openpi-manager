@@ -1,1 +1,1 @@
-Pi Manager
+OpenPi Manager

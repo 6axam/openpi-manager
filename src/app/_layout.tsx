@@ -21,7 +21,7 @@ function AppLock({ children }: { children: React.ReactNode }) {
   const backgroundedAt = useRef<number | null>(null);
 
   const unlock = async () => {
-    const r = await LocalAuthentication.authenticateAsync({ promptMessage: 'Unlock Pi Manager' });
+    const r = await LocalAuthentication.authenticateAsync({ promptMessage: 'Unlock OpenPi Manager' });
     if (r.success) setLocked(false);
   };
 
@@ -46,7 +46,7 @@ function AppLock({ children }: { children: React.ReactNode }) {
       {locked && (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center', gap: 12 }]}>
           <Ionicons name="lock-closed" size={48} color={t.primary} />
-          <H2>Pi Manager is locked</H2>
+          <H2>OpenPi Manager is locked</H2>
           <Muted>Authenticate to continue</Muted>
           <Button title="Unlock" icon="finger-print" onPress={unlock} style={{ marginTop: 12 }} />
         </View>
@@ -95,7 +95,7 @@ export default function RootLayout() {
               headerBackButtonDisplayMode: 'minimal',
             }}
           >
-            <Stack.Screen name="index" options={{ title: 'Pi Manager' }} />
+            <Stack.Screen name="index" options={{ title: 'OpenPi Manager' }} />
             <Stack.Screen name="device-form" options={{ title: 'Device', presentation: 'modal' }} />
             <Stack.Screen name="settings" options={{ title: 'Settings' }} />
             <Stack.Screen name="keys" options={{ title: 'SSH Keys' }} />

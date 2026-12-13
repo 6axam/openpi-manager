@@ -19,7 +19,7 @@ export default function KeysScreen() {
   const devices = useAppStore((s) => s.devices.filter((d) => !d.demo));
   const { addKey, removeKey, updateDevice } = useAppStore.getState();
   const [mode, setMode] = useState<'none' | 'generate' | 'import'>('none');
-  const [name, setName] = useState('Pi Manager key');
+  const [name, setName] = useState('OpenPi Manager key');
   const [type, setType] = useState<KeyType>('ed25519');
   const [pem, setPem] = useState('');
   const [pub, setPub] = useState('');

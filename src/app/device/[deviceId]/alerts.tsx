@@ -198,7 +198,7 @@ export default function AlertsScreen() {
       <SectionLabel>Notify me via</SectionLabel>
       {pushAvailable() && (
         <Card style={{ marginBottom: spacing.sm, borderColor: thisPhone ? t.primary : t.border }}>
-          <ChannelHeader icon="phone-portrait" title="This phone" subtitle="Native Pi Manager notifications — nothing else to install" enabled={!!thisPhone} onToggle={togglePhone} />
+          <ChannelHeader icon="phone-portrait" title="This phone" subtitle="Native OpenPi Manager notifications — nothing else to install" enabled={!!thisPhone} onToggle={togglePhone} />
           {pushTargets.length > 0 && (
             <View style={{ marginTop: spacing.sm }}>
               {pushTargets.map((x) => (
@@ -295,7 +295,7 @@ export default function AlertsScreen() {
         </ListCard>
       )}
       <Muted style={{ marginTop: spacing.lg, fontSize: 12 }}>
-        How it works: Pi Manager installs a small shell script (~/.local/share/pi-manager/alerts.sh) and a cron entry. The Pi checks itself every minute and sends notifications directly — no cloud service of ours involved.
+        How it works: OpenPi Manager installs a small shell script (~/.local/share/pi-manager/alerts.sh) and a cron entry. The Pi checks itself every minute and sends notifications directly — no cloud service of ours involved.
       </Muted>
     </Screen>
   );

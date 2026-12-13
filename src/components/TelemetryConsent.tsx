@@ -30,9 +30,9 @@ export function TelemetryConsent() {
         <View style={{ backgroundColor: t.surface, borderRadius: radius.lg, padding: spacing.xl, maxWidth: 460, alignSelf: 'center', width: '100%', maxHeight: '90%' }}>
           <ScrollView>
             <Ionicons name="heart" size={32} color={t.primary} />
-            <H2 style={{ marginTop: spacing.sm }}>Help improve Pi Manager?</H2>
+            <H2 style={{ marginTop: spacing.sm }}>Help improve OpenPi Manager?</H2>
             <Body style={{ marginTop: spacing.sm, color: t.textMuted }}>
-              Pi Manager is free and open source. Anonymous statistics and crash reports help prioritise fixes. Both are off unless you turn them on.
+              OpenPi Manager is free and open source. Anonymous statistics and crash reports help prioritise fixes. Both are off unless you turn them on.
             </Body>
             <View style={{ marginVertical: spacing.lg }}>
               <ListCard>

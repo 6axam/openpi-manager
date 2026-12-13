@@ -1,4 +1,4 @@
-# 🍓 Pi Manager
+# 🍓 OpenPi Manager
 
 [github.com/gd03champ/open-pi-manager](https://github.com/gd03champ/open-pi-manager)
 
@@ -50,7 +50,7 @@ There are two flavors. **foss** (the default, used by F-Droid and source builds)
 
 ## How it works & security
 
-- **No agent.** Pi Manager is an SSH client. Every screen runs a small shell script over one shared SSH connection and parses the text output. It installs nothing unless you turn on **Alerts**, which adds one shell script plus a cron entry in your user account (`~/.local/share/pi-manager/alerts.sh`). Nothing listens on a port.
+- **No agent.** OpenPi Manager is an SSH client. Every screen runs a small shell script over one shared SSH connection and parses the text output. It installs nothing unless you turn on **Alerts**, which adds one shell script plus a cron entry in your user account (`~/.local/share/pi-manager/alerts.sh`). Nothing listens on a port.
 - **Polling only while you look.** Live screens poll every 2–10 seconds while they're open and the app is in the foreground. Nothing runs in the background on the phone, which is why alerts are evaluated on the Pi.
 - **Secrets on the phone.** Passwords, private keys and passphrases are stored only in the iOS Keychain / Android Keystore (this device only, when unlocked, never in backups). Generated private keys never leave the phone.
 - **Host keys.** On Android the Pi's SSH fingerprint is shown on first connect (trust on first use) and checked during the key exchange on every later connect, before any credential is sent. A changed key blocks the connection. On iOS the bundled precompiled SSH library accepts any host key for now. Prefer key authentication on untrusted networks.

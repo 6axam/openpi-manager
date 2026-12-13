@@ -21,7 +21,7 @@ export default function ServiceDetail() {
 
   const act = async (action: ServiceAction) => {
     if ((action === 'stop' || action === 'disable') && /^(ssh|sshd)\.service$/.test(name)) {
-      const ok = await confirm({ title: 'Stop SSH?', message: 'This will cut off Pi Manager from this device.', destructive: true, confirmText: 'Stop anyway' });
+      const ok = await confirm({ title: 'Stop SSH?', message: 'This will cut off OpenPi Manager from this device.', destructive: true, confirmText: 'Stop anyway' });
       if (!ok) return;
     }
     await run(action, (c) => serviceAction(c, name, action), `${action} ok`);

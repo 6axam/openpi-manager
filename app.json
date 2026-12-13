@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Pi Manager",
+    "name": "OpenPi Manager",
     "slug": "pi-manager",
     "scheme": "pimanager",
     "version": "0.1.0",
@@ -11,8 +11,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "io.github.pimanager",
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "Pi Manager connects to Raspberry Pi devices on your local network over SSH.",
-        "NSFaceIDUsageDescription": "Unlock Pi Manager with Face ID."
+        "NSLocalNetworkUsageDescription": "OpenPi Manager connects to Raspberry Pi devices on your local network over SSH.",
+        "NSFaceIDUsageDescription": "Unlock OpenPi Manager with Face ID."
       }
     },
     "android": {
@@ -54,7 +54,7 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Unlock Pi Manager with Face ID."
+          "faceIDPermission": "Unlock OpenPi Manager with Face ID."
         }
       ],
       [

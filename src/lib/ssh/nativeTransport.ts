@@ -21,7 +21,7 @@ function loadSsh(): SSHClientCtor {
     return cachedModule;
   } catch {
     throw new Error(
-      'Native SSH module not available. Pi Manager needs a development build (npx expo run:android / run:ios) — it cannot run real SSH inside Expo Go or on web. Use the Demo device to explore the UI.'
+      'Native SSH module not available. OpenPi Manager needs a development build (npx expo run:android / run:ios) — it cannot run real SSH inside Expo Go or on web. Use the Demo device to explore the UI.'
     );
   }
 }

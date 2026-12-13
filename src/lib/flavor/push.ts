@@ -30,7 +30,7 @@ async function ensureChannel(N: NotificationsModule) {
 
 /**
  * Ask for permission and return this phone's Expo push token. The Pi uses it to
- * send alerts straight to Pi Manager via Expo's push service.
+ * send alerts straight to OpenPi Manager via Expo's push service.
  */
 export async function getPushToken(): Promise<string> {
   const N = notifications();

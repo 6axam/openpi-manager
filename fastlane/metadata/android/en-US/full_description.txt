@@ -1,4 +1,4 @@
-<p>Pi Manager manages your Raspberry Pi (or any Linux box) over plain SSH. Nothing to install on the device, no account, no subscription.</p>
+<p>OpenPi Manager manages your Raspberry Pi (or any Linux box) over plain SSH. Nothing to install on the device, no account, no subscription.</p>
 <ul>
 <li><b>Dashboard</b>: live CPU, memory, temperature, disk and network, plus throttling / under-voltage warnings</li>
 <li><b>Terminal</b>: full xterm terminal with an extra-keys bar and saved commands</li>

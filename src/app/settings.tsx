@@ -101,7 +101,7 @@ export default function SettingsScreen() {
 
       <SectionLabel>About</SectionLabel>
       <ListCard>
-        <ListItem icon="information-circle-outline" title="Pi Manager" subtitle={`Version ${Constants.expoConfig?.version ?? '—'} · ${FLAVOR} build · ${isNativeSshAvailable() ? 'native SSH' : 'demo only (no native SSH)'}${hostKeys.supported() ? ' · host keys verified' : ''}${pushAvailable() ? ' · push' : ''}`} />
+        <ListItem icon="information-circle-outline" title="OpenPi Manager" subtitle={`Version ${Constants.expoConfig?.version ?? '—'} · ${FLAVOR} build · ${isNativeSshAvailable() ? 'native SSH' : 'demo only (no native SSH)'}${hostKeys.supported() ? ' · host keys verified' : ''}${pushAvailable() ? ' · push' : ''}`} />
         <ListItem icon="logo-github" title="Source code" subtitle="Free & open source (MIT). Contributions welcome!" chevron onPress={() => Linking.openURL(REPO_URL)} />
         <ListItem icon="bug-outline" title="Report an issue" chevron onPress={() => Linking.openURL(`${REPO_URL}/issues`)} />
       </ListCard>

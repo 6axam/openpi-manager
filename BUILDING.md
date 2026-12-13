@@ -1,11 +1,11 @@
-# Building Pi Manager
+# Building OpenPi Manager
 
-Pi Manager has two build **flavors**, selected with the `PIM_FLAVOR` environment variable.
+OpenPi Manager has two build **flavors**, selected with the `PIM_FLAVOR` environment variable.
 
 | | `foss` (default) | `official` |
 |---|---|---|
 | Used for | F-Droid, building from source | Google Play, App Store |
-| Alert channels | ntfy, Telegram, webhooks | **native push to Pi Manager** + the same channels |
+| Alert channels | ntfy, Telegram, webhooks | **native push to OpenPi Manager** + the same channels |
 | Analytics / crash reports | none (no code included) | Firebase, **opt-in** |
 | Google / Firebase code | none | expo-notifications (FCM/APNs), React Native Firebase |
 

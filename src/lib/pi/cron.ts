@@ -5,7 +5,7 @@ import type { Connection } from '../ssh/connection';
  * Crontab management. We parse the crontab into lines, edit jobs and write
  * everything back — unknown lines and comments are preserved verbatim.
  *
- * Conventions used by Pi Manager (still valid crontab syntax):
+ * Conventions used by OpenPi Manager (still valid crontab syntax):
  *   "# pim: <label>"        on the line above a job = its display name
  *   "#pim-off# <job line>"  = a disabled job
  */
