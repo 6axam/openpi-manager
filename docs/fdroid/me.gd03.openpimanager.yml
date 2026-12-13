@@ -1,7 +1,7 @@
 # F-Droid build recipe — to be submitted to https://gitlab.com/fdroid/fdroiddata
 # as metadata/me.gd03.openpimanager.yml (see docs/fdroid/README.md).
 Categories:
-  - Connectivity
+  - Remote Access
   - System
 License: MIT
 AuthorName: gd03
@@ -32,13 +32,38 @@ Builds:
     init: NPM_CONFIG_AUDIT=false NPM_CONFIG_FUND=false npm ci
     output: android/app/build/outputs/apk/release/app-release-unsigned.apk
     rm:
+      - node_modules/@react-native-firebase
+      - node_modules/expo-notifications
+      - node_modules/expo-application
       - node_modules/@speedshield/react-native-ssh-sftp/ios
-    prebuild: npx expo prebuild --platform android --no-install
+      - node_modules/@speedshield/react-native-ssh-sftp/android/build
+      - node_modules/fb-dotslash/bin
+      - node_modules/hermes-compiler/hermesc/osx-bin
+      - node_modules/hermes-compiler/hermesc/win64-bin
+      - node_modules/expo-modules-macros/apple
+      - node_modules/react-native/React/I18n
+    prebuild:
+      - find node_modules -type d -name local-maven-repo -prune -exec rm -rf {} +
+      - find node_modules -type d -path '*/prebuilds/output' -prune -exec rm -rf {} +
+      - rm -f node_modules/expo/template.tgz
+      - PIM_FLAVOR=foss PIM_BUILD_FROM_SOURCE=1 node scripts/flavor.mjs
+      - npx expo prebuild --platform android --no-install
+    scanignore:
+      - node_modules/hermes-compiler/hermesc/linux64-bin
+      - node_modules/@react-native-async-storage/async-storage/android/build.gradle
+      - node_modules/expo-dev-launcher/android/build.gradle
+      - node_modules/expo-dev-menu/android/build.gradle
+      - node_modules/expo-modules-core/android/ExpoModulesCorePlugin.gradle
+      - node_modules/react-native-safe-area-context/android/build.gradle
+      - node_modules/react-native-screens/android/build.gradle
+      - node_modules/react-native-svg/android/build.gradle
+      - node_modules/react-native-webview/android/build.gradle
+      - node_modules/react-native/ReactAndroid/publish.gradle
     scandelete:
       - node_modules
     build:
       - cd android
-      - PIM_FLAVOR=foss PIM_UNSIGNED=1 ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+      - PIM_FLAVOR=foss PIM_UNSIGNED=1 gradle assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
     ndk: 27.1.12297006
 
 AutoUpdateMode: Version
