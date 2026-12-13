@@ -14,8 +14,10 @@ Built with Expo (SDK 58) and React Native.
 | **Terminal** | Full xterm.js terminal (colors, `htop`, `nano`, `vim`) with an extra-keys bar (Esc, Tab, Ctrl, Alt, arrows, PgUp/PgDn), paste, font size, and one-tap saved commands. Works offline. |
 | **Files** | Browse, create, rename, copy/move, chmod, delete, compress/extract, search, **upload from / download to the phone**, built-in text editor, root mode (sudo). |
 | **Services** | systemd services: start, stop, restart, reload, enable/disable at boot, status and journal logs. Shows failed units. |
-| **Docker** | Containers (start/stop/restart/pause/remove, live CPU/mem, logs, inspect, shell into a container), images (pull with live output, remove, prune). Handles the docker group vs sudo automatically. |
-| **Processes** | Top CPU/memory processes, filter, SIGTERM/SIGKILL. |
+| **Docker** | Overview of running containers with total CPU/memory, unhealthy containers flagged, grouping by **compose stack** with stack actions (restart/start/stop all, pull & recreate). Each container gets a **live monitor** (CPU/memory/network charts, block I/O, PIDs, memory limit), its **processes** (`docker top`), filterable logs, inspect info (health checks, ports, mounts, env with secrets masked) and a shell. Images (pull with live output, remove, prune) and `docker system df`. Handles docker group vs sudo automatically. |
+| **Processes** | **Live, top-style monitor.** CPU is computed from `/proc` tick deltas, not the lifetime average `ps` shows. Summary of tasks, threads and zombies; sort and filter; tree view. A process detail page has live CPU/RSS charts, cmdline/exe/cwd/open files, listening ports, parent and children, and a link to the owning **systemd service or Docker container**. You can also send signals and renice. |
+| **Cron** | Manage user and root crontabs: add/edit/duplicate/delete, enable/disable, name jobs, run now with live output. Includes schedule presets, a plain-English description, next-run preview and warnings (unescaped `%`, cron service stopped). Also lists `/etc/cron.d` entries and **systemd timers**. |
+| **Alerts** | Rules for **CPU, memory, temperature, disk, swap and load** (threshold + "for N minutes"). The checks run **on the Pi** every minute, so they work while your phone is off. Notifications go to **ntfy** (free app, no account), **Telegram** or **Discord/Slack/JSON webhooks**, with recovery messages, reminders, history and a test button. |
 | **GPIO** | Interactive 40-pin header: read every pin live, toggle outputs, set input pull-up/down. Uses `pinctrl` (Pi 5 / Bookworm) or `raspi-gpio`. |
 | **Updates** | Upgradable packages (security updates flagged), apt update / full-upgrade / autoremove with **live output**, search/install/remove packages, bootloader EEPROM update, reboot-required notice. |
 | **Network** | Interfaces and addresses, Wi-Fi SSID and signal, **scan and join Wi-Fi** (NetworkManager), ping from the Pi, listening ports. |
@@ -58,6 +60,7 @@ src/
     pi/*.ts               one module per feature: shell commands + pure parsers
     store/                persisted state (AsyncStorage) + secrets (SecureStore)
   theme/
+  lib/pi/alerts.ts        generates the on-device alert script (POSIX sh + curl)
 patches/                  Android fix: stream shell output in chunks (not lines), PTY size, UTF-8 input
 scripts/build-xterm.mjs   inlines xterm.js into the terminal WebView
 ```
@@ -77,7 +80,8 @@ Note: `expo-doctor` reports `expo-modules-core` as a missing peer of the SSH lib
 ## Roadmap ideas
 
 - LAN discovery (mDNS / port scan) for adding devices
-- Background alerts (temperature, disk, offline) and home-screen widgets
+- Alerts for services/containers going down and device-offline detection (needs an external checker)
+- Home-screen widgets
 - Multiple terminal tabs, SFTP folder sync
 - Camera preview, Wake-on-LAN, Tailscale integration
 - Host-key fingerprint verification (needs support in the native SSH layer)
