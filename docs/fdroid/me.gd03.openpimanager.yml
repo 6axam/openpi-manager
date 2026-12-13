@@ -46,6 +46,7 @@ Builds:
       - find node_modules -type d -name local-maven-repo -prune -exec rm -rf {} +
       - find node_modules -type d -path '*/prebuilds/output' -prune -exec rm -rf {} +
       - rm -f node_modules/expo/template.tgz
+      - rm -f node_modules/react-native-worklets/plugin-oxc/*.node
       - PIM_FLAVOR=foss PIM_BUILD_FROM_SOURCE=1 node scripts/flavor.mjs
       - npx expo prebuild --platform android --no-install
     scanignore:

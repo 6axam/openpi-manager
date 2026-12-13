@@ -73,26 +73,7 @@ Local signed build: `set -a; . ~/.openpi-manager/release.env; set +a; PIM_ABI_SP
 
 ## F-Droid
 
-F-Droid builds the `foss` flavor from source. Store metadata is in `fastlane/metadata/android/`. A starting point for the recipe in `fdroiddata` (`metadata/me.gd03.openpimanager.yml`):
-
-```yaml
-Builds:
-  - versionName: 0.1.0
-    versionCode: 1
-    commit: v0.1.0
-    subdir: android/app
-    sudo:
-      - apt-get update
-      - apt-get install -y npm
-    init: cd ../.. && npm ci && npx expo prebuild --platform android --no-install
-    gradle:
-      - yes
-    scandelete:
-      - node_modules/@react-native-firebase
-      - node_modules/expo-notifications
-```
-
-`scandelete` removes the proprietary packages from the source tree before F-Droid's scanner runs. The FOSS build never links them anyway.
+F-Droid builds the FOSS flavor from source with its own signing key. The full recipe, how it keeps the build free of proprietary code (including compiling every Expo module from source), what was verified locally with `fdroidserver`, and how to submit are in **[docs/fdroid/README.md](docs/fdroid/README.md)**.
 
 ## Checks
 
