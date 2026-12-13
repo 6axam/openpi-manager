@@ -60,16 +60,16 @@ jobs:
       - name: Typecheck & tests
         run: npm run typecheck && npm test
 
-      - name: Version from tag
+      - name: Check tag matches app.json
         run: |
-          VERSION="${TAG#v}"
-          BASE="${VERSION%%-*}"
-          IFS=. read -r MA MI PA <<< "$BASE"
-          CODE=$(( ${MA:-0} * 10000 + ${MI:-0} * 100 + ${PA:-0} ))
-          echo "PIM_VERSION_NAME=$VERSION" >> "$GITHUB_ENV"
-          echo "PIM_VERSION_CODE=$CODE" >> "$GITHUB_ENV"
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "Building $VERSION (versionCode $CODE)"
+          VERSION=$(node -p "require('./app.json').expo.version")
+          CODE=$(node -p "require('./app.json').expo.android.versionCode")
+          case "${TAG#v}" in
+            "$VERSION" | "$VERSION"-*) ;;
+            *) echo "::error::Tag $TAG does not match app.json version $VERSION — bump expo.version and expo.android.versionCode first."; exit 1 ;;
+          esac
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+          echo "Building ${TAG#v} (versionCode $CODE)"
 
       - name: Release keystore
         env:

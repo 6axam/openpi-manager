@@ -8,6 +8,11 @@
 //
 // ABI splits (PIM_ABI_SPLITS=1): one APK per CPU architecture plus a universal APK,
 // so GitHub release downloads stay small.
+//
+// Unsigned release (PIM_UNSIGNED=1): for F-Droid, which signs APKs itself.
+//
+// Always: no "Dependency metadata" signing block. AGP otherwise embeds an encrypted
+// dependency list readable only by Google; F-Droid rejects APKs that contain it.
 const { withAppBuildGradle } = require('expo/config-plugins');
 
 const MARK = '// pim:android-release';
@@ -28,7 +33,7 @@ function addSigning(gradle) {
   // Use it for release builds when the keystore is provided.
   gradle = gradle.replace(
     /(buildTypes\s*\{[\s\S]*?release\s*\{[\s\S]*?)signingConfig\s+signingConfigs\.debug/,
-    `$1signingConfig System.getenv('PIM_KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug`
+    `$1signingConfig System.getenv('PIM_KEYSTORE_FILE') ? signingConfigs.release : (System.getenv('PIM_UNSIGNED') == '1' ? null : signingConfigs.debug)`
   );
   return gradle;
 }
@@ -37,6 +42,10 @@ function addSplits(gradle) {
   if (gradle.includes(`${MARK}:splits`)) return gradle;
   const splits = `
     ${MARK}:splits
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
     splits {
         abi {
             enable System.getenv('PIM_ABI_SPLITS') == '1'

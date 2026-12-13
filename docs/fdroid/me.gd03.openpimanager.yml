@@ -1,0 +1,48 @@
+# F-Droid build recipe — to be submitted to https://gitlab.com/fdroid/fdroiddata
+# as metadata/me.gd03.openpimanager.yml (see docs/fdroid/README.md).
+Categories:
+  - Connectivity
+  - System
+License: MIT
+AuthorName: gd03
+AuthorWebSite: https://gd03.me
+WebSite: https://gd03.me/openpi-manager
+SourceCode: https://github.com/gd03champ/open-pi-manager
+IssueTracker: https://github.com/gd03champ/open-pi-manager/issues
+Changelog: https://github.com/gd03champ/open-pi-manager/blob/HEAD/CHANGELOG.md
+
+AutoName: OpenPi Manager
+
+RepoType: git
+Repo: https://github.com/gd03champ/open-pi-manager.git
+
+Builds:
+  - versionName: 0.1.1
+    versionCode: 101
+    commit: v0.1.1
+    timeout: 10800
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-21-jdk-headless
+      - update-alternatives --auto java
+      - curl -Lo /tmp/node.tar.xz https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz
+      - echo "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2  /tmp/node.tar.xz"
+        | sha256sum -c -
+      - tar xJf /tmp/node.tar.xz --strip-components=1 -C /usr/local
+    init: NPM_CONFIG_AUDIT=false NPM_CONFIG_FUND=false npm ci
+    output: android/app/build/outputs/apk/release/app-release-unsigned.apk
+    rm:
+      - node_modules/@speedshield/react-native-ssh-sftp/ios
+    prebuild: npx expo prebuild --platform android --no-install
+    scandelete:
+      - node_modules
+    build:
+      - cd android
+      - PIM_FLAVOR=foss PIM_UNSIGNED=1 ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+    ndk: 27.1.12297006
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+UpdateCheckData: app.json|"versionCode":\s*(\d+)|.|"version":\s*"([\d.]+)"
+CurrentVersion: 0.1.1
+CurrentVersionCode: 101
