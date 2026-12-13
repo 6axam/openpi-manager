@@ -35,6 +35,8 @@ class FakePiTransport implements Transport {
     return {
       write: async (data) => {
         this.typed.push(data);
+        if (data.includes('exec /bin/sh')) return;
+        if (data.includes('"SH${?}"')) return emit('__PIM_SH0\n');
         if (data.includes('READY')) return emit('__PIM_READY\n');
         const m = data.match(/printf '__PIM_B_%s\\n' (\S+); sudo -k -S -p '__PIM_P''W__' sh '?([^';]+)'?;/);
         if (m) {
@@ -121,6 +123,7 @@ test('passwordless sudo uses plain sudo -n exec', async () => {
   const t = new FakePiTransport();
   const c = new Connection(t, async () => null);
   await c.run('true', { sudo: true, check: false });
-  assert.match(t.execCommands[0], /^sudo -n sh -c /);
+  const script = Buffer.from(t.execCommands[0].match(/PIM_SCRIPT=(\S+)/)![1], 'base64').toString();
+  assert.match(script, /^sudo -n sh -c /);
   assert.equal(t.typed.length, 0);
 });

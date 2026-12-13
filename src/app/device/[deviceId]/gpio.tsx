@@ -65,7 +65,7 @@ export default function GpioScreen() {
           </Text>
           {pin.kind === 'gpio' && (
             <Text numberOfLines={1} style={{ color: t.textFaint, fontSize: 10 }}>
-              {s ? (s.mode === 'alt' ? s.func : `${s.mode === 'output' ? 'OUT' : 'IN'}${s.pull && s.mode === 'input' ? ` ${s.pull}` : ''} · ${s.level ? 'HI' : 'LO'}`) : pin.alt ?? ''}
+              {s ? (s.mode === 'none' ? 'unused' : s.mode === 'alt' ? s.func : `${s.mode === 'output' ? 'OUT' : 'IN'}${s.pull && s.mode === 'input' ? ` ${s.pull}` : ''} · ${s.level ? 'HI' : 'LO'}`) : pin.alt ?? ''}
               {busy === `pin:${pin.bcm}` ? ' …' : ''}
             </Text>
           )}

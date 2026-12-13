@@ -26,6 +26,46 @@ export class CommandError extends Error {
 }
 
 const RC_MARK = '__PIM_RC=';
+
+/**
+ * The SSH server runs exec commands through the user's *login shell*, which
+ * may be bash, zsh, fish, csh… Instead of relying on its syntax, ship the
+ * script base64-encoded and run it with POSIX sh. This one-liner parses the
+ * same way in every common shell (no $?, backslashes or nested quotes).
+ */
+export function posixWrap(script: string): string {
+  return `env PIM_SCRIPT=${toBase64(script)} sh -c 'eval "$(printf %s "$PIM_SCRIPT" | base64 -d)"'`;
+}
+
+const SH_READY = /__PIM_SH0/;
+
+/**
+ * Interactive PTY sessions start in the user's login shell. Switch to /bin/sh
+ * before typing our scripts. The readiness probe uses ${?}, which only a POSIX
+ * shell expands (fish rejects it), so seeing "SH0" proves the switch happened.
+ */
+export async function enterPosixShell(shell: ShellSession, timeoutMs = 15000): Promise<void> {
+  let buf = '';
+  let ready = false;
+  const unsub = shell.onData((c) => {
+    buf += c;
+    if (SH_READY.test(buf)) ready = true;
+  });
+  try {
+    await shell.write(' exec /bin/sh\n');
+    const started = Date.now();
+    while (!ready) {
+      if (Date.now() - started > timeoutMs) throw new Error('Could not start /bin/sh on the device');
+      await shell.write(` printf '__PIM_%s\\n' "SH\${?}"\n`);
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    // Let duplicate probe output drain before the caller starts parsing.
+    await new Promise((r) => setTimeout(r, 200));
+  } finally {
+    unsub();
+  }
+}
+
 const SUDO_HINT =
   'sudo needs a password. Enable "Use password for sudo" in the device settings, or configure passwordless sudo on the Pi.';
 
@@ -91,6 +131,7 @@ class PrivilegedShell {
 
   static async open(transport: Transport): Promise<PrivilegedShell> {
     const shell = await transport.openShell();
+    await enterPosixShell(shell);
     const p = new PrivilegedShell(shell);
     // Leading space + no HISTFILE keeps our commands out of shell history; no echo,
     // no CRLF translation, no pagers or colors so output parses like an exec.
@@ -223,7 +264,7 @@ export class Connection {
   }
 
   private async execWrapped(base: string, raw: string, timeoutMs: number, tag?: string): Promise<RunResult> {
-    const wrapped = `${base} 2>&1; printf '\\n${RC_MARK}%s\\n' "$?"`;
+    const wrapped = posixWrap(`${base} 2>&1; printf '\\n${RC_MARK}%s\\n' "$?"`);
     const out = await this.limiter.run(() => withTimeout(this.transport.exec(wrapped, { tag, raw }), timeoutMs, tag ?? raw.slice(0, 60)));
     const text = out.replace(/\r\n/g, '\n');
     const idx = text.lastIndexOf(RC_MARK);
@@ -293,6 +334,7 @@ export class Connection {
     opts: { sudo?: boolean; tag?: string } = {}
   ): Promise<StreamHandle> {
     const shell: ShellSession = await this.transport.openShell({ tag: opts.tag, raw: command });
+    if (!this.isDemo) await enterPosixShell(shell);
     const password = opts.sudo && !this.isDemo ? await this.sudoPassword() : null;
     // With a password, sudo prompts on the PTY and we type it in (never on a command line).
     const body = !opts.sudo

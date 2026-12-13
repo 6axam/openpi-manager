@@ -63,7 +63,7 @@ export async function networkSummary(conn: Connection): Promise<{ gateway: strin
 
 export async function wifiInfo(conn: Connection): Promise<WifiInfo | null> {
   const out = await conn.text(
-    "ssid=$(iwgetid -r 2>/dev/null || nmcli -t -f active,ssid dev wifi 2>/dev/null | grep '^yes' | cut -d: -f2); [ -n \"$ssid\" ] || exit 0; echo \"ssid=$ssid\"; echo \"signal=$(awk 'NR==3{print int($3)}' /proc/net/wireless)\"; echo \"freq=$(iwgetid -f -r 2>/dev/null)\"",
+    "ssid=$(iwgetid -r 2>/dev/null || nmcli -t -f active,ssid dev wifi 2>/dev/null | grep '^yes' | cut -d: -f2); [ -n \"$ssid\" ] || exit 0; echo \"ssid=$ssid\"; echo \"signal=$(awk 'NR==3{print int($4)}' /proc/net/wireless)\"; echo \"freq=$(iwgetid -f -r 2>/dev/null)\"",
     { tag: 'net.wifi', check: false }
   );
   const ssid = out.match(/ssid=(.*)/)?.[1]?.trim();

@@ -145,6 +145,12 @@ test('GPIO parsers: pinctrl and raspi-gpio', () => {
   assert.equal(pc[4].mode, 'input');
   assert.equal(pc[4].pull, 'up');
   assert.equal(pc[2].mode, 'alt');
+  // Raspberry Pi 5 / Debian 13 output (unconfigured pins report "no" and "--")
+  const pi5 = parsePinctrl('0: ip    pu | hi // ID_SDA/GPIO0 = input\n 2: no    pu | -- // GPIO2 = none\n 17: op dl pd | lo // GPIO17 = output');
+  assert.equal(Object.keys(pi5).length, 3);
+  assert.equal(pi5[0].mode, 'input');
+  assert.equal(pi5[2].mode, 'none');
+  assert.equal(pi5[17].mode, 'output');
   const rg = parseRaspiGpio('GPIO 17: level=0 fsel=1 func=OUTPUT pull=DOWN\nGPIO 2: level=1 fsel=4 alt=0 func=SDA1 pull=UP');
   assert.equal(rg[17].mode, 'output');
   assert.equal(rg[17].level, 0);

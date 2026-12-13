@@ -35,7 +35,8 @@ export const HEADER: HeaderPin[] = [
 
 export interface PinState {
   bcm: number;
-  mode: 'input' | 'output' | 'alt';
+  /** 'none' = not configured (Pi 5 pinctrl reports fsel "no" and level "--"). */
+  mode: 'input' | 'output' | 'alt' | 'none';
   /** Raw function name, e.g. "input", "output", "SDA1", "a0". */
   func: string;
   level: 0 | 1;
@@ -47,14 +48,14 @@ export type GpioTool = 'pinctrl' | 'raspi-gpio';
 export function parsePinctrl(out: string): Record<number, PinState> {
   const map: Record<number, PinState> = {};
   for (const line of out.split('\n')) {
-    // " 17: op dh pd | hi // GPIO17 = output"
-    const m = line.match(/^\s*(\d+):\s+(\S+)(.*?)\|\s*(hi|lo)\s*\/\/\s*\S+\s*=\s*(\S+)/);
+    // " 17: op dh pd | hi // GPIO17 = output"   (Pi 5: " 2: no    pu | -- // GPIO2 = none")
+    const m = line.match(/^\s*(\d+):\s+(\S+)(.*?)\|\s*(hi|lo|--)\s*\/\/\s*\S+\s*=\s*(\S+)/);
     if (!m) continue;
     const fsel = m[2];
     const flags = m[3];
     map[Number(m[1])] = {
       bcm: Number(m[1]),
-      mode: fsel === 'ip' ? 'input' : fsel === 'op' ? 'output' : 'alt',
+      mode: fsel === 'ip' ? 'input' : fsel === 'op' ? 'output' : fsel === 'no' ? 'none' : 'alt',
       func: m[5],
       level: m[4] === 'hi' ? 1 : 0,
       pull: /\bpu\b/.test(flags) ? 'up' : /\bpd\b/.test(flags) ? 'down' : /\bpn\b/.test(flags) ? 'none' : '',

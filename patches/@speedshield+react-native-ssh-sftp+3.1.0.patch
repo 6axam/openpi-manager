@@ -73,7 +73,7 @@ index 0000000..917a11f
 \ No newline at end of file
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/aar_main_jar/release/syncReleaseLibJars/classes.jar b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/aar_main_jar/release/syncReleaseLibJars/classes.jar
 new file mode 100644
-index 0000000..773d856
+index 0000000..82e88e1
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/aar_main_jar/release/syncReleaseLibJars/classes.jar differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/aar_metadata/release/writeReleaseAarMetadata/aar-metadata.properties b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/aar_metadata/release/writeReleaseAarMetadata/aar-metadata.properties
 new file mode 100644
@@ -117,7 +117,7 @@ new file mode 100644
 index 0000000..e69de29
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/compile_library_classes_jar/release/bundleLibCompileToJarRelease/classes.jar b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/compile_library_classes_jar/release/bundleLibCompileToJarRelease/classes.jar
 new file mode 100644
-index 0000000..d93042a
+index 0000000..f7f926b
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/compile_library_classes_jar/release/bundleLibCompileToJarRelease/classes.jar differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar
 new file mode 100644
@@ -331,7 +331,7 @@ index 0000000..6f7e4ef
 +-dontnote java.lang.invoke.**
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/full_jar/release/createFullJarRelease/full.jar b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/full_jar/release/createFullJarRelease/full.jar
 new file mode 100644
-index 0000000..56a8c10
+index 0000000..37a0c37
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/full_jar/release/createFullJarRelease/full.jar differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
 new file mode 100644
@@ -1137,7 +1137,7 @@ index 0000000..8fcf5e9
 +</variant>
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/local_aar_for_lint/release/out.aar b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/local_aar_for_lint/release/out.aar
 new file mode 100644
-index 0000000..2ee8748
+index 0000000..7a59637
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/local_aar_for_lint/release/out.aar differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt
 new file mode 100644
@@ -1214,7 +1214,7 @@ index 0000000..08f4ebe
 \ No newline at end of file
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/runtime_library_classes_jar/release/bundleLibRuntimeToJarRelease/classes.jar b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/runtime_library_classes_jar/release/bundleLibRuntimeToJarRelease/classes.jar
 new file mode 100644
-index 0000000..27d7dda
+index 0000000..5a2c26e
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/runtime_library_classes_jar/release/bundleLibRuntimeToJarRelease/classes.jar differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt b/node_modules/@speedshield/react-native-ssh-sftp/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt
 new file mode 100644
@@ -1581,7 +1581,7 @@ index 0000000..608b43a
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileDebugKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab
 new file mode 100644
-index 0000000..bdf584a
+index 0000000..2d4bde5
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream
 new file mode 100644
@@ -1595,10 +1595,22 @@ diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotli
 new file mode 100644
 index 0000000..2a17e6e
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.len differ
+diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values
+new file mode 100644
+index 0000000..62d72c8
+Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at
 new file mode 100644
-index 0000000..865a2f1
+index 0000000..d3dfa99
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at differ
+diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.s b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.s
+new file mode 100644
+index 0000000..26defbe
+--- /dev/null
++++ b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.s
+@@ -0,0 +1 @@
++ê
+\ No newline at end of file
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i
 new file mode 100644
 index 0000000..f16ae9e
@@ -1609,7 +1621,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab
 new file mode 100644
-index 0000000..81e26a8
+index 0000000..ffc9a5a
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream
 new file mode 100644
@@ -1625,7 +1637,7 @@ index 0000000..817b326
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at
 new file mode 100644
-index 0000000..92b2b7d
+index 0000000..275616d
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i
 new file mode 100644
@@ -1637,7 +1649,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab
 new file mode 100644
-index 0000000..eaa1001
+index 0000000..c005795
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream
 new file mode 100644
@@ -1653,7 +1665,7 @@ index 0000000..817b326
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at
 new file mode 100644
-index 0000000..1763e25
+index 0000000..11c5c6d
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i
 new file mode 100644
@@ -1665,7 +1677,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab
 new file mode 100644
-index 0000000..33e0b16
+index 0000000..5ec106b
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream
 new file mode 100644
@@ -1679,10 +1691,22 @@ diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotli
 new file mode 100644
 index 0000000..51b3725
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.len differ
+diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values
+new file mode 100644
+index 0000000..e94ff9c
+Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at
 new file mode 100644
-index 0000000..55ff16f
+index 0000000..602f996
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at differ
+diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.s b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.s
+new file mode 100644
+index 0000000..9ef58b3
+--- /dev/null
++++ b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.s
+@@ -0,0 +1 @@
++Ã
+\ No newline at end of file
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i
 new file mode 100644
 index 0000000..a77fc8f
@@ -1693,7 +1717,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab
 new file mode 100644
-index 0000000..bdf584a
+index 0000000..ba223c2
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream
 new file mode 100644
@@ -1709,7 +1733,7 @@ index 0000000..2a17e6e
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.values.at
 new file mode 100644
-index 0000000..46d6744
+index 0000000..6fcb00a
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.values.at differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i
 new file mode 100644
@@ -1721,7 +1745,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab
 new file mode 100644
-index 0000000..14515c5
+index 0000000..61941eb
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream
 new file mode 100644
@@ -1737,7 +1761,7 @@ index 0000000..eb0b8a0
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at
 new file mode 100644
-index 0000000..bd28602
+index 0000000..8f2887d
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i
 new file mode 100644
@@ -1749,7 +1773,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab
 new file mode 100644
-index 0000000..bdf584a
+index 0000000..60eea0d
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream
 new file mode 100644
@@ -1765,7 +1789,7 @@ index 0000000..2a17e6e
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at
 new file mode 100644
-index 0000000..3237189
+index 0000000..4b2a467
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i
 new file mode 100644
@@ -1777,7 +1801,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab
 new file mode 100644
-index 0000000..77ebe9d
+index 0000000..caec61e
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream
 new file mode 100644
@@ -1793,7 +1817,7 @@ index 0000000..93a595b
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.values.at
 new file mode 100644
-index 0000000..d77cccf
+index 0000000..4277d55
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.values.at differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i
 new file mode 100644
@@ -1805,7 +1829,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab
 new file mode 100644
-index 0000000..2f7df24
+index 0000000..ccce462
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream
 new file mode 100644
@@ -1821,7 +1845,7 @@ index 0000000..9e27f73
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.values.at
 new file mode 100644
-index 0000000..cda8f02
+index 0000000..2f8a883
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.values.at differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i
 new file mode 100644
@@ -1833,16 +1857,16 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/counters.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/counters.tab
 new file mode 100644
-index 0000000..166c057
+index 0000000..2ceb12b
 --- /dev/null
 +++ b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/counters.tab
 @@ -0,0 +1,2 @@
-+1
++2
 +0
 \ No newline at end of file
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab
 new file mode 100644
-index 0000000..bdf584a
+index 0000000..5966749
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream
 new file mode 100644
@@ -1858,7 +1882,7 @@ index 0000000..2a17e6e
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at
 new file mode 100644
-index 0000000..5875372
+index 0000000..7d30a43
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i
 new file mode 100644
@@ -1870,51 +1894,55 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab
 new file mode 100644
-index 0000000..8aad32b
+index 0000000..5bb8ab9
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream
 new file mode 100644
-index 0000000..08e7df1
+index 0000000..100d205
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len
 new file mode 100644
-index 0000000..b7da01d
+index 0000000..ccfcbf4
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len
 new file mode 100644
-index 0000000..2a17e6e
+index 0000000..01bdaa1
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at
 new file mode 100644
-index 0000000..b846eef
+index 0000000..77bc3d8
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at differ
+diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i
+new file mode 100644
+index 0000000..f768a77
+Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len
 new file mode 100644
-index 0000000..1b1cb4d
+index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab
 new file mode 100644
-index 0000000..45cd3db
+index 0000000..c801ba6
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream
 new file mode 100644
-index 0000000..0c640c9
+index 0000000..d2e372b
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len
 new file mode 100644
-index 0000000..d4d3c51
+index 0000000..134a031
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.len b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.len
 new file mode 100644
-index 0000000..3dd47a7
+index 0000000..1ef0bdc
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at
 new file mode 100644
-index 0000000..40a62c4
+index 0000000..774f56c
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab_i b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab_i
 new file mode 100644
-index 0000000..9ec4fcc
+index 0000000..bd72f96
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab_i differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len
 new file mode 100644
@@ -1922,15 +1950,15 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/last-build.bin b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/last-build.bin
 new file mode 100644
-index 0000000..2f85a15
+index 0000000..6b47590
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/cacheable/last-build.bin differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin
 new file mode 100644
-index 0000000..17dbbec
+index 0000000..fd6876c
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/kotlin/compileReleaseKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/outputs/aar/speedshield-react-native-ssh-sftp-release.aar b/node_modules/@speedshield/react-native-ssh-sftp/android/build/outputs/aar/speedshield-react-native-ssh-sftp-release.aar
 new file mode 100644
-index 0000000..e654774
+index 0000000..816f937
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/outputs/aar/speedshield-react-native-ssh-sftp-release.aar differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/outputs/logs/manifest-merger-release-report.txt b/node_modules/@speedshield/react-native-ssh-sftp/android/build/outputs/logs/manifest-merger-release-report.txt
 new file mode 100644
@@ -2348,11 +2376,11 @@ index 0000000..18c1a41
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$SSHClient.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$1$4$1.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$1$4$1.class
 new file mode 100644
-index 0000000..09c3939
+index 0000000..13f2327
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$1$4$1.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$1$8$1.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$1$8$1.class
 new file mode 100644
-index 0000000..518f998
+index 0000000..ecddd65
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$1$8$1.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$1.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$1.class
 new file mode 100644
@@ -2364,7 +2392,7 @@ index 0000000..f29ab86
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$10.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$11.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$11.class
 new file mode 100644
-index 0000000..d554e13
+index 0000000..7384e84
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$11.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$12.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$12.class
 new file mode 100644
@@ -2392,7 +2420,7 @@ index 0000000..3632378
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$17.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$18.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$18.class
 new file mode 100644
-index 0000000..abb48d6
+index 0000000..36d0974
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$18.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$19.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$19.class
 new file mode 100644
@@ -2408,7 +2436,7 @@ index 0000000..6e21975
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$20.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$21.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$21.class
 new file mode 100644
-index 0000000..3061754
+index 0000000..b3f1d82
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$21.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$22.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$22.class
 new file mode 100644
@@ -2420,7 +2448,7 @@ index 0000000..65633e0
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$23.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$24.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$24.class
 new file mode 100644
-index 0000000..5ba51f6
+index 0000000..5ca560f
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$24.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$25.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$25.class
 new file mode 100644
@@ -2432,7 +2460,7 @@ index 0000000..587db9c
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$26.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$27.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$27.class
 new file mode 100644
-index 0000000..1049171
+index 0000000..fc2830e
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$27.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$28.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$28.class
 new file mode 100644
@@ -2440,7 +2468,7 @@ index 0000000..d8fb648
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$28.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$29.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$29.class
 new file mode 100644
-index 0000000..42b5e2b
+index 0000000..e9e4ba1
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$29.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$3.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$3.class
 new file mode 100644
@@ -2456,7 +2484,7 @@ index 0000000..fad053d
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$31.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$32.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$32.class
 new file mode 100644
-index 0000000..4f13229
+index 0000000..424db13
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$32.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$33.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$33.class
 new file mode 100644
@@ -2472,7 +2500,7 @@ index 0000000..d5d6f35
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$35.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$36.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$36.class
 new file mode 100644
-index 0000000..ce42d32
+index 0000000..81003d1
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$36.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$37.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$37.class
 new file mode 100644
@@ -2484,11 +2512,11 @@ index 0000000..3cd11d4
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$38.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$39.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$39.class
 new file mode 100644
-index 0000000..b36c7d4
+index 0000000..5f6414c
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$39.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$4.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$4.class
 new file mode 100644
-index 0000000..9cf64e6
+index 0000000..8c9da0a
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$4.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$40.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$40.class
 new file mode 100644
@@ -2500,7 +2528,7 @@ index 0000000..76a251c
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$41.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$42.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$42.class
 new file mode 100644
-index 0000000..f7dc1e7
+index 0000000..d9138d9
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$42.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$43.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$43.class
 new file mode 100644
@@ -2512,7 +2540,7 @@ index 0000000..40e0734
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$44.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$45.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$45.class
 new file mode 100644
-index 0000000..af5e1fa
+index 0000000..b932698
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$45.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$46.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$46.class
 new file mode 100644
@@ -2528,7 +2556,7 @@ index 0000000..4c5fd9b
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$48.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$49.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$49.class
 new file mode 100644
-index 0000000..5e22569
+index 0000000..120bbd6
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$49.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$5.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$5.class
 new file mode 100644
@@ -2548,7 +2576,7 @@ index 0000000..7b843aa
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$52.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$53.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$53.class
 new file mode 100644
-index 0000000..eba1aa9
+index 0000000..fbdce53
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$53.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$54.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$54.class
 new file mode 100644
@@ -2564,7 +2592,7 @@ index 0000000..bb590e4
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$56.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$57.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$57.class
 new file mode 100644
-index 0000000..02b8d40
+index 0000000..77dc041
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$57.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$58.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$58.class
 new file mode 100644
@@ -2588,7 +2616,7 @@ index 0000000..b863aa7
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$61.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$62.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$62.class
 new file mode 100644
-index 0000000..aab6b32
+index 0000000..375bb35
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$62.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$63.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$63.class
 new file mode 100644
@@ -2596,7 +2624,7 @@ index 0000000..a2e0acd
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$63.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$64.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$64.class
 new file mode 100644
-index 0000000..32165f6
+index 0000000..74a3dd0
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$64.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$7.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$AsyncFunctionWithPromise$7.class
 new file mode 100644
@@ -2620,7 +2648,7 @@ index 0000000..1bbeb00
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$10.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$11.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$11.class
 new file mode 100644
-index 0000000..a7e16ec
+index 0000000..1bdc705
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$11.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$12.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$12.class
 new file mode 100644
@@ -2628,7 +2656,7 @@ index 0000000..9fcdc16
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$12.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$13.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$13.class
 new file mode 100644
-index 0000000..56048df
+index 0000000..9bc65f6
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$13.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$14.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$14.class
 new file mode 100644
@@ -2636,7 +2664,7 @@ index 0000000..bdd85d4
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$14.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$15.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$15.class
 new file mode 100644
-index 0000000..eeaab65
+index 0000000..67e4958
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$15.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$2.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$2.class
 new file mode 100644
@@ -2660,7 +2688,7 @@ index 0000000..9c893aa
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$6.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$7.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$7.class
 new file mode 100644
-index 0000000..0c051a4
+index 0000000..eedded0
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$7.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$8.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$8.class
 new file mode 100644
@@ -2668,7 +2696,7 @@ index 0000000..32c5e4a
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$8.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$9.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$9.class
 new file mode 100644
-index 0000000..e469596
+index 0000000..3b32af5
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$Function$9.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$FunctionWithoutArgs$1.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$FunctionWithoutArgs$1.class
 new file mode 100644
@@ -2676,14 +2704,14 @@ index 0000000..a801924
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule$definition$lambda$32$$inlined$FunctionWithoutArgs$1.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule.class
 new file mode 100644
-index 0000000..9e14576
+index 0000000..53b8ae4
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModule.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModuleKt.class b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModuleKt.class
 new file mode 100644
 index 0000000..88b5149
 Binary files /dev/null and b/node_modules/@speedshield/react-native-ssh-sftp/android/build/tmp/kotlin-classes/release/com/speedshield/rnssh/RNSSHClientModuleKt.class differ
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt
-index d3e638b..dffdad4 100644
+index d3e638b..5a89cdf 100644
 --- a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt
 +++ b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt
 @@ -6,7 +6,11 @@ import com.jcraft.jsch.Channel
@@ -2797,17 +2825,68 @@ index d3e638b..dffdad4 100644
      AsyncFunction("connectToHostByPassword") { host: String, port: Int, username: String, password: String, key: String, loginTimeoutMs: Int?, promise: Promise ->
        connectToHost(host, port, username, password, null, key, loginTimeoutMs, promise)
      }
-@@ -123,22 +205,28 @@ class RNSSHClientModule : Module() {
+@@ -99,22 +181,32 @@ class RNSSHClientModule : Module() {
+       connectToHost(host, port, username, null, passwordOrKey, key, loginTimeoutMs, promise)
+     }
+ 
++    // pi-manager patch: (1) attach the output stream BEFORE connect() â€” JSch drops
++    // output that arrives earlier, so fast commands returned nothing; (2) always
++    // disconnect the channel (leaked channels hit sshd's MaxSessions limit);
++    // (3) read raw output instead of re-joining lines; (4) run on a worker thread
++    // so a long command doesn't block other calls.
+     AsyncFunction("execute") { command: String, key: String, promise: Promise ->
+-      try {
+-        val client = clientOrThrow(key)
+-        val channel = client.session!!.openChannel("exec") as ChannelExec
+-        channel.setCommand(command)
+-        channel.connect()
+-
+-        val response = StringBuilder()
+-        BufferedReader(InputStreamReader(channel.inputStream)).useLines { lines ->
+-          lines.forEach { response.append(it).append("\r\n") }
++      Thread {
++        var channel: ChannelExec? = null
++        try {
++          val client = clientOrThrow(key)
++          channel = client.session!!.openChannel("exec") as ChannelExec
++          channel.setCommand(command)
++          channel.setInputStream(null)
++          val stdout = channel.inputStream
++          val stderr = channel.errStream
++          channel.connect(15000)
++          val out = String(stdout.readBytes(), Charsets.UTF_8)
++          val err = String(stderr.readBytes(), Charsets.UTF_8)
++          promise.resolve(if (err.isEmpty()) out else out + err)
++        } catch (e: Exception) {
++          Log.e(TAG, "Error executing command: ${e.message}", e)
++          promise.reject(TAG, e.message, e)
++        } finally {
++          try { channel?.disconnect() } catch (_: Exception) {}
+         }
+-        promise.resolve(response.toString())
+-      } catch (e: Exception) {
+-        Log.e(TAG, "Error executing command: ${e.message}")
+-        promise.reject(TAG, e.message, e)
+-      }
++      }.start()
+     }
+ 
+     AsyncFunction("startShell") { key: String, ptyType: String, promise: Promise ->
+@@ -123,22 +215,31 @@ class RNSSHClientModule : Module() {
            val client = clientOrThrow(key)
            val channel = client.session!!.openChannel("shell") as ChannelShell
            channel.setPtyType(ptyType)
 +          channel.setPtySize(80, 24, 640, 480)
++          // pi-manager patch: get the streams before connect() so early output isn't dropped.
++          val shellIn = channel.inputStream
++          val shellOut = channel.outputStream
            channel.connect()
  
            client.channel = channel
 -          client.bufferedReader = BufferedReader(InputStreamReader(channel.inputStream))
-+          client.bufferedReader = BufferedReader(InputStreamReader(channel.inputStream, Charsets.UTF_8))
-           client.dataOutputStream = DataOutputStream(channel.outputStream)
+-          client.dataOutputStream = DataOutputStream(channel.outputStream)
++          client.bufferedReader = BufferedReader(InputStreamReader(shellIn, Charsets.UTF_8))
++          client.dataOutputStream = DataOutputStream(shellOut)
  
            promise.resolve(null)
  
@@ -2829,7 +2908,7 @@ index d3e638b..dffdad4 100644
                }
              )
            }
-@@ -152,7 +240,7 @@ class RNSSHClientModule : Module() {
+@@ -152,7 +253,7 @@ class RNSSHClientModule : Module() {
      AsyncFunction("writeToShell") { str: String, key: String, promise: Promise ->
        try {
          val client = clientOrThrow(key)
@@ -2838,7 +2917,7 @@ index d3e638b..dffdad4 100644
          client.dataOutputStream!!.flush()
          promise.resolve(null)
        } catch (e: Exception) {
-@@ -433,8 +521,10 @@ class RNSSHClientModule : Module() {
+@@ -433,8 +534,10 @@ class RNSSHClientModule : Module() {
          val session = jsch.getSession(username, host, port)
          password?.let { session.setPassword(it) }
  
@@ -2850,7 +2929,7 @@ index d3e638b..dffdad4 100644
          )
          // JSch applies this to the TCP connect and to each read during the handshake, then clears the read timeout.
          session.connect(loginTimeoutMs ?: 0)
-@@ -445,8 +535,11 @@ class RNSSHClientModule : Module() {
+@@ -445,8 +548,11 @@ class RNSSHClientModule : Module() {
            promise.resolve(null)
          }
        } catch (e: Exception) {
