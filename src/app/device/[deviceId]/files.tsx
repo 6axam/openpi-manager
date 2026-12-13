@@ -5,7 +5,9 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { BackHandler, FlatList, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { BackHandler, FlatList, Pressable, RefreshControl, ScrollView, View } from 'react-native';
+
+import { Text } from '../../../components/Text';
 
 import { actionSheet, confirm, prompt, SheetAction, toast, toastError } from '../../../components/dialogs';
 import { Badge, Button, EmptyState, ErrorBanner, IconButton, IconName, Loading, Muted, Row, SearchBar } from '../../../components/ui';

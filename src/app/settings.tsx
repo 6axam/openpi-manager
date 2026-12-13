@@ -33,8 +33,8 @@ export default function SettingsScreen() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: 'Settings' }} />
+    <Screen title="Settings">
+      <Stack.Screen options={{ title: '' }} />
       <SectionLabel>Appearance</SectionLabel>
       <Segmented
         value={settings.themeMode}

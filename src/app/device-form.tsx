@@ -113,8 +113,8 @@ export default function DeviceForm() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: existing ? 'Edit device' : 'Add device' }} />
+    <Screen title={existing ? 'Edit device' : 'Add a device'} subtitle={existing ? undefined : 'Connect to your Raspberry Pi over SSH.'}>
+      <Stack.Screen options={{ title: '' }} />
       {existing?.demo && <InfoBanner>This is the simulated demo device. Only name and color can be changed.</InfoBanner>}
 
       <Field label="Name" value={name} onChangeText={setName} placeholder="Living room Pi" autoCapitalize="words" />

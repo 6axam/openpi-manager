@@ -45,10 +45,10 @@ export default function LogsScreen() {
   }, [logs.data, filter]);
 
   return (
-    <Screen refreshing={logs.refreshing} onRefresh={logs.refresh}>
+    <Screen title="Logs" refreshing={logs.refreshing} onRefresh={logs.refresh}>
       <Stack.Screen
         options={{
-          title: 'Logs',
+          title: '',
           headerRight: () => (
             <Row gap={0}>
               <IconButton icon={follow ? 'pause-circle' : 'play-circle-outline'} onPress={() => setFollow((f) => !f)} accessibilityLabel="Auto refresh" />

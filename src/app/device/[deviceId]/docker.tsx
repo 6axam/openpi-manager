@@ -1,6 +1,8 @@
 import { router, Stack } from 'expo-router';
 import React, { useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+
+import { Text } from '../../../components/Text';
 
 import { Bar } from '../../../components/charts';
 import { actionSheet, confirm, prompt, SheetAction } from '../../../components/dialogs';
@@ -169,8 +171,8 @@ export default function DockerScreen() {
   };
 
   return (
-    <Screen refreshing={containers.refreshing || images.refreshing} onRefresh={() => (tab === 'containers' ? (containers.refresh(), stats.refresh()) : (images.refresh(), df.refresh()))}>
-      <Stack.Screen options={{ title: 'Docker', headerRight: () => <IconButton icon="cloud-download-outline" onPress={pull} accessibilityLabel="Pull image" /> }} />
+    <Screen title="Docker" refreshing={containers.refreshing || images.refreshing} onRefresh={() => (tab === 'containers' ? (containers.refresh(), stats.refresh()) : (images.refresh(), df.refresh()))}>
+      <Stack.Screen options={{ title: '', headerRight: () => <IconButton icon="cloud-download-outline" onPress={pull} accessibilityLabel="Pull image" /> }} />
       <Segmented
         value={tab}
         onChange={setTab}

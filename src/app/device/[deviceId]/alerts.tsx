@@ -4,7 +4,9 @@ import * as Crypto from 'expo-crypto';
 import * as Linking from 'expo-linking';
 import { Stack } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, Switch, Text, View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
+
+import { Text } from '../../../components/Text';
 
 import { actionSheet, confirm, toast } from '../../../components/dialogs';
 import { Badge, Body, Button, Card, ErrorBanner, Field, IconButton, InfoBanner, ListCard, ListItem, Loading, Muted, Row, Screen, SectionLabel, Segmented, SwitchRow } from '../../../components/ui';
@@ -65,8 +67,8 @@ export default function AlertsScreen() {
 
   if (!draft || !s) {
     return (
-      <Screen>
-        <Stack.Screen options={{ title: 'Alerts' }} />
+      <Screen title="Alerts">
+        <Stack.Screen options={{ title: '' }} />
         <ErrorBanner error={status.error} onRetry={status.refresh} />
         {!status.error && <Loading label="Loading alert status…" />}
       </Screen>
@@ -130,8 +132,8 @@ export default function AlertsScreen() {
   const hook = draft.channels.webhook;
 
   return (
-    <Screen refreshing={status.refreshing} onRefresh={status.refresh}>
-      <Stack.Screen options={{ title: 'Alerts', headerRight: () => (dirty ? <Button small title="Apply" loading={busy === 'apply'} onPress={apply} /> : null) }} />
+    <Screen title="Alerts" refreshing={status.refreshing} onRefresh={status.refresh}>
+      <Stack.Screen options={{ title: '', headerRight: () => (dirty ? <Button small title="Apply" loading={busy === 'apply'} onPress={apply} /> : null) }} />
 
       <Card>
         <Row style={{ justifyContent: 'space-between' }}>

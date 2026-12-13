@@ -1,3 +1,4 @@
+import { DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold, DMSans_700Bold, useFonts } from '@expo-google-fonts/dm-sans';
 import { Ionicons } from '@expo/vector-icons';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { router, Stack, usePathname } from 'expo-router';
@@ -9,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DialogHost } from '../components/dialogs';
 import { TelemetryConsent } from '../components/TelemetryConsent';
 import { applyTelemetryConsent, logScreen } from '../lib/flavor/telemetry';
+import { FONT } from '../components/Text';
 import { Button, H2, Loading, Muted } from '../components/ui';
 import { setupNotificationHandling } from '../lib/flavor/push';
 import { useAppStore } from '../lib/store/appStore';
@@ -57,7 +59,9 @@ function AppLock({ children }: { children: React.ReactNode }) {
 
 export default function RootLayout() {
   const t = useTheme();
-  const hydrated = useAppStore((s) => s.hydrated);
+  const storeHydrated = useAppStore((s) => s.hydrated);
+  const [fontsLoaded, fontError] = useFonts({ DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold, DMSans_700Bold });
+  const hydrated = storeHydrated && (fontsLoaded || !!fontError);
 
   const pathname = usePathname();
   const telemetry = useAppStore((s) => s.settings.telemetry);
@@ -87,18 +91,18 @@ export default function RootLayout() {
         <AppLock>
           <Stack
             screenOptions={{
-              headerStyle: { backgroundColor: t.surface },
+              headerStyle: { backgroundColor: t.bg },
               headerTintColor: t.text,
-              headerTitleStyle: { color: t.text, fontWeight: '600' },
+              headerTitleStyle: { color: t.text, fontFamily: FONT.semibold, fontSize: 17 },
               headerShadowVisible: false,
               contentStyle: { backgroundColor: t.bg },
               headerBackButtonDisplayMode: 'minimal',
             }}
           >
-            <Stack.Screen name="index" options={{ title: 'OpenPi Manager' }} />
-            <Stack.Screen name="device-form" options={{ title: 'Device', presentation: 'modal' }} />
-            <Stack.Screen name="settings" options={{ title: 'Settings' }} />
-            <Stack.Screen name="keys" options={{ title: 'SSH Keys' }} />
+            <Stack.Screen name="index" options={{ title: '' }} />
+            <Stack.Screen name="device-form" options={{ title: '', presentation: 'modal' }} />
+            <Stack.Screen name="settings" options={{ title: '' }} />
+            <Stack.Screen name="keys" options={{ title: '' }} />
             <Stack.Screen name="device/[deviceId]/terminal" options={{ title: 'Terminal', headerStyle: { backgroundColor: '#0d1117' }, headerTintColor: '#e6edf3', headerTitleStyle: { color: '#e6edf3' } }} />
           </Stack>
           <DialogHost />

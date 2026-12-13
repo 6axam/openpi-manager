@@ -27,8 +27,8 @@ export default function PackagesScreen() {
   const list = upg.data ?? [];
 
   return (
-    <Screen refreshing={upg.refreshing} onRefresh={() => (upg.refresh(), reboot.refresh())}>
-      <Stack.Screen options={{ title: 'Updates & packages' }} />
+    <Screen title="Updates & packages" refreshing={upg.refreshing} onRefresh={() => (upg.refresh(), reboot.refresh())}>
+      <Stack.Screen options={{ title: '' }} />
       {reboot.data && (
         <InfoBanner color={t.warning} icon="refresh-circle">
           A reboot is required to finish installing updates.

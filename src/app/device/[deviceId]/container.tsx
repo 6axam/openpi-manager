@@ -1,6 +1,8 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+
+import { Text } from '../../../components/Text';
 
 import { Bar, MetricChart, pushHistory } from '../../../components/charts';
 import { actionSheet, confirm } from '../../../components/dialogs';

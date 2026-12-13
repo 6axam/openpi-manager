@@ -41,8 +41,8 @@ export default function NetworkScreen() {
   };
 
   return (
-    <Screen refreshing={ifaces.refreshing} onRefresh={() => (ifaces.refresh(), summary.refresh(), wifi.refresh())}>
-      <Stack.Screen options={{ title: 'Network' }} />
+    <Screen title="Network" refreshing={ifaces.refreshing} onRefresh={() => (ifaces.refresh(), summary.refresh(), wifi.refresh())}>
+      <Stack.Screen options={{ title: '' }} />
       <ErrorBanner error={ifaces.error} onRetry={ifaces.refresh} />
 
       {(summary.data || wifi.data) && (

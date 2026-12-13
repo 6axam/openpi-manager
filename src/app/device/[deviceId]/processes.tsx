@@ -1,6 +1,8 @@
 import { router, Stack } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, View } from 'react-native';
+
+import { Text } from '../../../components/Text';
 
 import { Bar } from '../../../components/charts';
 import { actionSheet, confirm } from '../../../components/dialogs';

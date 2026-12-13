@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+
+import { FONT, Text } from './Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
 
@@ -105,7 +107,7 @@ export function DialogHost() {
               onPress={(e) => e.stopPropagation()}
               style={[
                 dialog?.kind === 'sheet' ? styles.sheet : styles.dialog,
-                { backgroundColor: t.surface, borderColor: t.border },
+                { backgroundColor: t.surface },
                 dialog?.kind === 'sheet' && { paddingBottom: insets.bottom + spacing.md },
               ]}
             >
@@ -120,9 +122,9 @@ export function DialogHost() {
         {toasts.map((x) => (
           <View
             key={x.id}
-            style={[styles.toast, { backgroundColor: x.kind === 'error' ? t.danger : x.kind === 'success' ? t.success : t.dark ? '#2A2F38' : '#11151C' }]}
+            style={[styles.toast, t.shadow, { backgroundColor: x.kind === 'error' ? t.danger : t.dark ? '#2C2C31' : '#222222' }]}
           >
-            <Ionicons name={x.kind === 'error' ? 'alert-circle' : x.kind === 'success' ? 'checkmark-circle' : 'information-circle'} size={18} color="#fff" />
+            <Ionicons name={x.kind === 'error' ? 'alert-circle' : x.kind === 'success' ? 'checkmark-circle' : 'information-circle'} size={18} color={x.kind === 'success' ? '#4ADE80' : '#fff'} />
             <Text style={{ color: '#fff', flexShrink: 1, fontSize: 14 }}>{x.message}</Text>
           </View>
         ))}
@@ -143,7 +145,7 @@ function ConfirmBody({ d }: { d: Extract<Dialog, { kind: 'confirm' }> }) {
   return (
     <View>
       <Text style={[styles.title, { color: t.text }]}>{d.opts.title}</Text>
-      {d.opts.message && <Text style={{ color: t.textMuted, fontSize: 14, marginTop: 8, lineHeight: 20 }}>{d.opts.message}</Text>}
+      {d.opts.message && <Text style={{ color: t.textMuted, fontSize: 15, marginTop: 10, lineHeight: 22 }}>{d.opts.message}</Text>}
       <View style={styles.actions}>
         <Button variant="secondary" title="Cancel" onPress={() => dismiss(d)} style={{ flex: 1 }} />
         <Button
@@ -184,7 +186,7 @@ function PromptBody({ d }: { d: Extract<Dialog, { kind: 'prompt' }> }) {
         autoCorrect={false}
         onSubmitEditing={submit}
         selectTextOnFocus
-        style={{ borderWidth: 1, borderColor: t.border, borderRadius: radius.md, padding: 12, marginTop: 16, color: t.text, backgroundColor: t.bg, fontSize: 15 }}
+        style={{ borderWidth: 2, borderColor: t.ink, borderRadius: radius.sm + 2, padding: 14, marginTop: 18, color: t.text, backgroundColor: t.surface, fontSize: 16, fontFamily: FONT.regular }}
       />
       <View style={styles.actions}>
         <Button variant="secondary" title="Cancel" onPress={() => dismiss(d)} style={{ flex: 1 }} />
@@ -200,7 +202,7 @@ function SheetBody({ d }: { d: Extract<Dialog, { kind: 'sheet' }> }) {
     <View>
       <View style={[styles.grabber, { backgroundColor: t.border }]} />
       {d.title && (
-        <Text numberOfLines={1} style={{ color: t.textMuted, fontSize: 13, fontWeight: '600', textAlign: 'center', marginBottom: 8, paddingHorizontal: 16 }}>
+        <Text numberOfLines={1} style={{ color: t.textMuted, fontSize: 13, fontWeight: '500', textAlign: 'center', marginBottom: 6, paddingHorizontal: 24 }}>
           {d.title}
         </Text>
       )}
@@ -214,8 +216,8 @@ function SheetBody({ d }: { d: Extract<Dialog, { kind: 'sheet' }> }) {
           }}
           style={({ pressed }) => [styles.sheetItem, pressed && { backgroundColor: t.surfaceAlt }]}
         >
-          {a.icon && <Ionicons name={a.icon} size={20} color={a.destructive ? t.danger : t.text} />}
-          <Text style={{ color: a.destructive ? t.danger : t.text, fontSize: 16 }}>{a.label}</Text>
+          {a.icon && <Ionicons name={a.icon} size={22} color={a.destructive ? t.danger : t.text} />}
+          <Text style={{ color: a.destructive ? t.danger : t.text, fontSize: 16, fontWeight: '500' }}>{a.label}</Text>
         </Pressable>
       ))}
       <Pressable onPress={close} style={({ pressed }) => [styles.sheetItem, { justifyContent: 'center' }, pressed && { backgroundColor: t.surfaceAlt }]}>
@@ -226,13 +228,13 @@ function SheetBody({ d }: { d: Extract<Dialog, { kind: 'sheet' }> }) {
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: '#0009', justifyContent: 'center', padding: spacing.lg },
-  dialog: { borderRadius: radius.lg, padding: spacing.xl, borderWidth: StyleSheet.hairlineWidth, maxWidth: 440, width: '100%', alignSelf: 'center' },
-  sheet: { borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingTop: 8, borderWidth: StyleSheet.hairlineWidth, marginHorizontal: -spacing.lg, marginBottom: -spacing.lg },
-  title: { fontSize: 18, fontWeight: '700' },
+  backdrop: { flex: 1, backgroundColor: '#00000066', justifyContent: 'center', padding: spacing.lg },
+  dialog: { borderRadius: radius.xl, padding: spacing.xl, maxWidth: 440, width: '100%', alignSelf: 'center' },
+  sheet: { borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingTop: 10, marginHorizontal: -spacing.lg, marginBottom: -spacing.lg },
+  title: { fontSize: 22, lineHeight: 28, fontWeight: '600' },
   actions: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.xl },
-  grabber: { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 12 },
-  sheetItem: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 15, paddingHorizontal: spacing.xl },
+  grabber: { width: 36, height: 5, borderRadius: 3, alignSelf: 'center', marginBottom: 14 },
+  sheetItem: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 16, paddingHorizontal: spacing.xl },
   toastWrap: { position: 'absolute', left: 16, right: 16, alignItems: 'center', gap: 8 },
-  toast: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12, borderRadius: radius.md, maxWidth: 480 },
+  toast: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 18, paddingVertical: 14, borderRadius: radius.pill, maxWidth: 480 },
 });

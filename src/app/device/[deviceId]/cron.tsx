@@ -1,6 +1,8 @@
 import { router, Stack } from 'expo-router';
 import React, { useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Switch, View } from 'react-native';
+
+import { Text } from '../../../components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { actionSheet, confirm, toast, toastError } from '../../../components/dialogs';
@@ -112,13 +114,13 @@ export default function CronScreen() {
     );
 
   return (
-    <Screen
+    <Screen title="Scheduled jobs"
       refreshing={crontab.refreshing || system.refreshing}
       onRefresh={() => (tab === 'system' ? (system.refresh(), timers.refresh()) : crontab.refresh())}
     >
       <Stack.Screen
         options={{
-          title: 'Scheduled jobs',
+          title: '',
           headerRight: () =>
             tab === 'system' ? null : (
               <IconButton icon="add" onPress={() => setEditing({ index: null, job: { kind: 'job', schedule: '0 3 * * *', command: '', enabled: true }, addLog: true })} accessibilityLabel="Add job" />
