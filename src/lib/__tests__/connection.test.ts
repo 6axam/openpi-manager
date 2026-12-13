@@ -74,3 +74,22 @@ test('docker and process monitoring work against the demo Pi', async () => {
   const d = await getProcDetail(c, 1200);
   assert.equal(d.owner?.kind, 'container');
 });
+
+test('alerts install/status/disable and cron edits against the demo Pi', async () => {
+  const { DEFAULT_ALERT_CONFIG, disableAlerts, getAlertStatus, installAlerts } = await import('../pi/alerts');
+  const { parseCrontab, readCrontab } = await import('../pi/cron');
+  const c = demo();
+  assert.equal((await getAlertStatus(c)).installed, false);
+  const cfg = { ...DEFAULT_ALERT_CONFIG, channels: { ntfy: { server: 'https://ntfy.sh', topic: 'pi-test' } } };
+  await installAlerts(c, cfg, 'Demo Pi');
+  const st = await getAlertStatus(c);
+  assert.equal(st.installed, true);
+  assert.equal(st.config?.channels.ntfy?.topic, 'pi-test');
+  // existing jobs are preserved and the alert job is added exactly once
+  await installAlerts(c, cfg, 'Demo Pi');
+  const jobs = parseCrontab(await readCrontab(c, 'user')).filter((l) => l.kind === 'job');
+  assert.equal(jobs.filter((j) => j.kind === 'job' && j.command.includes('alerts.sh')).length, 1);
+  assert.ok(jobs.length >= 4);
+  await disableAlerts(c);
+  assert.equal((await getAlertStatus(c)).installed, false);
+});

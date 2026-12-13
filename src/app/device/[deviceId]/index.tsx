@@ -7,6 +7,7 @@ import { Bar, Gauge, levelColor, Sparkline } from '../../../components/charts';
 import { confirm, toast, toastError } from '../../../components/dialogs';
 import { Badge, Body, Button, Card, ErrorBanner, IconButton, IconName, InfoBanner, KeyValue, Loading, Muted, Row, Screen, SectionLabel } from '../../../components/ui';
 import { useCurrentDevice, useRemote, withConnection } from '../../../lib/hooks';
+import { getAlertStatus } from '../../../lib/pi/alerts';
 import { cpuPercent, decodeThrottled, getMetrics, getSystemInfo, Metrics, reboot, shutdown } from '../../../lib/pi/system';
 import { formatBytes, formatDuration } from '../../../lib/shell';
 import { disconnect } from '../../../lib/ssh/manager';
@@ -33,6 +34,7 @@ const TOOLS: { key: string; label: string; icon: IconName; color: string }[] = [
   { key: 'network', label: 'Network', icon: 'wifi', color: '#D29922' },
   { key: 'logs', label: 'Logs', icon: 'document-text', color: '#8B949E' },
   { key: 'cron', label: 'Cron', icon: 'calendar', color: '#E3B341' },
+  { key: 'alerts', label: 'Alerts', icon: 'notifications', color: '#F85149' },
   { key: 'commands', label: 'Commands', icon: 'flash', color: '#F778BA' },
   { key: 'config', label: 'Config', icon: 'options', color: '#56D364' },
 ];
@@ -80,6 +82,7 @@ export default function Dashboard() {
 
   const info = useRemote(getSystemInfo);
   const metrics = useRemote(getMetrics, [], { intervalMs: settings.pollIntervalMs });
+  const alerts = useRemote(getAlertStatus, [], { intervalMs: 60000 });
 
   const prev = useRef<Metrics | undefined>(undefined);
   const [history, setHistory] = useState<Sample[]>([]);
@@ -139,7 +142,7 @@ export default function Dashboard() {
   };
 
   const refresh = async () => {
-    await Promise.all([info.refresh(), metrics.refresh()]);
+    await Promise.all([info.refresh(), metrics.refresh(), alerts.refresh()]);
   };
 
   const loadError = info.error ?? (m ? undefined : metrics.error);
@@ -179,6 +182,19 @@ export default function Dashboard() {
           </Card>
         )}
 
+        {!!alerts.data?.firing.length && (
+          <Pressable onPress={() => router.push(`/device/${id}/alerts`)} style={{ marginTop: spacing.md }}>
+            <InfoBanner color={t.danger} icon="flame">
+              {alerts.data.firing.length} active alert{alerts.data.firing.length === 1 ? '' : 's'}:{' '}
+              {alerts.data.firing.map((f) => alerts.data?.config?.rules.find((r) => r.id === f.ruleId)?.name ?? f.ruleId).join(', ')} — tap to view
+            </InfoBanner>
+          </Pressable>
+        )}
+        {alerts.data && !alerts.data.installed && !alerts.data.config && (
+          <Pressable onPress={() => router.push(`/device/${id}/alerts`)} style={{ marginTop: spacing.md }}>
+            <InfoBanner icon="notifications-outline">Get notified about high temperature, CPU, memory or disk — set up alerts.</InfoBanner>
+          </Pressable>
+        )}
         {throttled.now.length > 0 && (
           <View style={{ marginTop: spacing.md }}>
             <InfoBanner color={t.danger} icon="flash">

@@ -168,6 +168,11 @@ export class DemoTransport implements Transport {
     { pid: 2300, ppid: 1, user: 'pi', comm: 'node', args: 'node /home/pi/apps/dashboard/server.js', rssKb: 72000, load: 0.08, ticks: 25000, threads: 11 },
   ];
   private jiffies = 4_000_000;
+  private alertConfig: string | null = null;
+  private alertHistory: string[] = [
+    `${Math.floor(Date.now() / 1000) - 86400}|ALERT|temp|High temperature|76.2`,
+    `${Math.floor(Date.now() / 1000) - 86000}|RESOLVED|temp|High temperature|61.0`,
+  ];
   private crontabs: Record<'user' | 'root', string> = {
     user: '# Edit this file to introduce tasks to be run by cron.\nMAILTO=""\n# pim: Log weather station\n*/5 * * * * /usr/bin/python3 /home/pi/projects/weather-station/sensor.py >> /home/pi/weather.log 2>&1\n# pim: Nightly backup\n30 2 * * * tar -czf /home/pi/backups/home-$(date +\\%F).tgz /home/pi/Documents\n#pim-off# @reboot /home/pi/start-kiosk.sh\n',
     root: '0 4 * * 0 /usr/bin/apt-get update -qq\n',
@@ -692,6 +697,43 @@ export class DemoTransport implements Transport {
           ].join('\n\n'),
           0,
         ];
+
+      case 'alerts.status': {
+        const installed = this.crontabs.user.includes('pi-manager/alerts.sh');
+        const now = Math.floor(Date.now() / 1000);
+        let rules: { id: string; metric: string; threshold: number; enabled: boolean }[] = [];
+        try {
+          rules = this.alertConfig ? JSON.parse(this.alertConfig).rules : [];
+        } catch {}
+        const values: Record<string, number> = { temperature: Number(this.temp.toFixed(1)), cpu: 23.4, memory: 37.8, disk: 33, swap: 5, load: 0.6 };
+        const fired = installed ? rules.filter((r) => r.enabled && values[r.metric] > r.threshold) : [];
+        return [
+          [
+            '@@cron', installed ? '1' : '0',
+            '@@script', this.alertConfig ? 'yes' : 'no',
+            '@@curl', 'yes',
+            '@@last', installed ? String(now - 20) : '',
+            '@@fired', ...fired.map((r) => `${r.id}|${now - 300}|${values[r.metric]}`),
+            '@@values', ...(installed ? rules.map((r) => `${r.id}=${values[r.metric]}`) : []),
+            '@@history', ...this.alertHistory,
+            '@@config', this.alertConfig ? toBase64(this.alertConfig) : '',
+          ].join('\n'),
+          0,
+        ];
+      }
+      case 'alerts.write': {
+        const m = raw.match(/printf %s (\S+) \| base64 -d > "([^"]+)"/);
+        if (m && m[2].endsWith('.json')) this.alertConfig = fromBase64(shellWords(m[1])[0] ?? '');
+        return ['', 0];
+      }
+      case 'alerts.test':
+        this.alertHistory.push(`${Math.floor(Date.now() / 1000)}|TEST|test|Test notification|`);
+        return ['Test notification sent. (Demo mode: nothing was actually delivered.)', 0];
+      case 'alerts.run':
+        return ['', 0];
+      case 'alerts.clear':
+        this.alertHistory = [];
+        return ['', 0];
 
       case 'config.has':
         return ['yes', 0];
