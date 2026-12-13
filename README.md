@@ -1,5 +1,7 @@
 # 🍓 Pi Manager
 
+[github.com/gd03champ/open-pi-manager](https://github.com/gd03champ/open-pi-manager)
+
 **A free, open-source Raspberry Pi manager for Android and iOS.** No subscriptions, accounts or tracking, and nothing to install on your Pi. It all runs over plain SSH.
 
 Built with Expo (SDK 58) and React Native.
@@ -27,6 +29,7 @@ Built with Expo (SDK 58) and React Native.
 ## Getting started
 
 ```bash
+git clone https://github.com/gd03champ/open-pi-manager.git && cd open-pi-manager
 npm install          # also applies patches/ and builds the offline terminal bundle
 npx expo run:android # or: npx expo run:ios
 ```
