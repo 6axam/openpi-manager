@@ -5,6 +5,9 @@
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-firebase/analytics": "^27.2.0",
+    "@react-native-firebase/app": "^27.2.0",
+    "@react-native-firebase/crashlytics": "^27.2.0",
     "@speedshield/react-native-ssh-sftp": "^3.1.0",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",
@@ -14,12 +17,14 @@
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
     "expo-dev-client": "~58.0.23",
+    "expo-device": "~58.0.5",
     "expo-document-picker": "~58.0.5",
     "expo-file-system": "~58.0.18",
     "expo-font": "~58.0.12",
     "expo-haptics": "~58.0.8",
     "expo-linking": "~58.0.17",
     "expo-local-authentication": "~58.0.3",
+    "expo-notifications": "~58.1.11",
     "expo-router": "~58.1.0",
     "expo-secure-store": "~58.0.4",
     "expo-sharing": "~58.0.24",
@@ -48,13 +53,26 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "postinstall": "patch-package && node scripts/build-xterm.mjs",
+    "postinstall": "patch-package && node scripts/build-xterm.mjs && node scripts/flavor.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "build:terminal": "node scripts/build-xterm.mjs",
-    "test": "tsx --test src/lib/__tests__/*.test.ts"
+    "test": "tsx --test src/lib/__tests__/*.test.ts",
+    "eas-build-post-install": "node scripts/flavor.mjs",
+    "flavor:official": "PIM_FLAVOR=official node scripts/flavor.mjs",
+    "flavor:foss": "node scripts/flavor.mjs"
   },
   "private": true,
   "description": "Free & open-source Raspberry Pi manager for Android and iOS",
-  "license": "MIT"
+  "license": "MIT",
+  "expo": {
+    "autolinking": {
+      "exclude": [
+        "expo-notifications",
+        "@react-native-firebase/app",
+        "@react-native-firebase/analytics",
+        "@react-native-firebase/crashlytics"
+      ]
+    }
+  }
 }

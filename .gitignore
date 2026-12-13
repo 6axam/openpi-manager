@@ -44,3 +44,7 @@ yarn-error.*
 /references
 src/lib/terminal/terminalHtml.generated.ts
 /reference
+
+# Firebase config for official builds (provided via EAS file env vars)
+google-services.json
+GoogleService-Info.plist

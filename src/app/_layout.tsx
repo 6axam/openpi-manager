@@ -1,13 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as LocalAuthentication from 'expo-local-authentication';
-import { Stack } from 'expo-router';
+import { router, Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useRef, useState } from 'react';
 import { AppState, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { DialogHost } from '../components/dialogs';
+import { TelemetryConsent } from '../components/TelemetryConsent';
+import { applyTelemetryConsent, logScreen } from '../lib/flavor/telemetry';
 import { Button, H2, Loading, Muted } from '../components/ui';
+import { setupNotificationHandling } from '../lib/flavor/push';
 import { useAppStore } from '../lib/store/appStore';
 import { useTheme } from '../theme';
 
@@ -56,6 +59,23 @@ export default function RootLayout() {
   const t = useTheme();
   const hydrated = useAppStore((s) => s.hydrated);
 
+  const pathname = usePathname();
+  const telemetry = useAppStore((s) => s.settings.telemetry);
+  useEffect(() => {
+    if (hydrated) applyTelemetryConsent(telemetry);
+  }, [hydrated, telemetry]);
+  useEffect(() => {
+    if (hydrated && pathname) logScreen(pathname);
+  }, [hydrated, pathname]);
+
+  // Push notifications (official builds): tapping an alert opens that device's Alerts screen.
+  useEffect(() => {
+    if (!hydrated) return;
+    return setupNotificationHandling((deviceId) => {
+      if (useAppStore.getState().devices.some((d) => d.id === deviceId)) router.push(`/device/${deviceId}/alerts`);
+    });
+  }, [hydrated]);
+
   return (
     <SafeAreaProvider>
       <StatusBar style={t.dark ? 'light' : 'dark'} />
@@ -82,6 +102,7 @@ export default function RootLayout() {
             <Stack.Screen name="device/[deviceId]/terminal" options={{ title: 'Terminal', headerStyle: { backgroundColor: '#0d1117' }, headerTintColor: '#e6edf3', headerTitleStyle: { color: '#e6edf3' } }} />
           </Stack>
           <DialogHost />
+          <TelemetryConsent />
         </AppLock>
       )}
     </SafeAreaProvider>

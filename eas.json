@@ -1,9 +1,56 @@
 {
-  "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
-  "build": {
-    "development": { "developmentClient": true, "distribution": "internal" },
-    "preview": { "distribution": "internal", "android": { "buildType": "apk" } },
-    "production": { "autoIncrement": true }
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
   },
-  "submit": { "production": {} }
+  "build": {
+    "base": {
+      "env": {
+        "PIM_FLAVOR": "foss"
+      }
+    },
+    "development": {
+      "extends": "base",
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "development-official": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "PIM_FLAVOR": "official"
+      }
+    },
+    "preview": {
+      "extends": "base",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "preview-official": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "PIM_FLAVOR": "official"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "PIM_FLAVOR": "official"
+      }
+    },
+    "foss-apk": {
+      "extends": "base",
+      "android": {
+        "buildType": "apk"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
 }

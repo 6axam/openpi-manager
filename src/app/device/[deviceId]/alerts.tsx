@@ -26,6 +26,7 @@ import {
   sendTestAlert,
   validateConfig,
 } from '../../../lib/pi/alerts';
+import { getPushToken, pushAvailable } from '../../../lib/flavor/push';
 import { radius, spacing, useTheme } from '../../../theme';
 
 function ago(ts: number | null) {
@@ -109,6 +110,21 @@ export default function AlertsScreen() {
       r.name
     );
 
+  const pushTargets = draft.channels.push?.targets ?? [];
+  const thisPhone = pushTargets.find((x) => x.deviceId === device?.id);
+  const setPushTargets = (targets: typeof pushTargets) => setChannels({ push: targets.length ? { targets } : undefined });
+  const togglePhone = async (on: boolean) => {
+    if (!device) return;
+    if (!on) return setPushTargets(pushTargets.filter((x) => x.deviceId !== device.id));
+    const token = await run('push', async () => getPushToken());
+    if (!token) return;
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const Device = require('expo-device') as typeof import('expo-device');
+    const label = Device.deviceName || Device.modelName || 'Phone';
+    setPushTargets([...pushTargets.filter((x) => x.deviceId !== device.id && x.token !== token), { token, deviceId: device.id, label, addedAt: Date.now() }]);
+    toast('This phone will be notified — tap Apply to save', 'success');
+  };
+
   const ntfy = draft.channels.ntfy;
   const tg = draft.channels.telegram;
   const hook = draft.channels.webhook;
@@ -180,8 +196,27 @@ export default function AlertsScreen() {
       {editingRule && <RuleEditor rule={editingRule} onCancel={() => setEditingRule(null)} onSave={saveRule} />}
 
       <SectionLabel>Notify me via</SectionLabel>
+      {pushAvailable() && (
+        <Card style={{ marginBottom: spacing.sm, borderColor: thisPhone ? t.primary : t.border }}>
+          <ChannelHeader icon="phone-portrait" title="This phone" subtitle="Native Pi Manager notifications — nothing else to install" enabled={!!thisPhone} onToggle={togglePhone} />
+          {pushTargets.length > 0 && (
+            <View style={{ marginTop: spacing.sm }}>
+              {pushTargets.map((x) => (
+                <Row key={x.token} style={{ justifyContent: 'space-between', paddingVertical: 4 }}>
+                  <Muted style={{ flex: 1 }}>
+                    📱 {x.label}
+                    {x.deviceId === device?.id ? ' (this phone)' : ''} · added {new Date(x.addedAt).toLocaleDateString()}
+                  </Muted>
+                  <IconButton icon="close-circle-outline" size={18} color={t.textFaint} onPress={() => setPushTargets(pushTargets.filter((y) => y.token !== x.token))} accessibilityLabel={`Remove ${x.label}`} />
+                </Row>
+              ))}
+            </View>
+          )}
+          {busy === 'push' && <Muted style={{ marginTop: 6 }}>Requesting permission…</Muted>}
+        </Card>
+      )}
       <Card>
-        <ChannelHeader icon="notifications" title="ntfy" subtitle="Free, open-source push app (Android/iOS). No account needed." enabled={!!ntfy} onToggle={(v) => setChannels({ ntfy: v ? { server: 'https://ntfy.sh', topic: randomTopic() } : undefined })} />
+        <ChannelHeader icon="notifications" title="ntfy" subtitle={pushAvailable() ? 'Alternative: free open-source push app, no Google services' : 'Free, open-source push app (Android/iOS, F-Droid). No account needed.'} enabled={!!ntfy} onToggle={(v) => setChannels({ ntfy: v ? { server: 'https://ntfy.sh', topic: randomTopic() } : undefined })} />
         {ntfy && (
           <View style={{ marginTop: spacing.md }}>
             <Field label="Topic" value={ntfy.topic} onChangeText={(topic) => setChannels({ ntfy: { ...ntfy, topic } })} hint="Anyone who knows the topic can read it — keep the random name." />

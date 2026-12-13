@@ -7,7 +7,10 @@ import { Platform } from 'react-native';
 
 import { toast } from '../components/dialogs';
 import { ListCard, ListItem, Muted, Screen, SectionLabel, Segmented, SwitchRow } from '../components/ui';
-import { isNativeSshAvailable } from '../lib/ssh/nativeTransport';
+import { FLAVOR, isOfficial } from '../lib/flavor';
+import { pushAvailable } from '../lib/flavor/push';
+import { applyTelemetryConsent, telemetryAvailable } from '../lib/flavor/telemetry';
+import { hostKeys, isNativeSshAvailable } from '../lib/ssh/nativeTransport';
 import { useAppStore } from '../lib/store/appStore';
 import { spacing } from '../theme';
 
@@ -68,13 +71,41 @@ export default function SettingsScreen() {
         <SwitchRow title="App lock" subtitle="Require biometrics / device PIN to open the app" value={settings.appLock} onValueChange={toggleLock} />
       </ListCard>
 
+      {isOfficial && telemetryAvailable() && (
+        <>
+          <SectionLabel>Privacy</SectionLabel>
+          <ListCard>
+            <SwitchRow
+              title="Anonymous usage statistics"
+              subtitle="Screen names only — never hosts, IPs, usernames or commands"
+              value={settings.telemetry.analytics}
+              onValueChange={(analytics) => {
+                const next = { ...settings.telemetry, analytics, asked: true };
+                update({ telemetry: next });
+                applyTelemetryConsent(next);
+              }}
+            />
+            <SwitchRow
+              title="Crash reports"
+              subtitle="Send stack traces when the app crashes"
+              value={settings.telemetry.crashReports}
+              onValueChange={(crashReports) => {
+                const next = { ...settings.telemetry, crashReports, asked: true };
+                update({ telemetry: next });
+                applyTelemetryConsent(next);
+              }}
+            />
+          </ListCard>
+        </>
+      )}
+
       <SectionLabel>About</SectionLabel>
       <ListCard>
-        <ListItem icon="information-circle-outline" title="Pi Manager" subtitle={`Version ${Constants.expoConfig?.version ?? '—'} · ${isNativeSshAvailable() ? 'native SSH' : 'demo only (no native SSH)'}`} />
+        <ListItem icon="information-circle-outline" title="Pi Manager" subtitle={`Version ${Constants.expoConfig?.version ?? '—'} · ${FLAVOR} build · ${isNativeSshAvailable() ? 'native SSH' : 'demo only (no native SSH)'}${hostKeys.supported() ? ' · host keys verified' : ''}${pushAvailable() ? ' · push' : ''}`} />
         <ListItem icon="logo-github" title="Source code" subtitle="Free & open source (MIT). Contributions welcome!" chevron onPress={() => Linking.openURL(REPO_URL)} />
         <ListItem icon="bug-outline" title="Report an issue" chevron onPress={() => Linking.openURL(`${REPO_URL}/issues`)} />
       </ListCard>
-      <Muted style={{ marginTop: spacing.lg, textAlign: 'center' }}>No accounts, no tracking, no subscriptions. Your devices and credentials stay on this phone.</Muted>
+      <Muted style={{ marginTop: spacing.lg, textAlign: 'center' }}>No accounts, no ads, no subscriptions. Your devices and credentials stay on this phone.{isOfficial ? ' Optional anonymous statistics only with your consent.' : ' This build contains no tracking code.'}</Muted>
     </Screen>
   );
 }
