@@ -1,0 +1,1 @@
+Free, open-source Raspberry Pi manager over SSH — no agent, no subscription

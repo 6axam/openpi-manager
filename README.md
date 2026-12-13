@@ -25,7 +25,7 @@ Built with Expo (SDK 58) and React Native.
 | **Commands** | Run one-off commands, save snippets (global or per device, optional sudo). |
 | **Config** | Toggle SSH, VNC, I²C, SPI, serial, 1-Wire and remote GPIO (`raspi-config nonint`), change hostname and timezone, edit `config.txt` / `fstab`, edit crontab. |
 | **Power** | Reboot and shut down. |
-| **Security** | Passwords and private keys live only in the iOS Keychain / Android Keystore. Generate Ed25519/ECDSA/RSA keys and install them on a Pi with one tap. Optional biometric app lock. |
+| **Security** | Passwords and private keys live only in the iOS Keychain / Android Keystore. Generate Ed25519/ECDSA/RSA keys and install them on a Pi with one tap. SSH host key pinning on Android. Optional biometric app lock. See [How it works & security](#how-it-works--security). |
 | **Demo device** | A simulated Pi 5, so you can explore every screen without hardware. |
 
 ## Getting started
@@ -42,7 +42,21 @@ On the Pi, enable SSH (Raspberry Pi Imager → OS customisation, or `sudo raspi-
 
 ### sudo
 
-Admin actions use `sudo -n`, which works out of the box for the default Raspberry Pi OS user (passwordless sudo). If your user needs a password, turn on **Use password for sudo** for that device. The stored password is then piped to `sudo -S` and never shows up in the process list.
+Admin actions use `sudo -n`, which works out of the box for the default Raspberry Pi OS user (passwordless sudo). If your user needs a password, turn on **Use password for sudo** for that device. The password is then typed into a private terminal session only when sudo asks for it (details below).
+
+### Builds
+
+There are two flavors. **foss** (the default, used by F-Droid and source builds) contains no Google or Firebase code. **official** (store builds) adds native push notifications and opt-in Firebase analytics and crash reports. See [BUILDING.md](BUILDING.md).
+
+## How it works & security
+
+- **No agent.** Pi Manager is an SSH client. Every screen runs a small shell script over one shared SSH connection and parses the text output. It installs nothing unless you turn on **Alerts**, which adds one shell script plus a cron entry in your user account (`~/.local/share/pi-manager/alerts.sh`). Nothing listens on a port.
+- **Polling only while you look.** Live screens poll every 2–10 seconds while they're open and the app is in the foreground. Nothing runs in the background on the phone, which is why alerts are evaluated on the Pi.
+- **Secrets on the phone.** Passwords, private keys and passphrases are stored only in the iOS Keychain / Android Keystore (this device only, when unlocked, never in backups). Generated private keys never leave the phone.
+- **Host keys.** On Android the Pi's SSH fingerprint is shown on first connect (trust on first use) and checked during the key exchange on every later connect, before any credential is sent. A changed key blocks the connection. On iOS the bundled precompiled SSH library accepts any host key for now. Prefer key authentication on untrusted networks.
+- **sudo passwords never appear on a command line.** The command is staged in a private, self-deleting temp file and run with `sudo -S` in a dedicated terminal session. The password is typed only when sudo prompts, so it never appears in `ps` or shell history.
+- **Alert secrets.** Notification tokens and URLs are stored on the Pi, readable only by you, because the Pi sends alerts itself. They reach `curl` via stdin, never as arguments.
+- **No accounts, no ads.** FOSS builds contain no tracking code. Official builds ask once whether to share anonymous usage statistics and crash reports (off by default). See [PRIVACY.md](PRIVACY.md).
 
 ## Architecture
 
@@ -84,7 +98,7 @@ Note: `expo-doctor` reports `expo-modules-core` as a missing peer of the SSH lib
 - Home-screen widgets
 - Multiple terminal tabs, SFTP folder sync
 - Camera preview, Wake-on-LAN, Tailscale integration
-- Host-key fingerprint verification (needs support in the native SSH layer)
+- Host-key verification on iOS (needs the upstream SSH module to expose Citadel's host key validator)
 
 ## Contributing
 

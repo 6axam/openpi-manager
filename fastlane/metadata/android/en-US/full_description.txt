@@ -1,0 +1,13 @@
+<p>Pi Manager manages your Raspberry Pi (or any Linux box) over plain SSH. Nothing to install on the device, no account, no subscription.</p>
+<ul>
+<li><b>Dashboard</b>: live CPU, memory, temperature, disk and network, plus throttling / under-voltage warnings</li>
+<li><b>Terminal</b>: full xterm terminal with an extra-keys bar and saved commands</li>
+<li><b>Files</b>: browse, edit, upload/download, permissions, archives</li>
+<li><b>Processes</b>: live top-style monitor, process details, signals</li>
+<li><b>Docker</b>: containers with live stats, compose stacks, logs, images</li>
+<li><b>Services</b>: systemd start/stop/enable and logs</li>
+<li><b>Cron</b>: manage scheduled jobs and view systemd timers</li>
+<li><b>Alerts</b>: CPU, memory, temperature and disk alerts that run on the Pi and notify you via ntfy, Telegram or webhooks</li>
+<li><b>GPIO</b>, <b>updates</b> (apt), <b>network</b> and Wi-Fi, <b>logs</b>, and <b>raspi-config</b> toggles</li>
+</ul>
+<p>Credentials stay in the Android Keystore. SSH host keys are verified. This build contains no tracking code.</p>
