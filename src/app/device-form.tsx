@@ -4,7 +4,8 @@ import { Pressable, View } from 'react-native';
 
 import { toast, toastError } from '../components/dialogs';
 import { Button, Field, InfoBanner, ListCard, ListItem, Muted, Row, Screen, SectionLabel, Segmented, SwitchRow } from '../components/ui';
-import { credentialsFor, disconnect, testConnection } from '../lib/ssh/manager';
+import { credentialsFor, disconnect, formatFingerprint, testConnection } from '../lib/ssh/manager';
+import type { HostKeyInfo } from '../lib/ssh/nativeTransport';
 import { DEVICE_COLORS, useAppStore } from '../lib/store/appStore';
 import { secrets } from '../lib/store/secrets';
 import type { AuthMethod, Device } from '../lib/types';
@@ -29,6 +30,15 @@ export default function DeviceForm() {
   const [testing, setTesting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [hostKey, setHostKey] = useState<Device['hostKey']>(existing?.hostKey);
+  const [probedKey, setProbedKey] = useState<HostKeyInfo | null>(null);
+
+  useEffect(() => {
+    // A different host means a different key.
+    setProbedKey(null);
+    if (existing && (host.trim() !== existing.host || (Number(port) || 22) !== existing.port)) setHostKey(undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [host, port]);
 
   useEffect(() => {
     if (existing) secrets.getDevicePassword(existing.id).then((p) => p && setPassword(p));
@@ -46,6 +56,7 @@ export default function DeviceForm() {
     sudoWithPassword,
     color,
     demo: existing?.demo,
+    hostKey: hostKey ?? (probedKey ? { ...probedKey, trustedAt: Date.now() } : undefined),
   });
 
   const validate = () => {
@@ -67,9 +78,10 @@ export default function DeviceForm() {
       const creds =
         d.authMethod === 'key'
           ? await credentialsFor(d)
-          : { host: d.host, port: d.port, username: d.username, password };
-      const model = await testConnection(d, creds);
-      setTestResult({ ok: true, msg: `Connected — ${model || 'Linux device'}` });
+          : { host: d.host, port: d.port, username: d.username, password, hostKeyFingerprint: d.hostKey?.fingerprint };
+      const { model, hostKey: seen } = await testConnection(d, creds);
+      if (seen) setProbedKey(seen);
+      setTestResult({ ok: true, msg: `Connected — ${model || 'Linux device'}${seen ? `\nFingerprint: ${formatFingerprint(seen)}` : ''}` });
     } catch (e) {
       setTestResult({ ok: false, msg: e instanceof Error ? e.message : String(e) });
     } finally {
@@ -169,6 +181,21 @@ export default function DeviceForm() {
               onValueChange={setSudoWithPassword}
             />
           </ListCard>
+        </>
+      )}
+
+      {!existing?.demo && hostKey && (
+        <>
+          <SectionLabel>Host key</SectionLabel>
+          <ListCard>
+            <ListItem
+              icon="finger-print"
+              title="Trusted fingerprint"
+              subtitle={`${formatFingerprint(hostKey)}\nTrusted ${new Date(hostKey.trustedAt).toLocaleDateString()}`}
+              right={<Button small variant="secondary" title="Reset" onPress={() => setHostKey(undefined)} />}
+            />
+          </ListCard>
+          <Muted style={{ marginTop: 6, fontSize: 12 }}>Reset only if you reinstalled the Pi's OS or regenerated its SSH keys.</Muted>
         </>
       )}
 

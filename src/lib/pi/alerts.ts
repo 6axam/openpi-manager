@@ -34,7 +34,18 @@ export interface AlertRule {
   enabled: boolean;
 }
 
+export interface PushTarget {
+  /** Expo push token of a phone running the official app. */
+  token: string;
+  /** That phone's id for this device, so tapping the notification opens it. */
+  deviceId: string;
+  label: string;
+  addedAt: number;
+}
+
 export interface AlertChannels {
+  /** Native push to Pi Manager on these phones (official builds only). */
+  push?: { targets: PushTarget[] };
   ntfy?: { server: string; topic: string; token?: string };
   telegram?: { botToken: string; chatId: string };
   webhook?: { url: string; format: 'discord' | 'slack' | 'generic' };
@@ -85,22 +96,27 @@ export function validateConfig(c: AlertConfig): string | null {
     if (!Number.isFinite(r.threshold)) return `Threshold for "${r.name}" must be a number`;
     if (!Number.isInteger(r.forMinutes) || r.forMinutes < 0 || r.forMinutes > 1440) return `"For" minutes of "${r.name}" must be 0–1440`;
   }
-  const { ntfy, telegram, webhook } = c.channels;
+  const { ntfy, telegram, webhook, push } = c.channels;
+  for (const t of push?.targets ?? []) {
+    if (!/^Expo(nent)?PushToken\[[A-Za-z0-9_-]+\]$/.test(t.token)) return 'Invalid push token';
+    if (!/^[A-Za-z0-9-]{1,64}$/.test(t.deviceId)) return 'Invalid push device id';
+  }
   if (ntfy) {
-    if (!/^https?:\/\/[^\s'"]+$/.test(ntfy.server)) return 'ntfy server must be an http(s) URL';
+    if (!/^https?:\/\/[^\s'"\\]+$/.test(ntfy.server)) return 'ntfy server must be an http(s) URL';
+    if (ntfy.token && !/^[A-Za-z0-9_.-]+$/.test(ntfy.token)) return 'ntfy token contains invalid characters';
     if (!/^[A-Za-z0-9_-]{1,64}$/.test(ntfy.topic)) return 'ntfy topic may only contain letters, digits, - and _';
   }
   if (telegram) {
     if (!/^\d+:[A-Za-z0-9_-]+$/.test(telegram.botToken)) return 'Telegram bot token looks wrong (expected 123456:ABC…)';
     if (!/^-?\d+$|^@[A-Za-z0-9_]+$/.test(telegram.chatId)) return 'Telegram chat id must be a number (or @channel)';
   }
-  if (webhook && !/^https?:\/\/[^\s'"]+$/.test(webhook.url)) return 'Webhook URL must be an http(s) URL';
+  if (webhook && !/^https?:\/\/[^\s'"\\]+$/.test(webhook.url)) return 'Webhook URL must be an http(s) URL';
   if (!Number.isInteger(c.repeatMinutes) || c.repeatMinutes < 0) return 'Repeat interval must be 0 or more minutes';
   return null;
 }
 
 export function hasChannel(c: AlertConfig): boolean {
-  return !!(c.channels.ntfy || c.channels.telegram || c.channels.webhook);
+  return !!(c.channels.ntfy || c.channels.telegram || c.channels.webhook || c.channels.push?.targets.length);
 }
 
 export function randomTopic(): string {
@@ -128,6 +144,7 @@ export function generateScript(c: AlertConfig, deviceName: string): string {
   const err = validateConfig(c);
   if (err) throw new Error(err);
   const { ntfy, telegram, webhook } = c.channels;
+  const pushTargets = c.channels.push?.targets ?? [];
   const rules = c.rules.filter((r) => r.enabled);
   const used = [...new Set(rules.map((r) => r.metric))];
 
@@ -144,6 +161,9 @@ TG_TOKEN=${q(telegram?.botToken ?? '')}
 TG_CHAT=${q(telegram?.chatId ?? '')}
 HOOK_URL=${q(webhook?.url ?? '')}
 HOOK_FMT=${q(webhook?.format ?? 'generic')}
+PUSH_URL=\${PIM_PUSH_URL:-https://exp.host/--/api/v2/push/send}
+# "token deviceId" pairs for Expo push (official Pi Manager app).
+PUSH_TARGETS=${q(pushTargets.map((t) => `${t.token} ${t.deviceId}`).join('\n'))}
 NOTIFY_RECOVERY=${c.notifyRecovery ? 1 : 0}
 REPEAT_MIN=${Math.max(0, Math.floor(c.repeatMinutes))}
 NOW=$(date +%s)
@@ -153,16 +173,26 @@ json_escape() { printf '%s' "$1" | sed 's/\\\\/\\\\\\\\/g; s/"/\\\\"/g'; }
 notify() { # title message priority(1-5) ntfy-tags emoji  (headers stay ASCII; ntfy renders tags as emoji)
   ok=1
   if ! command -v curl >/dev/null 2>&1; then echo "curl is required for notifications" >&2; return 1; fi
+  # Secrets (URLs with tokens, auth headers) go to curl via "-K -" on stdin from the
+  # printf builtin, so they never appear in the process list.
   if [ -n "$NTFY_URL" ]; then
-    if [ -n "$NTFY_TOKEN" ]; then
-      curl -fsS -m 15 -H "Title: $1" -H "Priority: $3" -H "Tags: $4" -H "Authorization: Bearer $NTFY_TOKEN" -d "$2" "$NTFY_URL" >/dev/null || ok=0
-    else
-      curl -fsS -m 15 -H "Title: $1" -H "Priority: $3" -H "Tags: $4" -d "$2" "$NTFY_URL" >/dev/null || ok=0
-    fi
+    { printf 'url = "%s"\n' "$NTFY_URL"; [ -n "$NTFY_TOKEN" ] && printf 'header = "Authorization: Bearer %s"\n' "$NTFY_TOKEN"; } |
+      curl -fsS -m 15 -K - -H "Title: $1" -H "Priority: $3" -H "Tags: $4" -d "$2" >/dev/null || ok=0
   fi
   if [ -n "$TG_TOKEN" ]; then
-    curl -fsS -m 15 --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$5 $1
-$2" "https://api.telegram.org/bot$TG_TOKEN/sendMessage" >/dev/null || ok=0
+    printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$TG_TOKEN" |
+      curl -fsS -m 15 -K - --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$5 $1
+$2" >/dev/null || ok=0
+  fi
+  if [ -n "$PUSH_TARGETS" ]; then
+    t=$(json_escape "$1"); m=$(json_escape "$2")
+    prio=default; [ "$3" -ge 4 ] && prio=high
+    # The JSON (with the push token) is piped from printf, never passed as an argument.
+    printf '%s\n' "$PUSH_TARGETS" | while read -r tok dev; do
+      [ -n "$tok" ] || continue
+      printf '{"to":"%s","title":"%s","body":"%s","priority":"%s","sound":"default","channelId":"alerts","data":{"type":"alert","deviceId":"%s"}}' "$tok" "$t" "$m" "$prio" "$dev" |
+        curl -fsS -m 15 -H "Content-Type: application/json" --data-binary @- "$PUSH_URL" >/dev/null || exit 1
+    done || ok=0
   fi
   if [ -n "$HOOK_URL" ]; then
     t=$(json_escape "$5 $1"); m=$(json_escape "$2")
@@ -171,7 +201,7 @@ $2" "https://api.telegram.org/bot$TG_TOKEN/sendMessage" >/dev/null || ok=0
       slack) body="{\\"text\\":\\"*$t*\\\\n$m\\"}" ;;
       *) body="{\\"title\\":\\"$t\\",\\"message\\":\\"$m\\",\\"host\\":\\"$HOST\\",\\"priority\\":$3}" ;;
     esac
-    curl -fsS -m 15 -H "Content-Type: application/json" -d "$body" "$HOOK_URL" >/dev/null || ok=0
+    printf 'url = "%s"\n' "$HOOK_URL" | curl -fsS -m 15 -K - -H "Content-Type: application/json" -d "$body" >/dev/null || ok=0
   fi
   [ "$ok" = 1 ]
 }

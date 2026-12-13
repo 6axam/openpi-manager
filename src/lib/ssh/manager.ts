@@ -5,7 +5,8 @@ import type { Device } from '../types';
 import { useAppStore } from '../store/appStore';
 import { Connection } from './connection';
 import { DemoTransport } from './demoTransport';
-import { NativeTransport } from './nativeTransport';
+import { confirm } from '../../components/dialogs';
+import { HostKeyInfo, hostKeys, NativeTransport } from './nativeTransport';
 import type { Credentials } from './transport';
 
 export type ConnStatus = 'idle' | 'connecting' | 'connected' | 'error';
@@ -27,7 +28,7 @@ const pool = new Map<string, Connection>();
 const pending = new Map<string, Promise<Connection>>();
 
 export async function credentialsFor(device: Device): Promise<Credentials> {
-  const base = { host: device.host.trim(), port: device.port || 22, username: device.username };
+  const base = { host: device.host.trim(), port: device.port || 22, username: device.username, hostKeyFingerprint: device.hostKey?.fingerprint };
   if (device.authMethod === 'key' && device.keyId) {
     const privateKey = await secrets.getPrivateKey(device.keyId);
     if (!privateKey) throw new Error('The SSH key for this device is missing. Edit the device and pick a key.');
@@ -55,6 +56,7 @@ export async function getConnection(device: Device): Promise<Connection> {
   const store = useConnStore.getState();
   store.set(device.id, 'connecting');
   const p = (async () => {
+    if (!device.demo) device = await ensureTrustedHostKey(device);
     const creds = device.demo ? null : await credentialsFor(device);
     const conn = buildConnection(device, creds);
     await conn.connect();
@@ -86,12 +88,46 @@ export function disconnectAll() {
   for (const id of [...pool.keys()]) disconnect(id);
 }
 
+/** Devices whose host key still needs confirming (only where pinning is supported). */
+export function needsHostKeyTrust(device: Device): boolean {
+  return !device.demo && !device.hostKey && hostKeys.supported();
+}
+
+export function formatFingerprint(k: HostKeyInfo) {
+  return `${k.type} ${k.fingerprint}`;
+}
+
+/**
+ * Trust on first use, like OpenSSH: show the fingerprint and ask before any
+ * credentials are sent. Later connections are verified against it natively.
+ */
+async function ensureTrustedHostKey(device: Device): Promise<Device> {
+  if (!needsHostKeyTrust(device)) return device;
+  const key = await hostKeys.probe(device.host.trim(), device.port || 22);
+  const ok = await confirm({
+    title: `Trust ${device.name}?`,
+    message: `First connection to ${device.host}. Its SSH fingerprint is:\n\n${formatFingerprint(key)}\n\nTo verify, run on the Pi:\nssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`,
+    confirmText: 'Trust & connect',
+  });
+  if (!ok) throw new Error('Connection cancelled: host key not trusted.');
+  const hostKey = { ...key, trustedAt: Date.now() };
+  await useAppStore.getState().updateDevice(device.id, { hostKey });
+  return { ...device, hostKey };
+}
+
+export async function probeHostKey(host: string, port: number): Promise<HostKeyInfo | null> {
+  return hostKeys.supported() ? hostKeys.probe(host, port) : null;
+}
+
 /** Test credentials without keeping the connection. */
-export async function testConnection(device: Device, creds: Credentials): Promise<string> {
-  const conn = buildConnection(device, creds);
+export async function testConnection(device: Device, creds: Credentials): Promise<{ model: string; hostKey: HostKeyInfo | null }> {
+  // Without a pinned key, read it first so the user can see (and we can save) it.
+  const hostKey = device.demo ? null : creds.hostKeyFingerprint ? null : await probeHostKey(creds.host, creds.port);
+  const conn = buildConnection(device, { ...creds, hostKeyFingerprint: creds.hostKeyFingerprint ?? hostKey?.fingerprint });
   try {
     await conn.connect();
-    return await conn.text("tr -d '\\0' </proc/device-tree/model 2>/dev/null || uname -sm", { tag: 'system.model' });
+    const model = await conn.text("tr -d '\\0' </proc/device-tree/model 2>/dev/null || uname -sm", { tag: 'system.model' });
+    return { model, hostKey };
   } finally {
     conn.close();
   }

@@ -5,7 +5,7 @@ import { View } from 'react-native';
 
 import { actionSheet, confirm } from '../components/dialogs';
 import { Badge, Body, Button, Card, EmptyState, IconButton, Muted, Row, Screen, SectionLabel, StatusDot } from '../components/ui';
-import { disconnect, getConnection, useConnStore } from '../lib/ssh/manager';
+import { disconnect, getConnection, needsHostKeyTrust, useConnStore } from '../lib/ssh/manager';
 import { useAppStore } from '../lib/store/appStore';
 import type { Device } from '../lib/types';
 import { spacing, useTheme } from '../theme';
@@ -97,14 +97,17 @@ export default function DevicesScreen() {
 
   const probe = useCallback(async () => {
     setRefreshing(true);
-    await Promise.allSettled(devices.map((d) => getConnection(d)));
+    await Promise.allSettled(devices.filter((d) => !needsHostKeyTrust(d)).map((d) => getConnection(d)));
     setRefreshing(false);
   }, [devices]);
 
   useEffect(() => {
     // Connect in the background so opening a device is instant.
     const status = useConnStore.getState().status;
-    devices.filter((d) => !status[d.id] || status[d.id] === 'idle').forEach((d) => getConnection(d).catch(() => {}));
+    // Devices that still need their host key confirmed connect when opened instead.
+    devices
+      .filter((d) => (!status[d.id] || status[d.id] === 'idle') && !needsHostKeyTrust(d))
+      .forEach((d) => getConnection(d).catch(() => {}));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [devices.length]);
 

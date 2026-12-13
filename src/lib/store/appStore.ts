@@ -29,6 +29,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   pollIntervalMs: 2500,
   temperatureUnit: 'C',
   themeMode: 'system',
+  telemetry: { analytics: false, crashReports: false, asked: false },
 };
 
 export const DEMO_DEVICE: Device = {

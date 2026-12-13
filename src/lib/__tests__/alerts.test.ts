@@ -141,3 +141,43 @@ test('repeat reminders after the configured interval', async () => {
     assert.match(String(reqs[1].headers.title), /still/);
   });
 });
+
+test('secrets never appear in curl arguments', async () => {
+  await withServer(async (base, reqs) => {
+    const home = mkdtempSync(join(tmpdir(), 'pim-home-'));
+    // A curl wrapper that records its argv before calling the real curl.
+    const bin = join(home, 'bin');
+    execFileSync('mkdir', ['-p', bin]);
+    const realCurl = execFileSync('sh', ['-c', 'command -v curl']).toString().trim();
+    writeFileSync(join(bin, 'curl'), `#!/bin/sh\nprintf '%s\\n' "$*" >> "${home}/argv.log"\nexec ${realCurl} "$@"\n`, { mode: 0o755 });
+    const script = join(home, 'a.sh');
+    const cfg: AlertConfig = {
+      ...DEFAULT_ALERT_CONFIG,
+      channels: {
+        ntfy: { server: base, topic: 'secret-topic-123', token: 'tk_SECRET_ntfy' },
+        webhook: { url: `${base}/hook/SECRET_WEBHOOK_PATH`, format: 'generic' },
+        push: {
+          targets: [
+            { token: 'ExponentPushToken[SECRETpushTokenA]', deviceId: 'dev-a', label: 'Phone A', addedAt: 0 },
+            { token: 'ExponentPushToken[SECRETpushTokenB]', deviceId: 'dev-b', label: 'Phone B', addedAt: 0 },
+          ],
+        },
+      },
+    };
+    writeFileSync(script, generateScript(cfg, 'Pi'));
+    const r = await run(script, home, { PATH: `${bin}:${process.env.PATH}`, PIM_PUSH_URL: `${base}/push` }, ['--test']);
+    assert.equal(r.code, 0, r.out);
+    assert.equal(reqs.length, 4);
+    const pushes = reqs.filter((x) => x.url === '/push').map((x) => JSON.parse(x.body));
+    assert.deepEqual(pushes.map((p) => [p.to, p.data.deviceId, p.channelId]), [
+      ['ExponentPushToken[SECRETpushTokenA]', 'dev-a', 'alerts'],
+      ['ExponentPushToken[SECRETpushTokenB]', 'dev-b', 'alerts'],
+    ]);
+    assert.match(pushes[0].title, /test alert/);
+    assert.equal(reqs.find((x) => x.url === '/secret-topic-123')!.headers.authorization, 'Bearer tk_SECRET_ntfy');
+    assert.ok(reqs.some((x) => x.url === '/hook/SECRET_WEBHOOK_PATH'));
+    const argv = readFileSync(join(home, 'argv.log'), 'utf8');
+    assert.equal(argv.split('\n').filter(Boolean).length, 4);
+    assert.ok(!/SECRET|secret-topic/.test(argv), `secret leaked into argv:\n${argv}`);
+  });
+});

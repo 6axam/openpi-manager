@@ -54,16 +54,23 @@ interface DialogState {
 
 const useDialogStore = create<DialogState>(() => ({ dialog: null, toasts: [] }));
 
+// Dialogs requested while another is open wait their turn instead of replacing it.
+const queue: Dialog[] = [];
+function show(d: Dialog) {
+  if (useDialogStore.getState().dialog) queue.push(d);
+  else useDialogStore.setState({ dialog: d });
+}
+
 export function confirm(opts: ConfirmOptions): Promise<boolean> {
-  return new Promise((resolve) => useDialogStore.setState({ dialog: { kind: 'confirm', opts, resolve } }));
+  return new Promise((resolve) => show({ kind: 'confirm', opts, resolve }));
 }
 
 export function prompt(opts: PromptOptions): Promise<string | null> {
-  return new Promise((resolve) => useDialogStore.setState({ dialog: { kind: 'prompt', opts, resolve } }));
+  return new Promise((resolve) => show({ kind: 'prompt', opts, resolve }));
 }
 
 export function actionSheet(actions: SheetAction[], title?: string) {
-  useDialogStore.setState({ dialog: { kind: 'sheet', title, actions } });
+  show({ kind: 'sheet', title, actions });
 }
 
 let toastId = 0;
@@ -77,7 +84,11 @@ export function toastError(e: unknown) {
   toast(e instanceof Error ? e.message : String(e), 'error');
 }
 
-const close = () => useDialogStore.setState({ dialog: null });
+const close = () => {
+  useDialogStore.setState({ dialog: null });
+  const next = queue.shift();
+  if (next) setTimeout(() => useDialogStore.setState({ dialog: next }), 300);
+};
 
 export function DialogHost() {
   const dialog = useDialogStore((s) => s.dialog);

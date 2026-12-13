@@ -1,4 +1,5 @@
 import type SSHClientType from '@speedshield/react-native-ssh-sftp';
+import { requireOptionalNativeModule } from 'expo';
 
 import type { Credentials, ShellSession, Transport } from './transport';
 
@@ -34,6 +35,44 @@ export function isNativeSshAvailable(): boolean {
   }
 }
 
+// ---- host key pinning (Android, via patches/) ------------------------------
+
+export interface HostKeyInfo {
+  type: string;
+  fingerprint: string;
+}
+
+interface PinningModule {
+  supportsHostKeyPinning?: () => boolean;
+  setHostKeyPin(hostPort: string, fingerprint: string | null): void;
+  getObservedHostKey(hostPort: string): HostKeyInfo | null;
+  probeHostKey(host: string, port: number, timeoutMs: number): Promise<HostKeyInfo>;
+}
+
+function pinningModule(): PinningModule | null {
+  const mod = requireOptionalNativeModule<PinningModule>('RNSSHClient');
+  try {
+    return mod && typeof mod.probeHostKey === 'function' && mod.supportsHostKeyPinning?.() ? mod : null;
+  } catch {
+    return null;
+  }
+}
+
+export const hostKeys = {
+  /** True where the native layer verifies host keys during the handshake. */
+  supported: () => pinningModule() !== null,
+  /** Read the server's host key without authenticating. */
+  probe: (host: string, port: number) => pinningModule()!.probeHostKey(host, port, 10000),
+};
+
+export class HostKeyChangedError extends Error {
+  constructor(host: string) {
+    super(
+      `⚠️ HOST KEY CHANGED for ${host}. This can mean someone is intercepting the connection — or that the Pi was reinstalled. Nothing was sent. If you reinstalled the OS, edit the device and reset its fingerprint.`
+    );
+  }
+}
+
 export function generateKeyPair(type: 'ed25519' | 'rsa' | 'ecdsa', comment: string, bits?: number) {
   const SSH = loadSsh();
   const size = type === 'rsa' ? (bits ?? 4096) : type === 'ecdsa' ? 256 : 256;
@@ -56,6 +95,7 @@ function describeError(e: unknown): Error {
 async function openClient(creds: Credentials): Promise<SSHClientType> {
   const SSH = loadSsh();
   const opts = { loginTimeoutMs: 15000 };
+  pinningModule()?.setHostKeyPin(`${creds.host}:${creds.port}`, creds.hostKeyFingerprint ?? null);
   try {
     if (creds.privateKey) {
       return await SSH.connectWithKey(
@@ -70,6 +110,7 @@ async function openClient(creds: Credentials): Promise<SSHClientType> {
     }
     return await SSH.connectWithPassword(creds.host, creds.port, creds.username, creds.password ?? '', undefined, opts);
   } catch (e) {
+    if (e instanceof Error && /HOST_KEY_CHANGED/.test(e.message)) throw new HostKeyChangedError(`${creds.host}:${creds.port}`);
     throw describeError(e);
   }
 }

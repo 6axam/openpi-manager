@@ -1,8 +1,108 @@
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt
-index d3e638b..241b933 100644
+index d3e638b..28e6c05 100644
 --- a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt
 +++ b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/com/speedshield/rnssh/RNSSHClientModule.kt
-@@ -123,22 +123,28 @@ class RNSSHClientModule : Module() {
+@@ -6,7 +6,11 @@ import com.jcraft.jsch.Channel
+ import com.jcraft.jsch.ChannelExec
+ import com.jcraft.jsch.ChannelShell
+ import com.jcraft.jsch.ChannelSftp
++import com.jcraft.jsch.HostKey
++import com.jcraft.jsch.HostKeyRepository
+ import com.jcraft.jsch.JSch
++import com.jcraft.jsch.JSchException
++import com.jcraft.jsch.UserInfo
+ import com.jcraft.jsch.KeyPair
+ import com.jcraft.jsch.Session
+ import com.jcraft.jsch.SftpProgressMonitor
+@@ -21,6 +25,8 @@ import java.io.DataOutputStream
+ import java.io.File
+ import java.io.FileWriter
+ import java.io.InputStreamReader
++import java.security.MessageDigest
++import android.util.Base64
+ import java.util.Locale
+ import java.util.Properties
+ import java.util.concurrent.ConcurrentHashMap
+@@ -56,6 +62,42 @@ class RNSSHClientModule : Module() {
+ 
+   private val clientPool = ConcurrentHashMap<String, SSHClient>()
+ 
++  // pi-manager patch: host key pinning. Pins are keyed by "host:port" and hold
++  // an OpenSSH-style "SHA256:<base64>" fingerprint. The check runs during key
++  // exchange, i.e. before any password or key signature is sent.
++  private val hostKeyPins = ConcurrentHashMap<String, String>()
++  private val observedHostKeys = ConcurrentHashMap<String, Map<String, String>>()
++
++  private fun fingerprintOf(blob: ByteArray): String {
++    val digest = MessageDigest.getInstance("SHA-256").digest(blob)
++    return "SHA256:" + Base64.encodeToString(digest, Base64.NO_WRAP or Base64.NO_PADDING)
++  }
++
++  private fun keyTypeOf(blob: ByteArray): String {
++    if (blob.size < 4) return "unknown"
++    val len = ((blob[0].toInt() and 0xff) shl 24) or ((blob[1].toInt() and 0xff) shl 16) or
++      ((blob[2].toInt() and 0xff) shl 8) or (blob[3].toInt() and 0xff)
++    if (len <= 0 || 4 + len > blob.size) return "unknown"
++    return String(blob, 4, len, Charsets.US_ASCII)
++  }
++
++  private inner class PinningRepository(private val hostPort: String, private val probeOnly: Boolean) : HostKeyRepository {
++    override fun check(host: String?, key: ByteArray?): Int {
++      if (key == null) return HostKeyRepository.NOT_INCLUDED
++      val fp = fingerprintOf(key)
++      observedHostKeys[hostPort] = mapOf("fingerprint" to fp, "type" to keyTypeOf(key))
++      if (probeOnly) return HostKeyRepository.NOT_INCLUDED
++      val pinned = hostKeyPins[hostPort] ?: return HostKeyRepository.OK
++      return if (pinned == fp) HostKeyRepository.OK else HostKeyRepository.CHANGED
++    }
++    override fun add(hostkey: HostKey?, ui: UserInfo?) {}
++    override fun remove(host: String?, type: String?) {}
++    override fun remove(host: String?, type: String?, key: ByteArray?) {}
++    override fun getKnownHostsRepositoryID(): String = "pi-manager"
++    override fun getHostKey(): Array<HostKey> = emptyArray()
++    override fun getHostKey(host: String?, type: String?): Array<HostKey> = emptyArray()
++  }
++
+   private inner class ProgressMonitor(private val key: String, private val eventName: String) : SftpProgressMonitor {
+     private var max = 0L
+     private var count = 0L
+@@ -91,6 +133,35 @@ class RNSSHClientModule : Module() {
+ 
+     Events("Shell", "DownloadProgress", "UploadProgress")
+ 
++    // pi-manager patch: host key pinning API.
++    Function("supportsHostKeyPinning") { true }
++
++    Function("setHostKeyPin") { hostPort: String, fingerprint: String? ->
++      if (fingerprint.isNullOrEmpty()) hostKeyPins.remove(hostPort) else hostKeyPins[hostPort] = fingerprint
++    }
++
++    Function("getObservedHostKey") { hostPort: String -> observedHostKeys[hostPort] }
++
++    // Fetch the server's host key without authenticating.
++    AsyncFunction("probeHostKey") { host: String, port: Int, timeoutMs: Int, promise: Promise ->
++      Thread {
++        val hostPort = "$host:$port"
++        observedHostKeys.remove(hostPort)
++        try {
++          val session = JSch().getSession("probe", host, port)
++          session.setHostKeyRepository(PinningRepository(hostPort, true))
++          session.setConfig(Properties().apply { setProperty("StrictHostKeyChecking", "yes") })
++          session.connect(timeoutMs)
++          session.disconnect()
++        } catch (e: Exception) {
++          // Expected: the probe repository rejects the key before authentication.
++        }
++        val observed = observedHostKeys[hostPort]
++        if (observed != null) promise.resolve(observed)
++        else promise.reject(TAG, "Could not read the host key from $hostPort", null)
++      }.start()
++    }
++
+     AsyncFunction("connectToHostByPassword") { host: String, port: Int, username: String, password: String, key: String, loginTimeoutMs: Int?, promise: Promise ->
+       connectToHost(host, port, username, password, null, key, loginTimeoutMs, promise)
+     }
+@@ -123,22 +194,28 @@ class RNSSHClientModule : Module() {
            val client = clientOrThrow(key)
            val channel = client.session!!.openChannel("shell") as ChannelShell
            channel.setPtyType(ptyType)
@@ -34,7 +134,7 @@ index d3e638b..241b933 100644
                }
              )
            }
-@@ -152,7 +158,7 @@ class RNSSHClientModule : Module() {
+@@ -152,7 +229,7 @@ class RNSSHClientModule : Module() {
      AsyncFunction("writeToShell") { str: String, key: String, promise: Promise ->
        try {
          val client = clientOrThrow(key)
@@ -43,3 +143,27 @@ index d3e638b..241b933 100644
          client.dataOutputStream!!.flush()
          promise.resolve(null)
        } catch (e: Exception) {
+@@ -433,8 +510,10 @@ class RNSSHClientModule : Module() {
+         val session = jsch.getSession(username, host, port)
+         password?.let { session.setPassword(it) }
+ 
++        // pi-manager patch: verify the host key against the pin (if any).
++        session.setHostKeyRepository(PinningRepository("$host:$port", false))
+         session.setConfig(
+-          Properties().apply { setProperty("StrictHostKeyChecking", "no") }
++          Properties().apply { setProperty("StrictHostKeyChecking", "yes") }
+         )
+         // JSch applies this to the TCP connect and to each read during the handshake, then clears the read timeout.
+         session.connect(loginTimeoutMs ?: 0)
+@@ -446,7 +525,10 @@ class RNSSHClientModule : Module() {
+         }
+       } catch (e: Exception) {
+         Log.e(TAG, "Connection failed: ${e.message}")
+-        promise.reject(TAG, e.message, e)
++        val msg = if (e is JSchException && e.message?.contains("HostKey has been changed") == true)
++          "HOST_KEY_CHANGED: the host key of $host:$port does not match the saved fingerprint"
++        else e.message
++        promise.reject(TAG, msg, e)
+       }
+     }.start()
+   }

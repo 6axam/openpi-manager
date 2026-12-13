@@ -38,4 +38,6 @@ export interface Credentials {
   password?: string;
   privateKey?: string;
   passphrase?: string;
+  /** Pinned "SHA256:…" host key fingerprint to enforce (where supported). */
+  hostKeyFingerprint?: string;
 }

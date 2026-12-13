@@ -15,6 +15,8 @@ export interface Device {
   createdAt: number;
   lastSeenAt?: number;
   lastModel?: string;
+  /** Trusted SSH host key (pinned on first connect, verified on every connect). */
+  hostKey?: { type: string; fingerprint: string; trustedAt: number };
   /** Demo devices use a simulated transport so the app can be explored without hardware. */
   demo?: boolean;
 }
@@ -44,4 +46,6 @@ export interface AppSettings {
   pollIntervalMs: number;
   temperatureUnit: 'C' | 'F';
   themeMode: 'system' | 'light' | 'dark';
+  /** Official builds only: opt-in anonymous telemetry. */
+  telemetry: { analytics: boolean; crashReports: boolean; asked: boolean };
 }
