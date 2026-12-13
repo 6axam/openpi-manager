@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gd03champ/open-pi-manager/releases/latest"><img alt="Download APK" src="https://img.shields.io/github/v/release/gd03champ/open-pi-manager?label=Download%20APK&logo=android&color=22B35E&style=for-the-badge"></a>
+  <a href="https://github.com/gd03champ/openpi-manager/releases/latest"><img alt="Download APK" src="https://img.shields.io/github/v/release/gd03champ/openpi-manager?label=Download%20APK&logo=android&color=22B35E&style=for-the-badge"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-0F3B2B?style=for-the-badge"></a>
-  <a href="https://github.com/gd03champ/open-pi-manager/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/gd03champ/open-pi-manager/ci.yml?branch=main&label=tests&style=for-the-badge"></a>
+  <a href="https://github.com/gd03champ/openpi-manager/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/gd03champ/openpi-manager/ci.yml?branch=main&label=tests&style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -88,7 +88,7 @@ It talks to your Pi over the SSH you already have. No agent to install, no port 
 
 ## 🚀 Quick start
 
-1. **Download** the APK from [Releases](https://github.com/gd03champ/open-pi-manager/releases/latest). Pick `arm64-v8a` for almost any modern phone. Open it and allow "Install unknown apps".
+1. **Download** the APK from [Releases](https://github.com/gd03champ/openpi-manager/releases/latest). Pick `arm64-v8a` for almost any modern phone. Open it and allow "Install unknown apps".
 2. **Enable SSH on the Pi**, either in Raspberry Pi Imager (⚙️ OS customisation → Services → Enable SSH) or on the Pi with `sudo raspi-config` → Interface Options → SSH.
 3. **Add your board** with its IP or `hostname.local`, your username, and a password or key. Tap **Test connection**, confirm the fingerprint, and you're in.
 
@@ -152,7 +152,7 @@ GitHub releases are built by GitHub Actions from this repository's code. Every r
 ## 🧑‍💻 Development
 
 ```bash
-git clone https://github.com/gd03champ/open-pi-manager.git && cd open-pi-manager
+git clone https://github.com/gd03champ/openpi-manager.git && cd openpi-manager
 npm install                 # applies native patches, builds the offline terminal
 npx expo run:android        # or: npx expo run:ios
 npm test                    # parsers, shell quoting, sudo flow, alert script e2e (fish/bash/zsh/dash)
@@ -172,7 +172,7 @@ npm test                    # parsers, shell quoting, sudo flow, alert script e2
 - [ ] Multiple terminal tabs
 - [ ] Host-key verification on iOS
 
-Ideas and bugs: [open an issue](https://github.com/gd03champ/open-pi-manager/issues).
+Ideas and bugs: [open an issue](https://github.com/gd03champ/openpi-manager/issues).
 
 ## 🤝 Contributing
 

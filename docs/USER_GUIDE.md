@@ -12,7 +12,7 @@
 
 ## 1. Install
 
-**Android:** download the latest APK from [GitHub Releases](https://github.com/gd03champ/open-pi-manager/releases/latest).
+**Android:** download the latest APK from [GitHub Releases](https://github.com/gd03champ/openpi-manager/releases/latest).
 
 | File | Use it for |
 |---|---|
@@ -123,4 +123,4 @@ OpenPi Manager connects wherever SSH can reach your Pi:
 | **Alerts never arrive** | Use **Send test**. Check that `curl` is installed (`sudo apt install curl`) and the cron service is running (`systemctl status cron`). |
 | **GPIO shows "tools not found"** | Newer Raspberry Pi OS includes `pinctrl`. On older systems run `sudo apt install raspi-gpio`. |
 
-Still stuck? [Open an issue](https://github.com/gd03champ/open-pi-manager/issues). Include the error text, your Pi model and OS version (`cat /etc/os-release`).
+Still stuck? [Open an issue](https://github.com/gd03champ/openpi-manager/issues). Include the error text, your Pi model and OS version (`cat /etc/os-release`).

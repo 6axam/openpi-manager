@@ -173,7 +173,7 @@ def social_card():
     d.text((92, 272), 'in your pocket.', font=font('semibold', 72), fill=(143, 181, 163))
     d.text((96, 384), 'Free & open-source Pi manager.', font=font('regular', 30), fill=(200, 222, 210))
     d.text((96, 426), 'Terminal · Docker · Processes · Alerts · GPIO', font=font('regular', 30), fill=(200, 222, 210))
-    d.text((96, 530), 'github.com/gd03champ/open-pi-manager', font=font('medium', 24), fill=(143, 181, 163))
+    d.text((96, 530), 'github.com/gd03champ/openpi-manager', font=font('medium', 24), fill=(143, 181, 163))
     p = phone(os.path.join(SHOTS, '02-dashboard.png'), 300)
     img.alpha_composite(p, (W - p.width + 10, 58))
     img.convert('RGB').save(os.path.join(ASSETS, 'social-card.png'), optimize=True)

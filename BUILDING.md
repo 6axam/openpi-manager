@@ -56,7 +56,7 @@ How alerts reach the official app: the phone gets an Expo push token, which is s
 One-time setup, on the machine where you'll keep the signing key:
 
 ```bash
-./scripts/release-key.sh gd03champ/open-pi-manager   # creates ~/.openpi-manager/release.jks + uploads 4 secrets
+./scripts/release-key.sh gd03champ/openpi-manager   # creates ~/.openpi-manager/release.jks + uploads 4 secrets
 ```
 
 Back up `~/.openpi-manager/`. If the key is lost, people can't update without reinstalling. You can also add the secrets by hand in GitHub → Settings → Secrets and variables → Actions: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.

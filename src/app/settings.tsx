@@ -14,7 +14,7 @@ import { hostKeys, isNativeSshAvailable } from '../lib/ssh/nativeTransport';
 import { useAppStore } from '../lib/store/appStore';
 import { spacing } from '../theme';
 
-const REPO_URL = 'https://github.com/gd03champ/open-pi-manager';
+const REPO_URL = 'https://github.com/gd03champ/openpi-manager';
 const WEBSITE_URL = 'https://gd03.me/work/openpi-manager';
 
 export default function SettingsScreen() {

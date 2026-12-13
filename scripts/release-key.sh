@@ -2,7 +2,7 @@
 # Create the Android release signing key and upload it as GitHub Actions secrets.
 # Run this ONCE, on the machine you'll keep the key on (needs: keytool, openssl, gh).
 #
-#   ./scripts/release-key.sh gd03champ/open-pi-manager
+#   ./scripts/release-key.sh gd03champ/openpi-manager
 #
 # BACK UP ~/.openpi-manager/ (e.g. in a password manager). If the key is lost,
 # existing users can't install updates without uninstalling first.
