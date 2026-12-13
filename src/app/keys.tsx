@@ -1,6 +1,6 @@
 import * as Clipboard from 'expo-clipboard';
 import { Stack } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { actionSheet, confirm, toast, toastError } from '../components/dialogs';
@@ -16,7 +16,8 @@ type KeyType = 'ed25519' | 'rsa' | 'ecdsa';
 
 export default function KeysScreen() {
   const keys = useAppStore((s) => s.keys);
-  const devices = useAppStore((s) => s.devices.filter((d) => !d.demo));
+  const allDevices = useAppStore((s) => s.devices);
+  const devices = useMemo(() => allDevices.filter((d) => !d.demo), [allDevices]);
   const { addKey, removeKey, updateDevice } = useAppStore.getState();
   const [mode, setMode] = useState<'none' | 'generate' | 'import'>('none');
   const [name, setName] = useState('OpenPi Manager key');

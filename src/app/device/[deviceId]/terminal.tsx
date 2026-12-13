@@ -1,6 +1,6 @@
 import * as Clipboard from 'expo-clipboard';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView, WebViewMessageEvent } from 'react-native-webview';
@@ -51,7 +51,10 @@ export default function TerminalScreen() {
   const insets = useSafeAreaInsets();
   const fontSize = useAppStore((s) => s.settings.terminalFontSize);
   const updateSettings = useAppStore((s) => s.updateSettings);
-  const snippets = useAppStore((s) => s.snippets.filter((x) => x.deviceId === null || x.deviceId === device?.id));
+  // Select the stable array and derive in useMemo: returning a new array from a
+  // zustand selector re-renders forever ("Maximum update depth exceeded").
+  const allSnippets = useAppStore((s) => s.snippets);
+  const snippets = useMemo(() => allSnippets.filter((x) => x.deviceId === null || x.deviceId === device?.id), [allSnippets, device?.id]);
 
   const web = useRef<React.ComponentRef<typeof WebView>>(null);
   const shell = useRef<ShellSession | null>(null);
