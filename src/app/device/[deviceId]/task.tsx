@@ -75,7 +75,7 @@ export default function TaskScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen options={{ title: spec.title }} />
-      <View style={{ padding: spacing.md, gap: 6, backgroundColor: t.surface, borderBottomWidth: 0.5, borderBottomColor: t.border }}>
+      <View style={{ padding: spacing.md, gap: 6, backgroundColor: t.bg }}>
         <Row style={{ justifyContent: 'space-between' }}>
           <Mono numberOfLines={2} style={{ flex: 1, color: t.textMuted }}>
             {spec.sudo ? 'sudo ' : ''}

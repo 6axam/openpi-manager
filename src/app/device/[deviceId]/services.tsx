@@ -58,7 +58,7 @@ export default function ServicesScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen options={{ title: 'Services' }} />
-      <View style={{ padding: spacing.md, gap: spacing.sm, backgroundColor: t.surface, borderBottomWidth: 0.5, borderBottomColor: t.border }}>
+      <View style={{ padding: spacing.md, gap: spacing.sm, backgroundColor: t.bg }}>
         <SearchBar value={query} onChangeText={setQuery} placeholder="Search services" />
         <Segmented
           value={filter}

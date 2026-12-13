@@ -50,7 +50,7 @@ export default function LogsScreen() {
         options={{
           title: '',
           headerRight: () => (
-            <Row gap={0}>
+            <Row gap={8}>
               <IconButton filled icon={follow ? 'pause-circle' : 'play-circle-outline'} onPress={() => setFollow((f) => !f)} accessibilityLabel="Auto refresh" />
               <IconButton filled icon="copy-outline" onPress={() => Clipboard.setStringAsync(text).then(() => toast('Logs copied'))} accessibilityLabel="Copy logs" />
             </Row>

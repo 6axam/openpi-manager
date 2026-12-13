@@ -283,7 +283,7 @@ export default function FilesScreen() {
         options={{
           title: 'Files',
           headerRight: () => (
-            <Row gap={0}>
+            <Row gap={8}>
               <IconButton filled icon={showHidden ? 'eye' : 'eye-off-outline'} onPress={() => setShowHidden((s) => !s)} accessibilityLabel="Toggle hidden files" />
               <IconButton filled icon={sudo ? 'shield' : 'shield-outline'} color={sudo ? t.danger : undefined} onPress={() => { setSudo((s) => !s); toast(sudo ? 'Normal mode' : 'Root mode: listing and changes use sudo'); }} accessibilityLabel="Toggle root mode" />
               <IconButton filled icon="add-circle-outline" onPress={newItem} accessibilityLabel="New" />
@@ -291,7 +291,7 @@ export default function FilesScreen() {
           ),
         }}
       />
-      <View style={{ backgroundColor: t.surface, borderBottomWidth: 0.5, borderBottomColor: t.border }}>
+      <View style={{ backgroundColor: t.bg }}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.md, paddingVertical: 10, alignItems: 'center' }}>
           <Pressable onPress={() => setPath('/')} hitSlop={6}>
             <Ionicons name="server-outline" size={16} color={t.primary} />

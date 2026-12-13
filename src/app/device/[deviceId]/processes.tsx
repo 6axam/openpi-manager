@@ -74,14 +74,14 @@ export default function ProcessesScreen() {
         options={{
           title: 'Processes',
           headerRight: () => (
-            <Row gap={0}>
+            <Row gap={8}>
               <IconButton filled icon={tree ? 'git-network' : 'git-network-outline'} onPress={() => setTree((v) => !v)} accessibilityLabel="Toggle tree view" />
               <IconButton filled icon={live ? 'pause' : 'play'} onPress={() => setLive((v) => !v)} accessibilityLabel={live ? 'Pause' : 'Resume'} />
             </Row>
           ),
         }}
       />
-      <View style={{ padding: spacing.md, gap: spacing.sm, backgroundColor: t.surface, borderBottomWidth: 0.5, borderBottomColor: t.border }}>
+      <View style={{ padding: spacing.md, gap: spacing.sm, backgroundColor: t.bg }}>
         {procs.length > 0 && (
           <Row style={{ justifyContent: 'space-between' }}>
             <Stat label="CPU" value={`${totalCpu.toFixed(0)}%`} color={totalCpu > 80 ? t.danger : totalCpu > 50 ? t.warning : t.text} />
