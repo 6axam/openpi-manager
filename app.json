@@ -23,7 +23,11 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE", "android.permission.USE_BIOMETRIC"],
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.USE_BIOMETRIC"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -34,8 +38,24 @@
       "expo-router",
       "expo-secure-store",
       "expo-sharing",
-      ["expo-local-authentication", { "faceIDPermission": "Unlock Pi Manager with Face ID." }],
-      ["expo-build-properties", { "ios": { "deploymentTarget": "18.0" }, "android": { "minSdkVersion": 26 } }]
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Unlock Pi Manager with Face ID."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "18.0"
+          },
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true
