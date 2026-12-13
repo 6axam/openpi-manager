@@ -88,11 +88,11 @@ export default function GpioScreen() {
   for (let i = 0; i < HEADER.length; i += 2) rows.push([HEADER[i], HEADER[i + 1]]);
 
   return (
-    <Screen title="GPIO" refreshing={pins.refreshing} onRefresh={pins.refresh}>
+    <Screen title="GPIO" titleMuted="header" refreshing={pins.refreshing} onRefresh={pins.refresh}>
       <Stack.Screen
         options={{
           title: '',
-          headerRight: () => <IconButton icon={live ? 'pause' : 'play'} onPress={() => setLive((l) => !l)} accessibilityLabel={live ? 'Pause live updates' : 'Resume live updates'} />,
+          headerRight: () => <IconButton filled icon={live ? 'pause' : 'play'} onPress={() => setLive((l) => !l)} accessibilityLabel={live ? 'Pause live updates' : 'Resume live updates'} />,
         }}
       />
       <ErrorBanner error={tool.error ?? pins.error} onRetry={pins.refresh} />

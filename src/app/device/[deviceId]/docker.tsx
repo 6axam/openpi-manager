@@ -171,8 +171,8 @@ export default function DockerScreen() {
   };
 
   return (
-    <Screen title="Docker" refreshing={containers.refreshing || images.refreshing} onRefresh={() => (tab === 'containers' ? (containers.refresh(), stats.refresh()) : (images.refresh(), df.refresh()))}>
-      <Stack.Screen options={{ title: '', headerRight: () => <IconButton icon="cloud-download-outline" onPress={pull} accessibilityLabel="Pull image" /> }} />
+    <Screen title="Docker" titleMuted="containers" refreshing={containers.refreshing || images.refreshing} onRefresh={() => (tab === 'containers' ? (containers.refresh(), stats.refresh()) : (images.refresh(), df.refresh()))}>
+      <Stack.Screen options={{ title: '', headerRight: () => <IconButton filled icon="cloud-download-outline" onPress={pull} accessibilityLabel="Pull image" /> }} />
       <Segmented
         value={tab}
         onChange={setTab}

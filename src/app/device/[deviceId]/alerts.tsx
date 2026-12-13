@@ -67,7 +67,7 @@ export default function AlertsScreen() {
 
   if (!draft || !s) {
     return (
-      <Screen title="Alerts">
+      <Screen title="Alerts" titleMuted="while you sleep">
         <Stack.Screen options={{ title: '' }} />
         <ErrorBanner error={status.error} onRetry={status.refresh} />
         {!status.error && <Loading label="Loading alert status…" />}
@@ -132,7 +132,7 @@ export default function AlertsScreen() {
   const hook = draft.channels.webhook;
 
   return (
-    <Screen title="Alerts" refreshing={status.refreshing} onRefresh={status.refresh}>
+    <Screen title="Alerts" titleMuted="while you sleep" refreshing={status.refreshing} onRefresh={status.refresh}>
       <Stack.Screen options={{ title: '', headerRight: () => (dirty ? <Button small title="Apply" loading={busy === 'apply'} onPress={apply} /> : null) }} />
 
       <Card>

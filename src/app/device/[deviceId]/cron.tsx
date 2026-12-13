@@ -114,7 +114,7 @@ export default function CronScreen() {
     );
 
   return (
-    <Screen title="Scheduled jobs"
+    <Screen title="Scheduled" titleMuted="jobs"
       refreshing={crontab.refreshing || system.refreshing}
       onRefresh={() => (tab === 'system' ? (system.refresh(), timers.refresh()) : crontab.refresh())}
     >
@@ -123,7 +123,7 @@ export default function CronScreen() {
           title: '',
           headerRight: () =>
             tab === 'system' ? null : (
-              <IconButton icon="add" onPress={() => setEditing({ index: null, job: { kind: 'job', schedule: '0 3 * * *', command: '', enabled: true }, addLog: true })} accessibilityLabel="Add job" />
+              <IconButton filled icon="add" onPress={() => setEditing({ index: null, job: { kind: 'job', schedule: '0 3 * * *', command: '', enabled: true }, addLog: true })} accessibilityLabel="Add job" />
             ),
         }}
       />

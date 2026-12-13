@@ -104,7 +104,7 @@ export default function KeysScreen() {
     );
 
   return (
-    <Screen title="SSH keys">
+    <Screen title="SSH" titleMuted="keys">
       <Stack.Screen options={{ title: '' }} />
       <InfoBanner>Private keys never leave this phone; they're stored in the secure keychain. Key login is more secure and faster than passwords.</InfoBanner>
       {keys.length === 0 && mode === 'none' ? (

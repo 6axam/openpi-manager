@@ -33,7 +33,7 @@ export default function SettingsScreen() {
   };
 
   return (
-    <Screen title="Settings">
+    <Screen title="App" titleMuted="settings">
       <Stack.Screen options={{ title: '' }} />
       <SectionLabel>Appearance</SectionLabel>
       <Segmented

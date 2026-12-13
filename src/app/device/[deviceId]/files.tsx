@@ -284,9 +284,9 @@ export default function FilesScreen() {
           title: 'Files',
           headerRight: () => (
             <Row gap={0}>
-              <IconButton icon={showHidden ? 'eye' : 'eye-off-outline'} onPress={() => setShowHidden((s) => !s)} accessibilityLabel="Toggle hidden files" />
-              <IconButton icon={sudo ? 'shield' : 'shield-outline'} color={sudo ? t.danger : undefined} onPress={() => { setSudo((s) => !s); toast(sudo ? 'Normal mode' : 'Root mode: listing and changes use sudo'); }} accessibilityLabel="Toggle root mode" />
-              <IconButton icon="add-circle-outline" onPress={newItem} accessibilityLabel="New" />
+              <IconButton filled icon={showHidden ? 'eye' : 'eye-off-outline'} onPress={() => setShowHidden((s) => !s)} accessibilityLabel="Toggle hidden files" />
+              <IconButton filled icon={sudo ? 'shield' : 'shield-outline'} color={sudo ? t.danger : undefined} onPress={() => { setSudo((s) => !s); toast(sudo ? 'Normal mode' : 'Root mode: listing and changes use sudo'); }} accessibilityLabel="Toggle root mode" />
+              <IconButton filled icon="add-circle-outline" onPress={newItem} accessibilityLabel="New" />
             </Row>
           ),
         }}

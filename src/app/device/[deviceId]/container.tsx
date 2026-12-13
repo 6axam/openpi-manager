@@ -55,7 +55,7 @@ export default function ContainerScreen() {
         options={{
           title: name,
           headerRight: () => (
-            <IconButton
+            <IconButton filled
               icon="ellipsis-vertical"
               onPress={() =>
                 actionSheet(

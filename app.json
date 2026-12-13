@@ -42,10 +42,10 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain",
-          "backgroundColor": "#F4F5F7",
+          "backgroundColor": "#ECEDE9",
           "dark": {
             "image": "./assets/splash-icon.png",
-            "backgroundColor": "#0B0D11"
+            "backgroundColor": "#0A0D0B"
           }
         }
       ],
@@ -73,6 +73,6 @@
     "experiments": {
       "typedRoutes": true
     },
-    "backgroundColor": "#F4F5F7"
+    "backgroundColor": "#ECEDE9"
   }
 }

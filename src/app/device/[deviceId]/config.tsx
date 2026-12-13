@@ -31,7 +31,7 @@ export default function ConfigScreen() {
   };
 
   return (
-    <Screen title="Configuration" refreshing={ifaces.refreshing} onRefresh={() => (ifaces.refresh(), info.refresh(), tz.refresh())}>
+    <Screen title="Board" titleMuted="configuration" refreshing={ifaces.refreshing} onRefresh={() => (ifaces.refresh(), info.refresh(), tz.refresh())}>
       <Stack.Screen options={{ title: '' }} />
       {rebootHint && <InfoBanner color={t.warning}>Reboot the Pi for interface changes to take effect.</InfoBanner>}
 

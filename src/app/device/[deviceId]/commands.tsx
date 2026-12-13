@@ -47,8 +47,8 @@ export default function CommandsScreen() {
     );
 
   return (
-    <Screen title="Commands">
-      <Stack.Screen options={{ title: '', headerRight: () => <IconButton icon="add" onPress={() => setEditing({ name: '', command: '', sudo: false, deviceId: null })} accessibilityLabel="New command" /> }} />
+    <Screen title="Saved" titleMuted="commands">
+      <Stack.Screen options={{ title: '', headerRight: () => <IconButton filled icon="add" onPress={() => setEditing({ name: '', command: '', sudo: false, deviceId: null })} accessibilityLabel="New command" /> }} />
 
       <Card>
         <Field label="Run a command" value={cmd} onChangeText={setCmd} placeholder="e.g. vcgencmd measure_temp" onSubmitEditing={() => cmd && exec(cmd, cmd, sudo)} returnKeyType="go" />

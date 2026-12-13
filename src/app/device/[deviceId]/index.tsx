@@ -1,12 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Href, router, Stack } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { AutoSparkline, Bar, levelColor } from '../../../components/charts';
-import { confirm, toast, toastError } from '../../../components/dialogs';
+import { ActionTile, BigNumber, BoardCard, DotBars, DotProgress, Led, SilkChip, SwipeButton, TickGauge, TwoTone } from '../../../components/board';
+import { actionSheet, confirm, toast, toastError } from '../../../components/dialogs';
 import { Text } from '../../../components/Text';
-import { Badge, Button, Card, ErrorBanner, IconButton, IconName, InfoBanner, KeyValue, Loading, Muted, PageHeader, Row, Screen, SectionLabel } from '../../../components/ui';
+import { ErrorBanner, IconButton, IconName, InfoBanner, ListCard, ListItem, Loading, Muted, Row, Screen, SectionLabel } from '../../../components/ui';
 import { useCurrentDevice, useRemote, withConnection } from '../../../lib/hooks';
 import { getAlertStatus } from '../../../lib/pi/alerts';
 import { cpuPercent, decodeThrottled, getMetrics, getSystemInfo, Metrics, reboot, shutdown } from '../../../lib/pi/system';
@@ -15,70 +15,42 @@ import { disconnect } from '../../../lib/ssh/manager';
 import { useAppStore } from '../../../lib/store/appStore';
 import { radius, spacing, useTheme } from '../../../theme';
 
-const HISTORY = 40;
+const HISTORY = 48;
 
 interface Sample {
   cpu: number;
   temp: number;
   rxRate: number;
   txRate: number;
+  at: number;
 }
 
-const TOOLS: { key: string; label: string; icon: IconName }[] = [
-  { key: 'terminal', label: 'Terminal', icon: 'terminal-outline' },
-  { key: 'files', label: 'Files', icon: 'folder-open-outline' },
-  { key: 'processes', label: 'Processes', icon: 'pulse-outline' },
-  { key: 'docker', label: 'Docker', icon: 'cube-outline' },
-  { key: 'services', label: 'Services', icon: 'cog-outline' },
-  { key: 'alerts', label: 'Alerts', icon: 'notifications-outline' },
-  { key: 'cron', label: 'Schedules', icon: 'calendar-outline' },
-  { key: 'packages', label: 'Updates', icon: 'cloud-download-outline' },
-  { key: 'network', label: 'Network', icon: 'wifi-outline' },
-  { key: 'gpio', label: 'GPIO', icon: 'hardware-chip-outline' },
-  { key: 'logs', label: 'Logs', icon: 'document-text-outline' },
-  { key: 'commands', label: 'Commands', icon: 'flash-outline' },
-  { key: 'config', label: 'Settings', icon: 'options-outline' },
+const TOOLS: { key: string; label: string; icon: IconName; hint: string }[] = [
+  { key: 'files', label: 'Files', icon: 'folder-open-outline', hint: 'Browse, edit, upload & download' },
+  { key: 'processes', label: 'Processes', icon: 'pulse-outline', hint: 'Live top-style monitor' },
+  { key: 'docker', label: 'Docker', icon: 'cube-outline', hint: 'Containers, stacks & images' },
+  { key: 'services', label: 'Services', icon: 'cog-outline', hint: 'systemd units & logs' },
+  { key: 'alerts', label: 'Alerts', icon: 'notifications-outline', hint: 'Notify on temp, CPU, memory, disk' },
+  { key: 'cron', label: 'Schedules', icon: 'calendar-outline', hint: 'Cron jobs & systemd timers' },
+  { key: 'packages', label: 'Updates', icon: 'cloud-download-outline', hint: 'apt upgrades & packages' },
+  { key: 'network', label: 'Network', icon: 'wifi-outline', hint: 'Interfaces, Wi-Fi, ping' },
+  { key: 'gpio', label: 'GPIO', icon: 'hardware-chip-outline', hint: '40-pin header control' },
+  { key: 'logs', label: 'Logs', icon: 'document-text-outline', hint: 'Journal & kernel messages' },
+  { key: 'commands', label: 'Commands', icon: 'flash-outline', hint: 'Saved snippets' },
+  { key: 'config', label: 'Board config', icon: 'options-outline', hint: 'Interfaces, hostname, config.txt' },
 ];
 
-function ToolGrid({ deviceId }: { deviceId: string }) {
-  const t = useTheme();
-  const { width } = useWindowDimensions();
-  const cols = width > 700 ? 6 : 4;
-  const gap = spacing.sm;
-  const size = (Math.min(width, 900) - spacing.lg * 2 - gap * (cols - 1)) / cols;
-  return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap, rowGap: spacing.lg }}>
-      {TOOLS.map((tool) => (
-        <Pressable key={tool.key} onPress={() => router.push(`/device/${deviceId}/${tool.key}` as Href)} style={({ pressed }) => [{ width: size, alignItems: 'center' }, pressed && { opacity: 0.6 }]}>
-          <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: t.surfaceAlt }}>
-            <Ionicons name={tool.icon} size={24} color={t.text} />
-          </View>
-          <Text style={{ color: t.text, fontSize: 13, marginTop: 8, fontWeight: '500' }} numberOfLines={1}>
-            {tool.label}
-          </Text>
-        </Pressable>
-      ))}
-    </View>
-  );
-}
-
-/** A single headline metric: label, big number, context line and a bar or chart. */
-function StatTile({ label, value, sub, pct, history, color, onPress }: { label: string; value: string; sub?: string; pct?: number; history?: number[]; color: string; onPress?: () => void }) {
-  const t = useTheme();
-  return (
-    <Pressable onPress={onPress} disabled={!onPress} style={({ pressed }) => [{ flex: 1, minWidth: '45%', borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: spacing.md + 4, backgroundColor: t.surface }, pressed && { backgroundColor: t.surfaceAlt }]}>
-      <Text style={{ color: t.textMuted, fontSize: 14, fontWeight: '500' }}>{label}</Text>
-      <Text style={{ color: t.text, fontSize: 28, lineHeight: 34, fontWeight: '600', marginTop: 4, letterSpacing: -0.5, fontVariant: ['tabular-nums'] }}>{value}</Text>
-      {!!sub && (
-        <Text numberOfLines={1} style={{ color: t.textMuted, fontSize: 13, marginTop: 2 }}>
-          {sub}
-        </Text>
-      )}
-      <View style={{ marginTop: 12 }}>
-        {history && history.length > 1 ? <AutoSparkline data={history} color={color} height={32} min={0} max={label === 'Temperature' ? 90 : 100} /> : <Bar value={pct ?? 0} color={color} height={5} />}
-      </View>
-    </Pressable>
-  );
+/** Average history into `n` buckets for the dot-matrix chart. */
+function buckets(values: number[], n: number): number[] {
+  if (values.length === 0) return Array(n).fill(0);
+  const out: number[] = [];
+  const size = Math.max(1, Math.floor(values.length / n));
+  const start = Math.max(0, values.length - size * n);
+  for (let i = 0; i < n; i++) {
+    const slice = values.slice(start + i * size, start + (i + 1) * size);
+    out.push(slice.length ? slice.reduce((a, b) => a + b, 0) / slice.length : 0);
+  }
+  return out;
 }
 
 export default function Dashboard() {
@@ -112,29 +84,44 @@ export default function Dashboard() {
     const txRate = p && dt > 0 ? Math.max(0, (m.netTxBytes - p.netTxBytes) / dt) : 0;
     if (p) {
       setCurrent({ cpu, cores });
-      setHistory((h) => [...h.slice(-(HISTORY - 1)), { cpu, temp: m.tempC ?? 0, rxRate, txRate }]);
+      setHistory((h) => [...h.slice(-(HISTORY - 1)), { cpu, temp: m.tempC ?? 0, rxRate, txRate, at: m.timestamp }]);
     }
     prev.current = m;
   }, [metrics.data]);
 
-  if (!device) return <Loading label="Device not found" />;
+  if (!device) return <Loading label="Board not found" />;
 
   const m = metrics.data;
-  const memPct = m && m.memTotalKb ? ((m.memTotalKb - m.memAvailableKb) / m.memTotalKb) * 100 : 0;
+  const memUsedKb = m ? m.memTotalKb - m.memAvailableKb : 0;
+  const memPct = m && m.memTotalKb ? (memUsedKb / m.memTotalKb) * 100 : 0;
   const diskPct = m && m.diskTotalKb ? (m.diskUsedKb / m.diskTotalKb) * 100 : 0;
-  const tempDisplay = (c: number | null) => (c === null ? '—' : settings.temperatureUnit === 'F' ? `${Math.round((c * 9) / 5 + 32)}°F` : `${c.toFixed(1)}°C`);
+  const swapPct = m && m.swapTotalKb ? ((m.swapTotalKb - m.swapFreeKb) / m.swapTotalKb) * 100 : 0;
   const throttled = decodeThrottled(m?.throttled ?? null);
   const last = history[history.length - 1];
   const online = status === 'connected';
+  const f = settings.temperatureUnit === 'F';
+  const toUnit = (c: number) => (f ? (c * 9) / 5 + 32 : c);
+  const tempNow = m?.tempC ?? null;
+  const tempDelta = history.length > 3 && tempNow !== null ? toUnit(tempNow) - toUnit(history[0].temp) : null;
+
+  // The headline reads the board's state like a sentence.
+  const [h1, h2] = !online
+    ? status === 'connecting'
+      ? ['Waking', 'the board…']
+      : ['Board is', 'unreachable']
+    : throttled.now.length
+      ? ['Power', 'needs attention']
+      : (tempNow ?? 0) >= 75
+        ? ['Running', 'hot']
+        : current.cpu >= 85
+          ? ['Working', 'hard']
+          : ['All systems', 'nominal'];
 
   const power = async (kind: 'reboot' | 'shutdown') => {
-    const ok = await confirm({
-      title: kind === 'reboot' ? `Reboot ${device.name}?` : `Shut down ${device.name}?`,
-      message: kind === 'shutdown' ? "You'll need physical access (or a smart plug) to turn it back on." : 'The Pi will be unavailable for about a minute.',
-      confirmText: kind === 'reboot' ? 'Reboot' : 'Shut down',
-      destructive: true,
-    });
-    if (!ok) return;
+    if (kind === 'shutdown') {
+      const ok = await confirm({ title: `Shut down ${device.name}?`, message: "You'll need physical access (or a smart plug) to turn it back on.", confirmText: 'Shut down', destructive: true });
+      if (!ok) return;
+    }
     setBusy(kind);
     try {
       await withConnection(device, (c) => (kind === 'reboot' ? reboot(c) : shutdown(c)));
@@ -152,39 +139,45 @@ export default function Dashboard() {
     await Promise.all([info.refresh(), metrics.refresh(), alerts.refresh()]);
   };
 
+  const openTool = (key: string) => router.push(`/device/${id}/${key}` as Href);
+  const moreTools = () => actionSheet(TOOLS.map((tool) => ({ label: tool.label, icon: tool.icon, onPress: () => openTool(tool.key) })), device.name);
+
+  const cpuBars = buckets(
+    history.map((h) => h.cpu),
+    8
+  );
+  const span = history.length > 1 ? Math.round((history[history.length - 1].at - history[0].at) / 1000) : 0;
+  const barLabels = cpuBars.map((_, i) => (i === cpuBars.length - 1 ? 'now' : span ? `-${Math.round((span * (cpuBars.length - 1 - i)) / cpuBars.length)}s` : ''));
   const loadError = info.error ?? (m ? undefined : metrics.error);
-  const subtitle = info.data ? [info.data.model.replace(/ Rev [\d.]+$/, ''), info.data.os.replace(/^Debian GNU\/Linux/, 'Debian')].filter(Boolean).join(' · ') : `${device.username}@${device.host}`;
+  const soc = info.data?.model.match(/Pi 5/) ? 'BCM2712' : info.data?.model.match(/Pi 4|Pi 400/) ? 'BCM2711' : info.data?.model.match(/Pi 3|Zero 2/) ? 'BCM2837' : info.data?.arch.toUpperCase() ?? 'SOC';
 
   return (
     <>
       <Stack.Screen
         options={{
-          title: '',
+          title: device.name,
           headerRight: () => (
             <Row gap={8}>
-              <IconButton icon="terminal-outline" onPress={() => router.push(`/device/${id}/terminal`)} accessibilityLabel="Terminal" />
-              <IconButton icon="create-outline" onPress={() => router.push({ pathname: '/device-form', params: { id } })} accessibilityLabel="Edit device" />
+              <IconButton filled icon="create-outline" size={18} onPress={() => router.push({ pathname: '/device-form', params: { id } })} accessibilityLabel="Edit board" />
             </Row>
           ),
         }}
       />
       <Screen refreshing={info.refreshing || metrics.refreshing} onRefresh={refresh}>
-        <PageHeader title={device.name} subtitle={subtitle} />
-        <Row style={{ flexWrap: 'wrap', marginTop: -spacing.md, marginBottom: spacing.xl }} gap={8}>
-          <Pill icon="ellipse" iconColor={online ? t.success : status === 'connecting' ? t.warning : t.danger} label={online ? 'Online' : status === 'connecting' ? 'Connecting' : 'Offline'} />
-          {m && <Pill icon="time-outline" label={`Up ${formatDuration(m.uptimeSec)}`} />}
+        <TwoTone first={h1} second={h2} />
+        <Row style={{ flexWrap: 'wrap', marginTop: spacing.md, marginBottom: spacing.lg }} gap={8}>
+          <Pill led={online ? t.primary : status === 'connecting' ? t.warning : t.danger} label={online ? 'Online' : status === 'connecting' ? 'Connecting' : 'Offline'} />
+          {m && <Pill icon="time-outline" label={`up ${formatDuration(m.uptimeSec)}`} />}
           {m?.ips[0] && <Pill icon="globe-outline" label={m.ips[0]} />}
-          {device.demo && <Pill icon="play-outline" label="Demo" />}
+          {device.demo && <Pill icon="flask-outline" label="Simulated" />}
         </Row>
 
         {loadError ? <ErrorBanner error={loadError ?? connError} onRetry={refresh} /> : null}
         {status === 'connecting' && !m && <Loading label={`Connecting to ${device.host}…`} />}
-
         {!!alerts.data?.firing.length && (
-          <Pressable onPress={() => router.push(`/device/${id}/alerts`)}>
+          <Pressable onPress={() => openTool('alerts')}>
             <InfoBanner color={t.danger} icon="flame">
-              {alerts.data.firing.length} active alert{alerts.data.firing.length === 1 ? '' : 's'}:{' '}
-              {alerts.data.firing.map((f) => alerts.data?.config?.rules.find((r) => r.id === f.ruleId)?.name ?? f.ruleId).join(', ')}
+              {alerts.data.firing.length} active alert{alerts.data.firing.length === 1 ? '' : 's'}: {alerts.data.firing.map((x) => alerts.data?.config?.rules.find((r) => r.id === x.ruleId)?.name ?? x.ruleId).join(', ')}
             </InfoBanner>
           </Pressable>
         )}
@@ -193,128 +186,181 @@ export default function Dashboard() {
             {throttled.now.join(', ')} right now. Check the power supply and cooling.
           </InfoBanner>
         )}
-        {throttled.now.length === 0 && throttled.past.length > 0 && (
-          <InfoBanner color={t.warning} icon="warning-outline">
-            Since boot: {throttled.past.join(', ').toLowerCase()} occurred.
-          </InfoBanner>
-        )}
+
+        {/* Hero PCB */}
+        <BoardCard onPress={() => openTool('processes')}>
+          <SilkChip label="SoC temperature" led={tempNow === null ? t.boardMuted : tempNow >= 75 ? t.danger : t.primary} />
+          <View style={{ marginTop: 18 }}>
+            <BigNumber value={tempNow === null ? null : toUnit(tempNow)} unit={f ? '°F' : '°C'} size={54} color={t.boardText} mutedColor={t.boardMuted} />
+          </View>
+          <Row style={{ marginTop: 8 }} gap={8}>
+            {tempDelta !== null && (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: tempDelta > 0.5 ? '#E5484D33' : '#22B35E33' }}>
+                <Ionicons name={tempDelta > 0 ? 'trending-up' : 'trending-down'} size={13} color={tempDelta > 0.5 ? '#FF8A8D' : '#6BE39A'} />
+                <Text style={{ color: tempDelta > 0.5 ? '#FF8A8D' : '#6BE39A', fontSize: 12, fontWeight: '600' }}>
+                  {tempDelta > 0 ? '+' : ''}
+                  {tempDelta.toFixed(1)}° this session
+                </Text>
+              </View>
+            )}
+            {m?.voltage && <Text style={{ color: t.boardMuted, fontSize: 12 }}>{m.voltage.toFixed(2)} V core</Text>}
+          </Row>
+          <Row style={{ justifyContent: 'space-between', marginTop: 22 }}>
+            <Text style={{ color: t.boardMuted, fontSize: 11, fontFamily: t.mono, letterSpacing: 1.2 }}>
+              {soc} · {info.data?.cores ?? '–'} CORES{m?.cpuFreqMhz ? ` · ${(m.cpuFreqMhz / 1000).toFixed(1)} GHZ` : ''}
+            </Text>
+            <Row gap={6}>
+              <Led color={online ? t.primary : t.boardMuted} size={6} />
+              <Text style={{ color: t.boardText, fontSize: 11, fontFamily: t.mono, letterSpacing: 1.2 }}>{online ? 'LIVE' : 'IDLE'}</Text>
+            </Row>
+          </Row>
+        </BoardCard>
+
+        {/* Quick actions */}
+        <Row style={{ marginTop: spacing.lg }} gap={spacing.sm + 2}>
+          <ActionTile icon="terminal" label="Terminal" accent onPress={() => openTool('terminal')} />
+          <ActionTile icon="folder-open-outline" label="Files" onPress={() => openTool('files')} />
+          <ActionTile icon="cube-outline" label="Docker" onPress={() => openTool('docker')} />
+          <ActionTile icon="apps-outline" label="More" onPress={moreTools} />
+        </Row>
 
         {m && (
           <>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
-              <StatTile
-                label="CPU"
-                value={`${Math.round(current.cpu)}%`}
-                sub={m.cpuFreqMhz ? `${(m.cpuFreqMhz / 1000).toFixed(2)} GHz · load ${m.load[0].toFixed(2)}` : `load ${m.load[0].toFixed(2)}`}
-                history={history.map((h) => h.cpu)}
-                color={t.primary}
-                onPress={() => router.push(`/device/${id}/processes`)}
-              />
-              <StatTile
-                label="Temperature"
-                value={tempDisplay(m.tempC)}
-                sub={m.voltage ? `${m.voltage.toFixed(2)} V core` : 'SoC'}
-                history={m.tempC !== null ? history.map((h) => h.temp) : undefined}
-                pct={m.tempC ?? 0}
-                color={m.tempC === null ? t.textFaint : levelColor(m.tempC, t, 65, 80)}
-              />
-              <StatTile
-                label="Memory"
-                value={`${Math.round(memPct)}%`}
-                sub={`${formatBytes((m.memTotalKb - m.memAvailableKb) * 1024)} of ${formatBytes(m.memTotalKb * 1024, 0)}`}
-                pct={memPct}
-                color={levelColor(memPct, t)}
-              />
-              <StatTile
-                label="Storage"
-                value={`${Math.round(diskPct)}%`}
-                sub={`${formatBytes((m.diskTotalKb - m.diskUsedKb) * 1024)} free`}
-                pct={diskPct}
-                color={levelColor(diskPct, t)}
-                onPress={() => router.push(`/device/${id}/files`)}
-              />
-            </View>
-
-            <Card flat style={{ marginTop: spacing.md }}>
-              <Row style={{ justifyContent: 'space-between' }}>
-                <Text style={{ color: t.textMuted, fontSize: 14, fontWeight: '500' }}>Network</Text>
-                <Text style={{ color: t.text, fontSize: 14, fontWeight: '600', fontVariant: ['tabular-nums'] }}>
-                  ↓ {formatBytes(last?.rxRate ?? 0)}/s · ↑ {formatBytes(last?.txRate ?? 0)}/s
-                </Text>
-              </Row>
-              <View style={{ marginTop: 10 }}>
-                <AutoSparkline data={history.length > 1 ? history.map((h) => h.rxRate) : [0, 0]} color={t.info} height={40} />
+            {/* Bento */}
+            <Row style={{ marginTop: spacing.lg, alignItems: 'stretch' }} gap={spacing.sm + 2}>
+              <Pressable onPress={() => openTool('processes')} style={[{ flex: 1, borderRadius: radius.lg, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center', paddingVertical: spacing.lg }, !t.dark && t.shadowSoft]}>
+                <TickGauge value={current.cpu} size={128}>
+                  <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: t.ink, alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ color: t.inkText, fontSize: 17, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{Math.round(current.cpu)}%</Text>
+                  </View>
+                </TickGauge>
+                <Text style={{ color: t.textMuted, fontSize: 12, marginTop: 10 }}>CPU · load {m.load[0].toFixed(2)}</Text>
+              </Pressable>
+              <View style={{ flex: 1, gap: spacing.sm + 2 }}>
+                <View style={[{ flex: 1, borderRadius: radius.lg, backgroundColor: t.surface, padding: spacing.md + 2 }, !t.dark && t.shadowSoft]}>
+                  <Text style={{ color: t.textMuted, fontSize: 12 }}>Memory</Text>
+                  <Text style={{ color: t.text, fontSize: 22, fontWeight: '600', letterSpacing: -0.6, marginTop: 2, fontVariant: ['tabular-nums'] }}>
+                    {formatBytes(memUsedKb * 1024)}
+                    <Text style={{ color: t.textMuted, fontSize: 15 }}> /{formatBytes(m.memTotalKb * 1024, 0)}</Text>
+                  </Text>
+                  <View style={{ marginTop: 10 }}>
+                    <DotProgress value={memPct} count={16} size={6} color={memPct > 85 ? t.danger : t.ink} />
+                  </View>
+                </View>
+                <Pressable onPress={() => openTool('files')} style={{ flex: 1, borderRadius: radius.lg, backgroundColor: t.dark ? t.surfaceAlt : t.ink, padding: spacing.md + 2 }}>
+                  <Text style={{ color: t.dark ? t.textMuted : '#FFFFFF88', fontSize: 12 }}>Storage</Text>
+                  <Row style={{ justifyContent: 'space-between', marginTop: 2 }}>
+                    <Text style={{ color: t.dark ? t.text : '#fff', fontSize: 22, fontWeight: '600', letterSpacing: -0.6, fontVariant: ['tabular-nums'] }}>{Math.round(diskPct)}%</Text>
+                    <Text style={{ color: t.dark ? t.textMuted : '#FFFFFF88', fontSize: 12 }}>{formatBytes((m.diskTotalKb - m.diskUsedKb) * 1024, 0)} free</Text>
+                  </Row>
+                  <View style={{ marginTop: 10 }}>
+                    <DotProgress value={diskPct} count={16} size={6} color={diskPct > 90 ? t.danger : t.primary} onBoard />
+                  </View>
+                </Pressable>
               </View>
+            </Row>
+
+            {/* CPU activity */}
+            <View style={[{ marginTop: spacing.lg, borderRadius: radius.lg, backgroundColor: t.surface, padding: spacing.lg }, !t.dark && t.shadowSoft]}>
+              <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: spacing.lg }}>
+                <View>
+                  <Text style={{ color: t.textMuted, fontSize: 12 }}>CPU activity</Text>
+                  <Text style={{ color: t.text, fontSize: 22, fontWeight: '600', letterSpacing: -0.6, marginTop: 2, fontVariant: ['tabular-nums'] }}>
+                    {Math.round(current.cpu)}
+                    <Text style={{ color: t.textMuted }}>%</Text>
+                  </Text>
+                </View>
+                <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: t.bg }}>
+                  <Text style={{ color: t.text, fontSize: 12, fontWeight: '500' }}>
+                    ↓ {formatBytes(last?.rxRate ?? 0, 0)}/s · ↑ {formatBytes(last?.txRate ?? 0, 0)}/s
+                  </Text>
+                </View>
+              </Row>
+              <DotBars values={cpuBars} labels={barLabels} rows={9} />
               {current.cores.length > 1 && (
-                <View style={{ marginTop: spacing.lg, gap: 8 }}>
-                  <Text style={{ color: t.textMuted, fontSize: 14, fontWeight: '500' }}>Cores</Text>
+                <Row style={{ marginTop: spacing.lg, justifyContent: 'space-between' }}>
+                  <Text style={{ color: t.textMuted, fontSize: 12 }}>Cores</Text>
                   <Row gap={10}>
                     {current.cores.map((c, i) => (
-                      <View key={i} style={{ flex: 1 }}>
-                        <Bar value={c} height={5} />
-                        <Text style={{ color: t.textFaint, fontSize: 11, marginTop: 4, textAlign: 'center', fontVariant: ['tabular-nums'] }}>{Math.round(c)}%</Text>
-                      </View>
+                      <Text key={i} style={{ color: c > 80 ? t.danger : t.text, fontSize: 12, fontWeight: '600', fontVariant: ['tabular-nums'] }}>
+                        {Math.round(c)}%
+                      </Text>
                     ))}
                   </Row>
-                </View>
+                </Row>
               )}
-            </Card>
-          </>
-        )}
-
-        <SectionLabel>Manage</SectionLabel>
-        <ToolGrid deviceId={id} />
-
-        {info.data && (
-          <>
-            <SectionLabel>About this device</SectionLabel>
-            <View>
-              <KeyValue label="Hostname" value={info.data.hostname} />
-              <KeyValue label="Model" value={info.data.model} />
-              <KeyValue label="System" value={info.data.os} />
-              <KeyValue label="Kernel" value={`${info.data.kernel} · ${info.data.arch}`} />
-              {m && <KeyValue label="Addresses" value={m.ips.slice(0, 3).join(', ') || device.host} />}
-              {m && <KeyValue label="Processes" value={String(m.processes)} />}
-              {m && m.swapTotalKb > 0 && <KeyValue label="Swap used" value={`${formatBytes((m.swapTotalKb - m.swapFreeKb) * 1024)} of ${formatBytes(m.swapTotalKb * 1024, 0)}`} />}
             </View>
           </>
         )}
 
-        <SectionLabel>Power</SectionLabel>
-        <Row gap={spacing.md}>
-          <Button title="Reboot" icon="refresh" variant="secondary" style={{ flex: 1 }} loading={busy === 'reboot'} onPress={() => power('reboot')} />
-          <Button title="Shut down" icon="power" variant="danger" style={{ flex: 1 }} loading={busy === 'shutdown'} onPress={() => power('shutdown')} />
-        </Row>
-        {alerts.data && !alerts.data.installed && !alerts.data.config && (
-          <Pressable onPress={() => router.push(`/device/${id}/alerts`)} style={{ marginTop: spacing.xl }}>
-            <Card flat>
-              <Row gap={14}>
-                <Ionicons name="notifications-outline" size={26} color={t.text} />
-                <View style={{ flex: 1 }}>
-                  <Text style={{ color: t.text, fontSize: 16, fontWeight: '600' }}>Get alerts from this Pi</Text>
-                  <Muted style={{ marginTop: 2 }}>High temperature, CPU, memory or disk — even when your phone is off.</Muted>
+        {/* Tools */}
+        <SectionLabel right={<Pressable onPress={moreTools}><Muted style={{ fontSize: 13 }}>See all</Muted></Pressable>}>Manage</SectionLabel>
+        <ListCard>
+          {TOOLS.slice(0, 6).map((tool) => (
+            <ListItem key={tool.key} icon={tool.icon} title={tool.label} subtitle={tool.hint} chevron onPress={() => openTool(tool.key)} />
+          ))}
+        </ListCard>
+
+        {/* System sheet */}
+        {m && info.data && (
+          <View style={{ marginTop: spacing.xl, borderRadius: radius.xl, backgroundColor: '#101411', padding: spacing.lg }}>
+            <Row style={{ justifyContent: 'space-between' }}>
+              <Text style={{ color: '#F3F7F2', fontSize: 22, fontWeight: '600', letterSpacing: -0.6 }}>
+                System <Text style={{ color: '#6E7B72' }}>health</Text>
+              </Text>
+              <Text style={{ color: '#6E7B72', fontSize: 11, fontFamily: t.mono }}>{info.data.hostname}</Text>
+            </Row>
+            <View style={{ marginTop: spacing.lg, gap: spacing.lg }}>
+              <HealthBar label="Memory" value={memPct} detail={`${formatBytes(memUsedKb * 1024)} / ${formatBytes(m.memTotalKb * 1024, 0)}`} />
+              {m.swapTotalKb > 0 && <HealthBar label="Swap" value={swapPct} detail={`${formatBytes((m.swapTotalKb - m.swapFreeKb) * 1024)} / ${formatBytes(m.swapTotalKb * 1024, 0)}`} />}
+              <HealthBar label="Storage /" value={diskPct} detail={`${formatBytes(m.diskUsedKb * 1024)} / ${formatBytes(m.diskTotalKb * 1024, 0)}`} />
+              {tempNow !== null && <HealthBar label="Temperature" value={(tempNow / 85) * 100} detail={`${toUnit(tempNow).toFixed(1)}° of ${f ? '185°F' : '85°C'} limit`} />}
+            </View>
+            <View style={{ marginTop: spacing.lg, flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+              {[info.data.model.replace(/ Rev [\d.]+$/, ''), info.data.os.replace(/^Debian GNU\/Linux/, 'Debian'), `kernel ${info.data.kernel.split('-')[0]}`, `${m.processes} processes`].map((x) => (
+                <View key={x} style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: '#FFFFFF12' }}>
+                  <Text style={{ color: '#C9D5CC', fontSize: 12 }}>{x}</Text>
                 </View>
-                <Ionicons name="chevron-forward" size={18} color={t.text} />
-              </Row>
-            </Card>
-          </Pressable>
-        )}
-        {device.demo && (
-          <View style={{ marginTop: spacing.lg, alignItems: 'center' }}>
-            <Badge label="SIMULATED DEVICE" color={t.info} />
+              ))}
+            </View>
           </View>
         )}
+
+        {/* Power */}
+        <SectionLabel>Power</SectionLabel>
+        <SwipeButton label={busy === 'reboot' ? 'Rebooting…' : 'Swipe to reboot'} icon="refresh" onConfirm={() => power('reboot')} disabled={!!busy} />
+        <View style={{ height: spacing.sm + 2 }} />
+        <SwipeButton label={busy === 'shutdown' ? 'Shutting down…' : 'Swipe to shut down'} icon="power" color={t.danger} onConfirm={() => power('shutdown')} disabled={!!busy} />
       </Screen>
     </>
   );
 }
 
-function Pill({ icon, label, iconColor }: { icon: IconName; label: string; iconColor?: string }) {
+function HealthBar({ label, value, detail }: { label: string; value: number; detail: string }) {
+  const pct = Math.max(0, Math.min(100, value));
+  const color = pct > 85 ? '#E5484D' : pct > 70 ? '#E08A1E' : '#34D27A';
+  return (
+    <View>
+      <Row style={{ justifyContent: 'space-between' }}>
+        <Text style={{ color: '#E7EEE8', fontSize: 14, fontWeight: '500' }}>{label}</Text>
+        <Text style={{ color: '#E7EEE8', fontSize: 13, fontVariant: ['tabular-nums'] }}>
+          {detail.split(' / ')[0]}
+          {detail.includes(' / ') && <Text style={{ color: '#6E7B72' }}> / {detail.split(' / ')[1]}</Text>}
+        </Text>
+      </Row>
+      <View style={{ height: 4, borderRadius: 2, backgroundColor: '#FFFFFF14', marginTop: 8, overflow: 'hidden' }}>
+        <View style={{ width: `${pct}%`, height: 4, borderRadius: 2, backgroundColor: color }} />
+      </View>
+    </View>
+  );
+}
+
+function Pill({ icon, label, led }: { icon?: IconName; label: string; led?: string }) {
   const t = useTheme();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, borderWidth: 1, borderColor: t.border }}>
-      <Ionicons name={icon} size={icon === 'ellipse' ? 9 : 14} color={iconColor ?? t.text} />
-      <Text style={{ color: t.text, fontSize: 13, fontWeight: '500' }}>{label}</Text>
+    <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: t.surface }, !t.dark && t.shadowSoft]}>
+      {led ? <Led color={led} size={6} /> : icon ? <Ionicons name={icon} size={13} color={t.text} /> : null}
+      <Text style={{ color: t.text, fontSize: 12, fontWeight: '500' }}>{label}</Text>
     </View>
   );
 }

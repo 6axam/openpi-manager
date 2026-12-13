@@ -11,7 +11,7 @@ import { DialogHost } from '../components/dialogs';
 import { TelemetryConsent } from '../components/TelemetryConsent';
 import { applyTelemetryConsent, logScreen } from '../lib/flavor/telemetry';
 import { FONT } from '../components/Text';
-import { Button, H2, Loading, Muted } from '../components/ui';
+import { Button, H2, IconButton, Loading, Muted } from '../components/ui';
 import { setupNotificationHandling } from '../lib/flavor/push';
 import { useAppStore } from '../lib/store/appStore';
 import { useTheme } from '../theme';
@@ -90,20 +90,33 @@ export default function RootLayout() {
       ) : (
         <AppLock>
           <Stack
-            screenOptions={{
+            screenOptions={({ navigation }) => ({
               headerStyle: { backgroundColor: t.bg },
               headerTintColor: t.text,
-              headerTitleStyle: { color: t.text, fontFamily: FONT.semibold, fontSize: 17 },
+              headerTitleStyle: { color: t.text, fontFamily: FONT.semibold, fontSize: 16 },
+              headerTitleAlign: 'center',
               headerShadowVisible: false,
               contentStyle: { backgroundColor: t.bg },
-              headerBackButtonDisplayMode: 'minimal',
-            }}
+              headerBackVisible: false,
+              headerLeft: navigation.canGoBack()
+                ? () => <IconButton icon="chevron-back" size={20} filled onPress={() => navigation.goBack()} accessibilityLabel="Back" />
+                : undefined,
+            })}
           >
             <Stack.Screen name="index" options={{ title: '' }} />
             <Stack.Screen name="device-form" options={{ title: '', presentation: 'modal' }} />
             <Stack.Screen name="settings" options={{ title: '' }} />
             <Stack.Screen name="keys" options={{ title: '' }} />
-            <Stack.Screen name="device/[deviceId]/terminal" options={{ title: 'Terminal', headerStyle: { backgroundColor: '#0d1117' }, headerTintColor: '#e6edf3', headerTitleStyle: { color: '#e6edf3' } }} />
+            <Stack.Screen
+              name="device/[deviceId]/terminal"
+              options={({ navigation }) => ({
+                title: 'Terminal',
+                headerStyle: { backgroundColor: '#0d1117' },
+                headerTintColor: '#e6edf3',
+                headerTitleStyle: { color: '#e6edf3', fontFamily: FONT.semibold, fontSize: 16 },
+                headerLeft: () => <IconButton icon="chevron-back" size={20} color="#e6edf3" onPress={() => navigation.goBack()} accessibilityLabel="Back" />,
+              })}
+            />
           </Stack>
           <DialogHost />
           <TelemetryConsent />

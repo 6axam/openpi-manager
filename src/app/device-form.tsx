@@ -113,7 +113,7 @@ export default function DeviceForm() {
   };
 
   return (
-    <Screen title={existing ? 'Edit device' : 'Add a device'} subtitle={existing ? undefined : 'Connect to your Raspberry Pi over SSH.'}>
+    <Screen title={existing ? 'Edit' : 'Add a'} titleMuted={existing ? existing.name : 'new board'} subtitle={existing ? undefined : 'Connect to your Raspberry Pi over SSH.'}>
       <Stack.Screen options={{ title: '' }} />
       {existing?.demo && <InfoBanner>This is the simulated demo device. Only name and color can be changed.</InfoBanner>}
 

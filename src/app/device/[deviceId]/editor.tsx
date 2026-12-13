@@ -107,7 +107,7 @@ export default function EditorScreen() {
           title: baseName(path),
           headerRight: () => (
             <Row gap={0}>
-              <IconButton icon={wrap ? 'return-down-back' : 'arrow-forward'} onPress={() => setWrap((w) => !w)} accessibilityLabel="Toggle line wrap" />
+              <IconButton filled icon={wrap ? 'return-down-back' : 'arrow-forward'} onPress={() => setWrap((w) => !w)} accessibilityLabel="Toggle line wrap" />
               <Button small title={dirty ? 'Save' : 'Saved'} disabled={!dirty} loading={saving} onPress={save} />
             </Row>
           ),

@@ -70,7 +70,7 @@ export default function ProcessDetailScreen() {
           title: d ? `${d.comm} · ${pid}` : `PID ${pid}`,
           headerRight: () =>
             gone ? null : (
-              <IconButton
+              <IconButton filled
                 icon="ellipsis-vertical"
                 onPress={() =>
                   actionSheet(

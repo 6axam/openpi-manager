@@ -75,8 +75,8 @@ export default function ProcessesScreen() {
           title: 'Processes',
           headerRight: () => (
             <Row gap={0}>
-              <IconButton icon={tree ? 'git-network' : 'git-network-outline'} onPress={() => setTree((v) => !v)} accessibilityLabel="Toggle tree view" />
-              <IconButton icon={live ? 'pause' : 'play'} onPress={() => setLive((v) => !v)} accessibilityLabel={live ? 'Pause' : 'Resume'} />
+              <IconButton filled icon={tree ? 'git-network' : 'git-network-outline'} onPress={() => setTree((v) => !v)} accessibilityLabel="Toggle tree view" />
+              <IconButton filled icon={live ? 'pause' : 'play'} onPress={() => setLive((v) => !v)} accessibilityLabel={live ? 'Pause' : 'Resume'} />
             </Row>
           ),
         }}

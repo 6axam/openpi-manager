@@ -45,14 +45,14 @@ export default function LogsScreen() {
   }, [logs.data, filter]);
 
   return (
-    <Screen title="Logs" refreshing={logs.refreshing} onRefresh={logs.refresh}>
+    <Screen title="System" titleMuted="logs" refreshing={logs.refreshing} onRefresh={logs.refresh}>
       <Stack.Screen
         options={{
           title: '',
           headerRight: () => (
             <Row gap={0}>
-              <IconButton icon={follow ? 'pause-circle' : 'play-circle-outline'} onPress={() => setFollow((f) => !f)} accessibilityLabel="Auto refresh" />
-              <IconButton icon="copy-outline" onPress={() => Clipboard.setStringAsync(text).then(() => toast('Logs copied'))} accessibilityLabel="Copy logs" />
+              <IconButton filled icon={follow ? 'pause-circle' : 'play-circle-outline'} onPress={() => setFollow((f) => !f)} accessibilityLabel="Auto refresh" />
+              <IconButton filled icon="copy-outline" onPress={() => Clipboard.setStringAsync(text).then(() => toast('Logs copied'))} accessibilityLabel="Copy logs" />
             </Row>
           ),
         }}

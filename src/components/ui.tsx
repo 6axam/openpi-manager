@@ -82,7 +82,7 @@ export function SectionLabel({ children, right }: { children: ReactNode; right?:
   const t = useTheme();
   return (
     <View style={styles.sectionLabel}>
-      <Text style={[type.headline, { color: t.text, flexShrink: 1 }]}>{children}</Text>
+      <Text style={{ color: t.text, flexShrink: 1, fontSize: 17, fontWeight: '600', letterSpacing: -0.3 }}>{children}</Text>
       {right}
     </View>
   );
@@ -90,12 +90,19 @@ export function SectionLabel({ children, right }: { children: ReactNode; right?:
 
 // ---------- Layout ----------
 
-export function PageHeader({ title, subtitle, right }: { title: string; subtitle?: string; right?: ReactNode }) {
+/**
+ * Page heading: optional small eyebrow, a strong first line and a muted second
+ * line ("Spending / this week" style), plus an optional description.
+ */
+export function PageHeader({ title, titleMuted, subtitle, eyebrow, right }: { title: string; titleMuted?: string; subtitle?: string; eyebrow?: string; right?: ReactNode }) {
+  const t = useTheme();
   return (
     <View style={styles.pageHeader}>
       <View style={{ flex: 1 }}>
+        {!!eyebrow && <Text style={{ color: t.textMuted, fontSize: 14, marginBottom: 6 }}>{eyebrow}</Text>}
         <Display>{title}</Display>
-        {!!subtitle && <Muted style={{ marginTop: 6, fontSize: 15 }}>{subtitle}</Muted>}
+        {!!titleMuted && <Display style={{ color: t.textMuted }}>{titleMuted}</Display>}
+        {!!subtitle && <Muted style={{ marginTop: 10, fontSize: 15, lineHeight: 21 }}>{subtitle}</Muted>}
       </View>
       {right}
     </View>
@@ -110,7 +117,9 @@ export function Screen({
   padded = true,
   contentStyle,
   title,
+  titleMuted,
   subtitle,
+  eyebrow,
   headerRight,
 }: {
   children: ReactNode;
@@ -121,11 +130,14 @@ export function Screen({
   contentStyle?: StyleProp<ViewStyle>;
   /** Renders a large page title at the top of the content. */
   title?: string;
+  /** Muted second line of the title. */
+  titleMuted?: string;
   subtitle?: string;
+  eyebrow?: string;
   headerRight?: ReactNode;
 }) {
   const t = useTheme();
-  const header = title ? <PageHeader title={title} subtitle={subtitle} right={headerRight} /> : null;
+  const header = title ? <PageHeader title={title} titleMuted={titleMuted} subtitle={subtitle} eyebrow={eyebrow} right={headerRight} /> : null;
   if (!scroll)
     return (
       <View style={[{ flex: 1, backgroundColor: t.bg }, padded && { padding: spacing.lg }, contentStyle]}>
@@ -138,7 +150,7 @@ export function Screen({
       style={{ flex: 1, backgroundColor: t.bg }}
       contentContainerStyle={[padded && { padding: spacing.lg, paddingBottom: 64 }, contentStyle]}
       keyboardShouldPersistTaps="handled"
-      refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={t.textMuted} colors={[t.primary]} /> : undefined}
+      refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={t.primary} colors={[t.primary]} progressBackgroundColor={t.surface} /> : undefined}
     >
       {header}
       {children}
@@ -161,7 +173,7 @@ export function Card({
   flat?: boolean;
 }) {
   const t = useTheme();
-  const base = [styles.card, { backgroundColor: t.surface }, flat || t.dark ? { borderWidth: 1, borderColor: t.border } : t.shadow, style];
+  const base = [styles.card, { backgroundColor: t.surface }, t.dark ? { borderWidth: 1, borderColor: t.border } : flat ? null : t.shadowSoft, style];
   if (!onPress && !onLongPress) return <View style={base}>{children}</View>;
   return (
     <Pressable onPress={onPress} onLongPress={onLongPress} style={({ pressed }) => [base, pressed && { transform: [{ scale: 0.985 }], opacity: 0.96 }]}>
@@ -185,7 +197,7 @@ export function Divider({ inset = 0 }: { inset?: number }) {
 
 // ---------- Controls ----------
 
-type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'dark';
+type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'dark' | 'accent';
 
 export function Button({
   title,
@@ -222,6 +234,7 @@ export function Button({
         small && styles.buttonSmall,
         ghost && styles.buttonGhost,
         { backgroundColor: pressed && c.pressed ? c.pressed : c.bg, borderColor: c.border },
+        c.raised && !t.dark && t.shadowSoft,
         disabled && { opacity: 0.4 },
         pressed && !c.pressed && { opacity: 0.7 },
         style,
@@ -237,7 +250,7 @@ export function Button({
               color: c.fg,
               fontWeight: '600',
               fontSize: small ? 14 : 16,
-              textDecorationLine: ghost ? 'underline' : 'none',
+              textDecorationLine: 'none',
             }}
           >
             {title}
@@ -248,18 +261,19 @@ export function Button({
   );
 }
 
-function buttonColors(t: Theme, v: ButtonVariant): { bg: string; fg: string; border: string; pressed?: string } {
+function buttonColors(t: Theme, v: ButtonVariant): { bg: string; fg: string; border: string; pressed?: string; raised?: boolean } {
   switch (v) {
     case 'primary':
-      return { bg: t.primary, fg: t.primaryText, border: t.primary, pressed: t.primaryPressed };
     case 'dark':
       return { bg: t.ink, fg: t.inkText, border: t.ink };
+    case 'accent':
+      return { bg: t.primary, fg: t.primaryText, border: t.primary, pressed: t.primaryPressed };
     case 'danger':
-      return { bg: 'transparent', fg: t.danger, border: t.danger };
+      return { bg: t.surface, fg: t.danger, border: t.surface, raised: true };
     case 'secondary':
-      return { bg: 'transparent', fg: t.text, border: t.ink };
+      return { bg: t.surface, fg: t.text, border: t.surface, raised: true };
     case 'ghost':
-      return { bg: 'transparent', fg: t.text, border: 'transparent' };
+      return { bg: 'transparent', fg: t.textMuted, border: 'transparent' };
   }
 }
 
@@ -308,7 +322,7 @@ export function Field({ label, hint, style, ...props }: TextInputProps & { label
   const [focused, setFocused] = useState(false);
   return (
     <View style={{ marginBottom: spacing.lg }}>
-      {label && <Text style={{ color: t.text, fontSize: 14, marginBottom: 8, fontWeight: '600' }}>{label}</Text>}
+      {label && <Text style={{ color: t.textMuted, fontSize: 13, marginBottom: 8, fontWeight: '500', marginLeft: 4 }}>{label}</Text>}
       <TextInput
         placeholderTextColor={t.textFaint}
         autoCapitalize="none"
@@ -324,8 +338,8 @@ export function Field({ label, hint, style, ...props }: TextInputProps & { label
         }}
         style={[
           styles.input,
-          { backgroundColor: t.surface, borderColor: focused ? t.ink : t.borderStrong, borderWidth: focused ? 2 : 1, color: t.text, fontFamily: FONT.regular },
-          focused && { paddingHorizontal: 15 },
+          { backgroundColor: t.surface, borderColor: focused ? t.ink : t.surface, borderWidth: 1.5, color: t.text, fontFamily: FONT.regular },
+          !focused && !t.dark && t.shadowSoft,
           props.multiline && { minHeight: 110, textAlignVertical: 'top', fontFamily: t.mono, fontSize: 13, paddingTop: 14 },
           style,
         ]}
@@ -338,7 +352,7 @@ export function Field({ label, hint, style, ...props }: TextInputProps & { label
 export function SearchBar({ value, onChangeText, placeholder = 'Search' }: { value: string; onChangeText: (s: string) => void; placeholder?: string }) {
   const t = useTheme();
   return (
-    <View style={[styles.search, { backgroundColor: t.surface, borderColor: t.border }, !t.dark && t.shadowSoft]}>
+    <View style={[styles.search, { backgroundColor: t.surface, borderColor: t.dark ? t.border : t.surface }, !t.dark && t.shadowSoft]}>
       <Ionicons name="search" size={18} color={t.text} />
       <TextInput
         value={value}
@@ -357,6 +371,29 @@ export function SearchBar({ value, onChangeText, placeholder = 'Search' }: { val
 /** Pill chips (single select). Scrolls horizontally when there are many. */
 export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
   const t = useTheme();
+  if (options.length <= 4 && options.every((o) => o.label.length <= 16)) {
+    return (
+      <View style={{ flexDirection: 'row', backgroundColor: t.surfaceAlt, borderRadius: radius.pill, padding: 4 }}>
+        {options.map((o) => {
+          const active = o.value === value;
+          return (
+            <Pressable
+              key={o.value}
+              onPress={() => {
+                haptic();
+                onChange(o.value);
+              }}
+              style={[{ flex: 1, alignItems: 'center', paddingVertical: 10, paddingHorizontal: 6, borderRadius: radius.pill }, active && { backgroundColor: t.ink }]}
+            >
+              <Text numberOfLines={1} style={{ color: active ? t.inkText : t.textMuted, fontSize: 14, fontWeight: active ? '600' : '500' }}>
+                {o.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    );
+  }
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} style={{ flexGrow: 0 }}>
       {options.map((o) => {
@@ -370,7 +407,7 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
             }}
             style={({ pressed }) => [
               styles.chip,
-              { borderColor: active ? t.ink : t.border, backgroundColor: active ? t.ink : t.surface },
+              { borderColor: active ? t.ink : t.surfaceAlt, backgroundColor: active ? t.ink : t.surfaceAlt },
               pressed && !active && { borderColor: t.ink },
             ]}
           >
@@ -411,19 +448,23 @@ export function ListItem({
       disabled={!onPress && !onLongPress}
       style={({ pressed }) => [styles.listItem, pressed && { backgroundColor: t.surfaceAlt }]}
     >
-      {icon && <Ionicons name={icon} size={22} color={iconColor ?? t.text} style={{ width: 26 }} />}
+      {icon && (
+        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name={icon} size={19} color={iconColor ?? t.text} />
+        </View>
+      )}
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text numberOfLines={1} style={[{ color: t.text, fontSize: 16, lineHeight: 22 }, titleStyle]}>
+        <Text numberOfLines={1} style={[{ color: t.text, fontSize: 15, lineHeight: 21, fontWeight: '500' }, titleStyle]}>
           {title}
         </Text>
         {!!subtitle && (
-          <Text numberOfLines={3} style={{ color: t.textMuted, fontSize: 14, lineHeight: 19, marginTop: 2 }}>
+          <Text numberOfLines={3} style={{ color: t.textMuted, fontSize: 13, lineHeight: 18, marginTop: 2 }}>
             {subtitle}
           </Text>
         )}
       </View>
       {right}
-      {chevron && <Ionicons name="chevron-forward" size={18} color={t.text} />}
+      {chevron && <Ionicons name="arrow-forward" size={17} color={t.textMuted} />}
     </Pressable>
   );
 }
@@ -439,9 +480,9 @@ export function SwitchRow({ title, subtitle, value, onValueChange, disabled }: {
           value={value}
           disabled={disabled}
           onValueChange={onValueChange}
-          trackColor={{ true: t.ink, false: t.border }}
+          trackColor={{ true: t.primary, false: t.surfaceAlt }}
           thumbColor="#fff"
-          ios_backgroundColor={t.border}
+          ios_backgroundColor={t.surfaceAlt}
         />
       }
     />
@@ -468,7 +509,7 @@ export function Loading({ label }: { label?: string }) {
   const t = useTheme();
   return (
     <View style={styles.center}>
-      <ActivityIndicator color={t.textMuted} />
+      <ActivityIndicator color={t.primary} />
       {label && <Muted style={{ marginTop: 10 }}>{label}</Muted>}
     </View>
   );
@@ -478,7 +519,7 @@ export function EmptyState({ icon = 'file-tray-outline', title, message, action 
   const t = useTheme();
   return (
     <View style={[styles.center, { paddingVertical: 56 }]}>
-      <View style={[styles.emptyIcon, { backgroundColor: t.surfaceAlt }]}>
+      <View style={[styles.emptyIcon, { backgroundColor: t.surface }, !t.dark && t.shadowSoft]}>
         <Ionicons name={icon} size={34} color={t.text} />
       </View>
       <Title style={{ marginTop: 20, textAlign: 'center' }}>{title}</Title>
@@ -507,7 +548,7 @@ export function InfoBanner({ children, color, icon = 'information-circle' }: { c
   const t = useTheme();
   const c = color ?? t.text;
   return (
-    <View style={[styles.banner, { backgroundColor: color ? c + '12' : t.surfaceAlt, borderColor: color ? c + '35' : 'transparent' }]}>
+    <View style={[styles.banner, { backgroundColor: color ? c + '14' : t.surface, borderColor: color ? c + '30' : t.surface }]}>
       <Ionicons name={icon} size={20} color={c} />
       <Text style={{ color: t.text, flex: 1, fontSize: 14, lineHeight: 20 }}>{children}</Text>
     </View>
@@ -516,10 +557,10 @@ export function InfoBanner({ children, color, icon = 'information-circle' }: { c
 
 export function OutputBox({ text, maxHeight, style }: { text: string; maxHeight?: number; style?: StyleProp<ViewStyle> }) {
   return (
-    <View style={[styles.output, { backgroundColor: '#111114' }, maxHeight ? { maxHeight } : null, style]}>
+    <View style={[styles.output, { backgroundColor: '#0C1511' }, maxHeight ? { maxHeight } : null, style]}>
       <ScrollView nestedScrollEnabled>
         <ScrollView horizontal nestedScrollEnabled>
-          <Mono style={{ color: '#E4E4E7' }}>{text || ' '}</Mono>
+          <Mono style={{ color: '#D7E8DD' }}>{text || ' '}</Mono>
         </ScrollView>
       </ScrollView>
     </View>
@@ -547,7 +588,7 @@ export function ListCard({ children }: { children: ReactNode }) {
   const t = useTheme();
   const items = React.Children.toArray(children).filter(Boolean);
   return (
-    <View style={[styles.listCard, { backgroundColor: t.surface, borderColor: t.border }]}>
+    <View style={[styles.listCard, { backgroundColor: t.surface, borderColor: t.dark ? t.border : t.surface }, !t.dark && t.shadowSoft]}>
       {items.map((child, i) => (
         <React.Fragment key={i}>
           {i > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: t.border, marginHorizontal: spacing.lg }} />}
@@ -559,21 +600,21 @@ export function ListCard({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  pageHeader: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md, marginBottom: spacing.xl, marginTop: spacing.sm },
+  pageHeader: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md, marginBottom: spacing.xl, marginTop: spacing.xs },
   sectionLabel: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: spacing.xl, marginBottom: spacing.md },
   card: { borderRadius: radius.lg, padding: spacing.lg },
-  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 22, minHeight: 50, borderRadius: radius.sm + 2, borderWidth: 1 },
-  buttonSmall: { paddingHorizontal: 14, minHeight: 36, borderRadius: radius.sm },
+  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 24, minHeight: 52, borderRadius: radius.pill, borderWidth: 1 },
+  buttonSmall: { paddingHorizontal: 16, minHeight: 38, borderRadius: radius.pill },
   buttonGhost: { paddingHorizontal: 4 },
-  input: { borderRadius: radius.sm + 2, paddingHorizontal: 16, paddingVertical: 15, fontSize: 16 },
+  input: { borderRadius: radius.md, paddingHorizontal: 18, paddingVertical: 15, fontSize: 16 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.pill, paddingHorizontal: 18 },
   chip: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: radius.pill, borderWidth: 1 },
   listItem: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 16, paddingHorizontal: spacing.lg },
-  listCard: { borderRadius: radius.md, borderWidth: 1, overflow: 'hidden' },
+  listCard: { borderRadius: radius.lg, borderWidth: 1 },
   badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.pill, alignSelf: 'flex-start' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl },
   emptyIcon: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center' },
-  banner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: spacing.md + 2, borderRadius: radius.md, borderWidth: 1, marginBottom: spacing.md },
-  output: { borderRadius: radius.md, padding: spacing.md + 2 },
+  banner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: spacing.md + 4, borderRadius: radius.md + 4, borderWidth: 1, marginBottom: spacing.md },
+  output: { borderRadius: radius.md + 4, padding: spacing.md + 4 },
   kv: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.lg, paddingVertical: 7 },
 });
