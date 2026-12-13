@@ -96,6 +96,26 @@ interface DemoContainer {
   running: boolean;
   paused: boolean;
   ports: string;
+  project?: string;
+  service?: string;
+  health?: 'healthy' | 'unhealthy';
+  /** Host PID of the container's main process (for demo `docker top` / cgroups). */
+  pid: number;
+}
+
+interface DemoProc {
+  pid: number;
+  ppid: number;
+  user: string;
+  comm: string;
+  args: string;
+  rssKb: number;
+  /** Average CPU share of one core (0..1) used to accumulate ticks. */
+  load: number;
+  ticks: number;
+  threads: number;
+  container?: string;
+  unit?: string;
 }
 
 export class DemoTransport implements Transport {
@@ -124,11 +144,30 @@ export class DemoTransport implements Transport {
     { name: 'weather-logger', description: 'Weather station logger', active: true, enabled: true },
   ];
   private containers: DemoContainer[] = [
-    { id: 'a1b2c3d4e5f6a7b8c9d0', name: 'homeassistant', image: 'ghcr.io/home-assistant/home-assistant:stable', running: true, paused: false, ports: '' },
-    { id: 'b2c3d4e5f6a7b8c9d0e1', name: 'pihole', image: 'pihole/pihole:latest', running: true, paused: false, ports: '0.0.0.0:53->53/tcp, 0.0.0.0:8080->80/tcp' },
-    { id: 'c3d4e5f6a7b8c9d0e1f2', name: 'portainer', image: 'portainer/portainer-ce:latest', running: true, paused: false, ports: '0.0.0.0:9443->9443/tcp' },
-    { id: 'd4e5f6a7b8c9d0e1f2a3', name: 'grafana', image: 'grafana/grafana-oss:11.2', running: false, paused: false, ports: '' },
+    { id: 'a1b2c3d4e5f6a7b8c9d0', name: 'homeassistant', image: 'ghcr.io/home-assistant/home-assistant:stable', running: true, paused: false, ports: '', project: 'home', service: 'homeassistant', health: 'healthy', pid: 1200 },
+    { id: 'b2c3d4e5f6a7b8c9d0e1', name: 'pihole', image: 'pihole/pihole:latest', running: true, paused: false, ports: '0.0.0.0:53->53/tcp, 0.0.0.0:8080->80/tcp', project: 'home', service: 'pihole', health: 'healthy', pid: 1300 },
+    { id: 'c3d4e5f6a7b8c9d0e1f2', name: 'portainer', image: 'portainer/portainer-ce:latest', running: true, paused: false, ports: '0.0.0.0:9443->9443/tcp', pid: 1400 },
+    { id: 'd4e5f6a7b8c9d0e1f2a3', name: 'grafana', image: 'grafana/grafana-oss:11.2', running: false, paused: false, ports: '', project: 'monitoring', service: 'grafana', pid: 1500 },
+    { id: 'e5f6a7b8c9d0e1f2a3b4', name: 'prometheus', image: 'prom/prometheus:latest', running: true, paused: false, ports: '0.0.0.0:9090->9090/tcp', project: 'monitoring', service: 'prometheus', health: 'unhealthy', pid: 1600 },
   ];
+  private procs: DemoProc[] = [
+    { pid: 1, ppid: 0, user: 'root', comm: 'systemd', args: '/sbin/init splash', rssKb: 11520, load: 0.002, ticks: 9000, threads: 1 },
+    { pid: 480, ppid: 1, user: 'root', comm: 'tailscaled', args: '/usr/sbin/tailscaled --state=/var/lib/tailscale/tailscaled.state', rssKb: 51000, load: 0.01, ticks: 20000, threads: 12, unit: 'tailscaled.service' },
+    { pid: 520, ppid: 1, user: 'mosquitto', comm: 'mosquitto', args: '/usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf', rssKb: 7200, load: 0.003, ticks: 4000, threads: 1, unit: 'mosquitto.service' },
+    { pid: 600, ppid: 1, user: 'root', comm: 'NetworkManager', args: '/usr/sbin/NetworkManager --no-daemon', rssKb: 19000, load: 0.002, ticks: 6000, threads: 3, unit: 'NetworkManager.service' },
+    { pid: 650, ppid: 1, user: 'root', comm: 'sshd', args: 'sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups', rssKb: 9000, load: 0.001, ticks: 800, threads: 1, unit: 'ssh.service' },
+    { pid: 700, ppid: 1, user: 'root', comm: 'dockerd', args: '/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock', rssKb: 92000, load: 0.02, ticks: 50000, threads: 18, unit: 'docker.service' },
+    { pid: 812, ppid: 1, user: 'pi', comm: 'python3', args: 'python3 /home/pi/projects/weather-station/sensor.py', rssKb: 24000, load: 0.04, ticks: 30000, threads: 2, unit: 'weather-logger.service' },
+    { pid: 1200, ppid: 700, user: 'root', comm: 'python3', args: 'python3 -m homeassistant --config /config', rssKb: 805000, load: 0.18, ticks: 400000, threads: 40, container: 'a1b2c3d4e5f6a7b8c9d0' },
+    { pid: 1210, ppid: 1200, user: 'root', comm: 'go2rtc', args: '/usr/local/bin/go2rtc', rssKb: 38000, load: 0.02, ticks: 20000, threads: 9, container: 'a1b2c3d4e5f6a7b8c9d0' },
+    { pid: 1300, ppid: 700, user: 'root', comm: 'pihole-FTL', args: 'pihole-FTL -f', rssKb: 115000, load: 0.03, ticks: 60000, threads: 8, container: 'b2c3d4e5f6a7b8c9d0e1' },
+    { pid: 1310, ppid: 1300, user: 'www-data', comm: 'lighttpd', args: 'lighttpd -D -f /etc/lighttpd/lighttpd.conf', rssKb: 12000, load: 0.002, ticks: 1000, threads: 1, container: 'b2c3d4e5f6a7b8c9d0e1' },
+    { pid: 1400, ppid: 700, user: 'root', comm: 'portainer', args: '/portainer', rssKb: 66000, load: 0.005, ticks: 9000, threads: 11, container: 'c3d4e5f6a7b8c9d0e1f2' },
+    { pid: 1600, ppid: 700, user: 'nobody', comm: 'prometheus', args: '/bin/prometheus --config.file=/etc/prometheus/prometheus.yml', rssKb: 140000, load: 0.06, ticks: 70000, threads: 14, container: 'e5f6a7b8c9d0e1f2a3b4' },
+    { pid: 2101, ppid: 650, user: 'pi', comm: 'sshd', args: 'sshd: pi@notty', rssKb: 8000, load: 0.004, ticks: 200, threads: 1, unit: 'ssh.service' },
+    { pid: 2300, ppid: 1, user: 'pi', comm: 'node', args: 'node /home/pi/apps/dashboard/server.js', rssKb: 72000, load: 0.08, ticks: 25000, threads: 11 },
+  ];
+  private jiffies = 4_000_000;
 
   constructor() {
     [4, 17, 22, 23, 24, 25, 27].forEach((p) => (this.gpio[p] = { mode: 'ip', level: 0, pull: 'pd' }));
@@ -296,10 +335,12 @@ export class DemoTransport implements Transport {
                 Names: c.name,
                 Image: c.image,
                 State: c.paused ? 'paused' : c.running ? 'running' : 'exited',
-                Status: c.paused ? 'Up 2 days (Paused)' : c.running ? 'Up 2 days' : 'Exited (0) 5 hours ago',
+                Status: c.paused ? 'Up 2 days (Paused)' : c.running ? `Up 2 days${c.health ? ` (${c.health})` : ''}` : 'Exited (0) 5 hours ago',
                 Ports: c.running ? c.ports : '',
                 CreatedAt: '2024-12-01 10:00:00 +0000 UTC',
-                Labels: 'com.docker.compose.project=pi',
+                Labels: c.project
+                  ? `com.docker.compose.project=${c.project},com.docker.compose.service=${c.service},com.docker.compose.project.working_dir=/home/pi/stacks/${c.project}`
+                  : 'org.opencontainers.image.vendor=demo',
               })
             )
             .join('\n'),
@@ -318,18 +359,73 @@ export class DemoTransport implements Transport {
           0,
         ];
       case 'docker.stats':
+      case 'docker.stats.one': {
+        const target = tag === 'docker.stats.one' ? words[words.length - 1] : null;
         return [
           this.containers
-            .filter((c) => c.running && !c.paused)
-            .map((c) =>
-              JSON.stringify({
+            .filter((c) => c.running && !c.paused && (!target || c.id === target || c.name === target))
+            .map((c) => {
+              const p = this.procs.filter((x) => x.container === c.id);
+              const memMiB = p.reduce((a, x) => a + x.rssKb, 0) / 1024 + Math.random() * 20;
+              const cpu = p.reduce((a, x) => a + x.load, 0) * 100 * (0.6 + Math.random() * 0.8);
+              return JSON.stringify({
+                ID: c.id.slice(0, 12),
                 Name: c.name,
-                CPUPerc: `${(Math.random() * 8).toFixed(2)}%`,
-                MemUsage: `${(80 + Math.random() * 300).toFixed(1)}MiB / 7.86GiB`,
-                MemPerc: `${(1 + Math.random() * 4).toFixed(2)}%`,
-                NetIO: '12.3MB / 4.5MB',
-              })
-            )
+                CPUPerc: `${cpu.toFixed(2)}%`,
+                MemUsage: `${memMiB.toFixed(1)}MiB / 7.86GiB`,
+                MemPerc: `${((memMiB / 8048) * 100).toFixed(2)}%`,
+                NetIO: `${(12 + this.net.rx / 1e9).toFixed(1)}MB / ${(4 + this.net.tx / 1e9).toFixed(1)}MB`,
+                BlockIO: '220MB / 1.1GB',
+                PIDs: String(p.reduce((a, x) => a + x.threads, 0)),
+              });
+            })
+            .join('\n'),
+          0,
+        ];
+      }
+      case 'docker.top': {
+        const id = words[2];
+        const c = this.containers.find((x) => x.id === id || x.name === id);
+        if (!c || !c.running) return [`Error response from daemon: container ${id} is not running`, 1];
+        const rows = this.procs
+          .filter((x) => x.container === c.id)
+          .map((x) => `${x.pid} ${x.user} ${(x.load * 100 * (0.5 + Math.random())).toFixed(1)} ${x.rssKb} 2-22:01:00 ${x.args}`);
+        return [['PID USER %CPU RSS ELAPSED COMMAND', ...rows].join('\n'), 0];
+      }
+      case 'docker.inspect': {
+        const id = words[words.length - 1];
+        const c = this.containers.find((x) => x.id === id || x.name === id || x.id.startsWith(id));
+        if (!c) return [`Error: No such object: ${id}`, 1];
+        return [
+          JSON.stringify([
+            {
+              Name: `/${c.name}`,
+              Created: '2024-12-01T10:00:00Z',
+              RestartCount: c.health === 'unhealthy' ? 3 : 0,
+              State: {
+                Status: c.paused ? 'paused' : c.running ? 'running' : 'exited',
+                StartedAt: new Date(Date.now() - 2 * 86400_000).toISOString(),
+                OOMKilled: false,
+                Health: c.health ? { Status: c.health, Log: [{ ExitCode: c.health === 'healthy' ? 0 : 1, Output: c.health === 'healthy' ? 'OK' : 'curl: (7) Failed to connect to localhost port 9090' }] } : undefined,
+              },
+              Config: { Image: c.image, Env: ['TZ=Europe/London', 'PATH=/usr/local/bin:/usr/bin', 'WEBPASSWORD=supersecret'], Cmd: ['run'], Entrypoint: ['/init'] },
+              HostConfig: { RestartPolicy: { Name: 'unless-stopped' }, Memory: c.name === 'prometheus' ? 512 * 1024 * 1024 : 0, NanoCpus: 0 },
+              Mounts: [{ Type: 'bind', Source: `/home/pi/stacks/${c.project ?? c.name}/data`, Destination: '/data' }],
+              NetworkSettings: { Networks: { bridge: { IPAddress: '172.17.0.' + (2 + this.containers.indexOf(c)) } }, Ports: c.ports ? { '80/tcp': [{ HostIp: '0.0.0.0', HostPort: '8080' }] } : {} },
+            },
+          ]),
+          0,
+        ];
+      }
+      case 'docker.df':
+        return [
+          [
+            { Type: 'Images', TotalCount: '5', Active: '4', Size: '3.18GB', Reclaimable: '451MB (14%)' },
+            { Type: 'Containers', TotalCount: String(this.containers.length), Active: String(this.containers.filter((c) => c.running).length), Size: '84MB', Reclaimable: '12MB (14%)' },
+            { Type: 'Local Volumes', TotalCount: '6', Active: '5', Size: '1.2GB', Reclaimable: '40MB (3%)' },
+            { Type: 'Build Cache', TotalCount: '0', Active: '0', Size: '0B', Reclaimable: '0B' },
+          ]
+            .map((x) => JSON.stringify(x))
             .join('\n'),
           0,
         ];
@@ -339,15 +435,19 @@ export class DemoTransport implements Transport {
       case 'docker.pause':
       case 'docker.unpause':
       case 'docker.rm': {
-        const id = words[words.length - 1];
-        const c = this.containers.find((x) => x.id === id || x.name === id);
-        if (!c) return [`Error: No such container: ${id}`, 1];
-        if (tag === 'docker.rm') this.containers = this.containers.filter((x) => x !== c);
-        if (tag === 'docker.start' || tag === 'docker.restart') (c.running = true), (c.paused = false);
-        if (tag === 'docker.stop') (c.running = false), (c.paused = false);
-        if (tag === 'docker.pause') c.paused = true;
-        if (tag === 'docker.unpause') c.paused = false;
-        return [c.name, 0];
+        const ids = words.slice(tag === 'docker.rm' ? 3 : 2);
+        const names: string[] = [];
+        for (const id of ids) {
+          const c = this.containers.find((x) => x.id === id || x.name === id);
+          if (!c) return [`Error: No such container: ${id}`, 1];
+          if (tag === 'docker.rm') this.containers = this.containers.filter((x) => x !== c);
+          if (tag === 'docker.start' || tag === 'docker.restart') (c.running = true), (c.paused = false);
+          if (tag === 'docker.stop') (c.running = false), (c.paused = false);
+          if (tag === 'docker.pause') c.paused = true;
+          if (tag === 'docker.unpause') c.paused = false;
+          names.push(c.name);
+        }
+        return [names.join('\n'), 0];
       }
       case 'docker.logs':
         return [
@@ -358,27 +458,44 @@ export class DemoTransport implements Transport {
       case 'docker.prune':
         return ['Total reclaimed space: 0B', 0];
 
-      case 'proc.list': {
-        const procs = [
-          [1, 'root', 0.0, 0.1, 11520, '3-01:12:44', 'systemd', '/sbin/init splash'],
-          [700, 'root', 1.2, 1.1, 92000, '3-01:12:30', 'dockerd', '/usr/bin/dockerd -H fd://'],
-          [812, 'pi', 0.4, 0.3, 24000, '3-01:12:10', 'python3', 'python3 /home/pi/projects/weather-station/sensor.py'],
-          [1200, 'root', 6.5, 9.8, 805000, '2-22:01:00', 'python3', 'python3 -m homeassistant --config /config'],
-          [1300, 'root', 0.9, 1.4, 115000, '2-22:00:50', 'pihole-FTL', 'pihole-FTL -f'],
-          [1400, 'root', 0.3, 0.8, 66000, '2-22:00:40', 'portainer', '/portainer'],
-          [600, 'root', 0.1, 0.4, 19000, '3-01:12:35', 'NetworkManager', '/usr/sbin/NetworkManager --no-daemon'],
-          [2101, 'pi', 0.0, 0.1, 8000, '00:05:12', 'sshd', 'sshd: pi@notty'],
-          [520, 'mosquitto', 0.1, 0.1, 7200, '3-01:12:40', 'mosquitto', '/usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf'],
-          [480, 'root', 0.2, 0.6, 51000, '3-01:12:41', 'tailscaled', '/usr/sbin/tailscaled --state=/var/lib/tailscale/tailscaled.state'],
-        ].map((p) => {
-          p[2] = Number(((p[2] as number) + Math.random()).toFixed(1));
-          return p;
-        });
-        procs.sort((a, b) => (raw.includes('rss') ? (b[4] as number) - (a[4] as number) : (b[2] as number) - (a[2] as number)));
-        return [['PID USER %CPU %MEM RSS ELAPSED COMMAND COMMAND', ...procs.map((p) => p.join(' '))].join('\n'), 0];
+      case 'proc.sample':
+        return [this.procSample(), 0];
+      case 'proc.detail': {
+        const pid = Number(raw.match(/p=(\d+)/)?.[1]);
+        const p = this.procs.find((x) => x.pid === pid);
+        if (!p) return [`Process ${pid} no longer exists`, 3];
+        this.advanceProcs();
+        const children = this.procs.filter((x) => x.ppid === p.pid).map((x) => `${x.pid} ${x.comm}`);
+        const cg = p.container ? `0::/system.slice/docker-${p.container}${'0'.repeat(44)}.scope` : p.unit ? `0::/system.slice/${p.unit}` : '0::/user.slice/user-1000.slice/session-2.scope';
+        const ports: Record<number, string> = { 650: 'tcp 0.0.0.0:22', 1200: 'tcp 0.0.0.0:8123', 520: 'tcp 0.0.0.0:1883', 1300: 'udp 0.0.0.0:53' };
+        return [
+          [
+            '@@stat', this.statLine(p),
+            '@@cmd', p.args,
+            '@@status', `VmRSS:\t${p.rssKb} kB`, `VmSize:\t${p.rssKb * 4} kB`, 'VmSwap:\t0 kB', `voluntary_ctxt_switches:\t${p.ticks * 3}`, `nonvoluntary_ctxt_switches:\t${p.ticks >> 4}`,
+            '@@cgroup', cg,
+            '@@exe', p.args.split(' ')[0].startsWith('/') ? p.args.split(' ')[0] : `/usr/bin/${p.comm}`,
+            '@@cwd', p.user === 'pi' ? '/home/pi' : '/',
+            '@@fds', String(8 + p.threads * 2), 'ok',
+            '@@user', p.user,
+            '@@start', 'Tue Dec 10 08:12:44 2024',
+            '@@children', ...children,
+            '@@ports', ...(ports[p.pid] ? [ports[p.pid]] : []),
+            '@@sys', `cpu  ${this.jiffies} 0 0 0 0 0 0 0`, '4', '8245000',
+          ].join('\n'),
+          0,
+        ];
       }
-      case 'proc.kill':
+      case 'proc.renice': {
+        const p = this.procs.find((x) => x.pid === Number(words[words.length - 1]));
+        if (p) (p as DemoProc & { nice?: number }).nice = Number(words[2]);
         return ['', 0];
+      }
+      case 'proc.kill': {
+        const pid = Number(words[2]);
+        if (/KILL|TERM/.test(words[1] ?? '')) this.procs = this.procs.filter((x) => x.pid === 1 || x.pid !== pid);
+        return ['', 0];
+      }
 
       case 'files.home':
         return ['/home/pi', 0];
@@ -570,6 +687,30 @@ export class DemoTransport implements Transport {
       default:
         return [this.fakeCommand(raw), 0];
     }
+  }
+
+  /** Advance simulated time: total jiffies for 4 cores and per-process ticks. */
+  private advanceProcs() {
+    const dt = 250; // jiffies per core since last sample (~2.5s at 100 Hz)
+    this.jiffies += dt * 4;
+    for (const p of this.procs) {
+      const burst = Math.random() < 0.1 ? 3 : 1;
+      p.ticks += Math.round(dt * p.load * burst * (0.5 + Math.random()));
+    }
+  }
+
+  private statLine(p: DemoProc): string {
+    const nice = (p as DemoProc & { nice?: number }).nice ?? 0;
+    const state = p.load > 0.1 && Math.random() < 0.5 ? 'R' : 'S';
+    // pid (comm) state ppid pgrp session tty tpgid flags minflt cminflt majflt cmajflt utime stime cutime cstime priority nice threads itreal starttime
+    const ut = Math.floor(p.ticks * 0.8);
+    return `${p.pid} (${p.comm}) ${state} ${p.ppid} ${p.pid} ${p.pid} 0 -1 4194560 100 0 0 0 ${ut} ${p.ticks - ut} 0 0 20 ${nice} ${p.threads} 0 1000 0`;
+  }
+
+  private procSample(): string {
+    this.advanceProcs();
+    const ps = this.procs.map((p) => `${p.pid} ${p.ppid} ${p.user.padEnd(10)} ${p.rssKb} 3-01:12:44 ${(p.load * 100).toFixed(1)} ${p.args}`);
+    return ['@@stat', `cpu  ${this.jiffies} 0 0 0 0 0 0 0`, '@@ncpu', '4', '@@mem', '8245000', '@@ps', ...ps, '@@pstat', ...this.procs.map((p) => this.statLine(p))].join('\n');
   }
 
   private fakeCommand(cmd: string): string {

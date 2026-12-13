@@ -51,3 +51,26 @@ test('run() captures output and exit codes through real sh', async () => {
   assert.equal(r.output, 'nope\n');
   await assert.rejects(c.run('exit 7'), (e: unknown) => e instanceof CommandError && e.code === 7);
 });
+
+test('docker and process monitoring work against the demo Pi', async () => {
+  const { containerStatsOne, containerTop, inspectContainer, listContainers, bulkAction } = await import('../pi/docker');
+  const { sampleProcesses, computeProcs, getProcDetail } = await import('../pi/processes');
+  const c = demo();
+  const containers = await listContainers(c);
+  const ha = containers.find((x) => x.name === 'homeassistant')!;
+  assert.equal(ha.composeProject, 'home');
+  assert.equal(ha.health, 'healthy');
+  const st = await containerStatsOne(c, ha.id);
+  assert.ok(st && st.memBytes > 0);
+  assert.ok((await containerTop(c, ha.id)).length >= 1);
+  assert.equal(((await inspectContainer(c, ha.id)) as { Name: string }).Name, '/homeassistant');
+  await bulkAction(c, containers.filter((x) => x.composeProject === 'monitoring').map((x) => x.id), 'stop');
+  assert.ok((await listContainers(c)).filter((x) => x.composeProject === 'monitoring').every((x) => x.state === 'exited'));
+
+  const a = await sampleProcesses(c);
+  const b = await sampleProcesses(c);
+  const procs = computeProcs(a, b);
+  assert.ok(procs.length > 5 && procs.some((p) => p.cpu > 0));
+  const d = await getProcDetail(c, 1200);
+  assert.equal(d.owner?.kind, 'container');
+});

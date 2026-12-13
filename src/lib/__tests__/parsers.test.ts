@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { groupStacks, parseContainerTop, parseHealth, parseSize, parseStats } from '../pi/docker';
 import { parseListing } from '../pi/files';
 import { parsePinctrl, parseRaspiGpio } from '../pi/gpio';
 import { splitNmcli } from '../pi/network';
@@ -159,4 +160,31 @@ test('parseUpgradable and splitNmcli', () => {
 test('cleanTerminalOutput handles CR progress bars and ANSI', () => {
   assert.equal(cleanTerminalOutput('10%\r50%\r100%\r\ndone\r\n'), '100%\ndone\n');
   assert.equal(cleanTerminalOutput('\x1b[32mok\x1b[0m'), 'ok');
+});
+
+test('docker: sizes, stats, health, top and stacks', () => {
+  assert.equal(parseSize('1.5KiB'), 1536);
+  assert.equal(parseSize('2MB'), 2_000_000);
+  assert.equal(parseSize('0B'), 0);
+  const st = parseStats({ Name: 'web', CPUPerc: '12.50%', MemUsage: '100MiB / 1GiB', MemPerc: '9.77%', NetIO: '1kB / 2kB', BlockIO: '3MB / 4MB', PIDs: '7' });
+  assert.equal(st.cpuPct, 12.5);
+  assert.equal(st.memBytes, 100 * 1024 * 1024);
+  assert.equal(st.memLimitBytes, 1024 ** 3);
+  assert.equal(st.netTx, 2000);
+  assert.equal(st.blockWrite, 4_000_000);
+  assert.equal(st.pids, 7);
+  assert.equal(parseHealth('Up 2 hours (unhealthy)'), 'unhealthy');
+  assert.equal(parseHealth('Up 5 seconds (health: starting)'), 'starting');
+  assert.equal(parseHealth('Up 2 days'), undefined);
+  assert.deepEqual(parseContainerTop('PID USER %CPU RSS ELAPSED COMMAND\n1200 root 6.5 805000 2-22:01:00 python3 -m homeassistant'), [
+    { pid: 1200, user: 'root', cpu: 6.5, rssKb: 805000, elapsed: '2-22:01:00', args: 'python3 -m homeassistant' },
+  ]);
+  const base = { image: '', state: 'running', status: '', ports: '', createdAt: '' };
+  const stacks = groupStacks([
+    { ...base, id: '1', name: 'solo' },
+    { ...base, id: '2', name: 'b1', composeProject: 'b' },
+    { ...base, id: '3', name: 'a1', composeProject: 'a', composeDir: '/srv/a' },
+  ]);
+  assert.deepEqual(stacks.map((s) => s.name), ['a', 'b', '']);
+  assert.equal(stacks[0].dir, '/srv/a');
 });
