@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import React, { useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Switch, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
 import { Text } from '../../../components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,7 +26,7 @@ import {
   writeCrontab,
 } from '../../../lib/pi/cron';
 import { startTask } from '../../../lib/tasks';
-import { radius, spacing, useTheme } from '../../../theme';
+import { radius, spacing, type, useTheme } from '../../../theme';
 
 type Tab = CronScope | 'system';
 
@@ -177,7 +177,7 @@ export default function CronScreen() {
                       </Muted>
                     </View>
                     <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                      <Switch value={job.enabled} disabled={saving} onValueChange={(v) => toggle(index, v)} trackColor={{ true: t.success, false: t.border }} thumbColor={t.primaryText} />
+                      <Switch value={job.enabled} disabled={saving} onValueChange={(v) => toggle(index, v)} trackColor={{ true: t.success, false: t.border }} thumbColor={job.enabled ? t.primaryText : t.textMuted} />
                       <IconButton icon="ellipsis-horizontal" size={18} color={t.textFaint} onPress={() => jobMenu(job, index)} accessibilityLabel="Job actions" />
                     </View>
                   </Row>
@@ -277,14 +277,14 @@ function JobEditor({
   return (
     <Modal visible animationType="slide" presentationStyle="pageSheet" onRequestClose={onCancel}>
       <KeyboardAvoidingView style={{ flex: 1, backgroundColor: t.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <Row style={{ justifyContent: 'space-between', padding: spacing.lg, paddingTop: Platform.OS === 'android' ? insets.top + spacing.md : spacing.lg, backgroundColor: t.surface }}>
+        <Row style={{ justifyContent: 'space-between', padding: spacing.lg, paddingTop: Platform.OS === 'android' ? insets.top + spacing.md : spacing.lg, backgroundColor: t.surface, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }}>
           <Button small variant="ghost" title="Cancel" onPress={onCancel} />
           <Body style={{ fontWeight: '700' }}>{isNew ? 'New job' : 'Edit job'}</Body>
           <Button small title="Save" loading={saving} onPress={onSave} />
         </Row>
         <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
           <Field label="Name (optional)" value={job.label ?? ''} onChangeText={(label) => set({ label })} placeholder="Nightly backup" autoCapitalize="sentences" />
-          <Text style={{ color: t.textMuted, fontSize: 13, marginBottom: 6, fontWeight: '600' }}>When</Text>
+          <Text style={{ ...type.silk, color: t.textMuted, fontFamily: t.mono, textTransform: 'uppercase', marginBottom: 6 }}>When</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingBottom: spacing.sm }}>
             {SCHEDULE_PRESETS.map((p) => {
               const active = p.schedule === job.schedule;
@@ -292,9 +292,9 @@ function JobEditor({
                 <Pressable
                   key={p.label}
                   onPress={() => set({ schedule: p.schedule })}
-                  style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: active ? t.primary : t.surfaceAlt, borderWidth: 0.5, borderColor: t.border }}
+                  style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.sm, backgroundColor: active ? t.ink : t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: active ? t.ink : t.border }}
                 >
-                  <Text style={{ color: active ? t.primaryText : t.text, fontSize: 13 }}>{p.label}</Text>
+                  <Text style={{ color: active ? t.inkText : t.text, fontSize: 13 }}>{p.label}</Text>
                 </Pressable>
               );
             })}

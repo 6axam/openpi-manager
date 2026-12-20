@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 import { Text } from './Text';
-import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 
 import { useTheme } from '../theme';
 
@@ -83,16 +83,9 @@ export function Sparkline({
   const y = (v: number) => height - 2 - ((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo || 1)) * (height - 4);
   const line = points.map((v, i) => `${i === 0 ? 'M' : 'L'}${(i * stepX).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   const area = `${line} L${width},${height} L0,${height} Z`;
-  const id = `g${col.replace('#', '')}`;
   return (
     <Svg width={width} height={height}>
-      <Defs>
-        <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={col} stopOpacity={0.35} />
-          <Stop offset="1" stopColor={col} stopOpacity={0} />
-        </LinearGradient>
-      </Defs>
-      <Path d={area} fill={`url(#${id})`} />
+      <Path d={area} fill={col} fillOpacity={0.09} />
       <Path d={line} stroke={col} strokeWidth={2} fill="none" strokeLinejoin="round" />
     </Svg>
   );

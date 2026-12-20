@@ -30,7 +30,7 @@ export function haptic() {
 
 type TextProps = { children?: ReactNode; style?: StyleProp<TextStyle>; numberOfLines?: number; selectable?: boolean };
 
-/** Big page heading (Airbnb-style large title). */
+/** Large page heading. */
 export function Display({ children, style }: TextProps) {
   const t = useTheme();
   return <Text style={[type.display, { color: t.text }, style]}>{children}</Text>;
@@ -77,12 +77,13 @@ export function Mono({ children, style, numberOfLines, selectable = true }: Text
   );
 }
 
-/** Section heading: a readable title rather than tiny uppercase labels. */
+/** Section label with a rule that yields space to the trailing action. */
 export function SectionLabel({ children, right }: { children: ReactNode; right?: ReactNode }) {
   const t = useTheme();
   return (
     <View style={styles.sectionLabel}>
-      <Text style={{ color: t.text, flexShrink: 1, fontSize: 17, fontWeight: '600', letterSpacing: -0.3 }}>{children}</Text>
+      <Text style={[type.section, { color: t.text, flexShrink: 1 }]}>{children}</Text>
+      <View style={{ flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: t.borderStrong }} />
       {right}
     </View>
   );
@@ -99,9 +100,9 @@ export function PageHeader({ title, titleMuted, subtitle, eyebrow, right }: { ti
   return (
     <View style={styles.pageHeader}>
       <View style={{ flex: 1 }}>
-        {!!eyebrow && <Text style={{ color: t.textMuted, fontSize: 14, marginBottom: 6 }}>{eyebrow}</Text>}
+        {!!eyebrow && <Text style={[type.silk, { color: t.textMuted, fontFamily: t.mono, textTransform: 'uppercase', marginBottom: 8 }]}>{eyebrow}</Text>}
         <Display>{title}</Display>
-        {!!titleMuted && <Display style={{ color: t.textMuted }}>{titleMuted}</Display>}
+        {!!titleMuted && <Display style={{ color: t.textMuted, fontWeight: '400' }}>{titleMuted}</Display>}
         {!!subtitle && <Muted style={{ marginTop: 10, fontSize: 15, lineHeight: 21 }}>{subtitle}</Muted>}
       </View>
       {right}
@@ -169,11 +170,11 @@ export function Card({
   style?: StyleProp<ViewStyle>;
   onPress?: () => void;
   onLongPress?: () => void;
-  /** Bordered instead of elevated. */
+  /** Omit the outline for embedded content. */
   flat?: boolean;
 }) {
   const t = useTheme();
-  const base = [styles.card, { backgroundColor: t.surface }, t.dark ? { borderWidth: 1, borderColor: t.border } : flat ? null : t.shadowSoft, style];
+  const base = [styles.card, { backgroundColor: t.surface }, !flat && t.outline, style];
   if (!onPress && !onLongPress) return <View style={base}>{children}</View>;
   return (
     <Pressable onPress={onPress} onLongPress={onLongPress} style={({ pressed }) => [base, pressed && { transform: [{ scale: 0.985 }], opacity: 0.96 }]}>
@@ -234,7 +235,6 @@ export function Button({
         small && styles.buttonSmall,
         ghost && styles.buttonGhost,
         { backgroundColor: pressed && c.pressed ? c.pressed : c.bg, borderColor: c.border },
-        c.raised && !t.dark && t.shadowSoft,
         disabled && { opacity: 0.4 },
         pressed && !c.pressed && { opacity: 0.7 },
         style,
@@ -261,7 +261,7 @@ export function Button({
   );
 }
 
-function buttonColors(t: Theme, v: ButtonVariant): { bg: string; fg: string; border: string; pressed?: string; raised?: boolean } {
+function buttonColors(t: Theme, v: ButtonVariant): { bg: string; fg: string; border: string; pressed?: string } {
   switch (v) {
     case 'primary':
     case 'dark':
@@ -269,9 +269,9 @@ function buttonColors(t: Theme, v: ButtonVariant): { bg: string; fg: string; bor
     case 'accent':
       return { bg: t.primary, fg: t.primaryText, border: t.primary, pressed: t.primaryPressed };
     case 'danger':
-      return { bg: t.surface, fg: t.danger, border: t.surface, raised: true };
+      return { bg: t.surface, fg: t.danger, border: t.border };
     case 'secondary':
-      return { bg: t.surface, fg: t.text, border: t.surface, raised: true };
+      return { bg: t.surface, fg: t.text, border: t.border };
     case 'ghost':
       return { bg: 'transparent', fg: t.textMuted, border: 'transparent' };
   }
@@ -292,7 +292,7 @@ export function IconButton({
   size?: number;
   disabled?: boolean;
   accessibilityLabel?: string;
-  /** Round button with a subtle background (Airbnb-style header buttons). */
+  /** Outlined header control. */
   filled?: boolean;
 }) {
   const t = useTheme();
@@ -307,8 +307,8 @@ export function IconButton({
         onPress?.();
       }}
       style={({ pressed }) => [
-        { padding: filled ? 9 : 6, borderRadius: radius.pill, opacity: disabled ? 0.4 : 1 },
-        filled && { backgroundColor: t.surface, ...t.shadowSoft },
+        { padding: filled ? 9 : 6, borderRadius: radius.md, opacity: disabled ? 0.4 : 1 },
+        filled && { backgroundColor: t.surface, ...t.outline },
         pressed && { backgroundColor: t.surfaceAlt },
       ]}
     >
@@ -322,7 +322,7 @@ export function Field({ label, hint, style, ...props }: TextInputProps & { label
   const [focused, setFocused] = useState(false);
   return (
     <View style={{ marginBottom: spacing.lg }}>
-      {label && <Text style={{ color: t.textMuted, fontSize: 13, marginBottom: 8, fontWeight: '500', marginLeft: 4 }}>{label}</Text>}
+      {label && <Text style={{ color: t.textMuted, fontSize: 13, marginBottom: 7, fontWeight: '600', marginLeft: 1 }}>{label}</Text>}
       <TextInput
         placeholderTextColor={t.textFaint}
         autoCapitalize="none"
@@ -338,8 +338,7 @@ export function Field({ label, hint, style, ...props }: TextInputProps & { label
         }}
         style={[
           styles.input,
-          { backgroundColor: t.surface, borderColor: focused ? t.ink : t.surface, borderWidth: 1.5, color: t.text, fontFamily: FONT.regular },
-          !focused && !t.dark && t.shadowSoft,
+          { backgroundColor: t.surface, borderColor: focused ? t.ink : t.borderStrong, borderWidth: 1, color: t.text, fontFamily: FONT.regular },
           props.multiline && { minHeight: 110, textAlignVertical: 'top', fontFamily: t.mono, fontSize: 13, paddingTop: 14 },
           style,
         ]}
@@ -352,7 +351,7 @@ export function Field({ label, hint, style, ...props }: TextInputProps & { label
 export function SearchBar({ value, onChangeText, placeholder = 'Search' }: { value: string; onChangeText: (s: string) => void; placeholder?: string }) {
   const t = useTheme();
   return (
-    <View style={[styles.search, { backgroundColor: t.surface, borderColor: t.dark ? t.border : t.surface }, !t.dark && t.shadowSoft]}>
+    <View style={[styles.search, { backgroundColor: t.surface, borderColor: t.border }]}>
       <Ionicons name="search" size={18} color={t.text} />
       <TextInput
         value={value}
@@ -368,12 +367,12 @@ export function SearchBar({ value, onChangeText, placeholder = 'Search' }: { val
   );
 }
 
-/** Pill chips (single select). Scrolls horizontally when there are many. */
+/** Filter chips (single select). Scrolls horizontally when there are many. */
 export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
   const t = useTheme();
   if (options.length <= 4 && options.every((o) => o.label.length <= 16)) {
     return (
-      <View style={{ flexDirection: 'row', backgroundColor: t.surfaceAlt, borderRadius: radius.pill, padding: 4 }}>
+      <View style={{ flexDirection: 'row', backgroundColor: t.surfaceAlt, borderRadius: radius.md, padding: 4 }}>
         {options.map((o) => {
           const active = o.value === value;
           return (
@@ -383,7 +382,7 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
                 haptic();
                 onChange(o.value);
               }}
-              style={[{ flex: 1, alignItems: 'center', paddingVertical: 10, paddingHorizontal: 6, borderRadius: radius.pill }, active && { backgroundColor: t.ink }]}
+              style={[{ flex: 1, alignItems: 'center', paddingVertical: 10, paddingHorizontal: 6, borderRadius: radius.sm }, active && { backgroundColor: t.ink }]}
             >
               <Text numberOfLines={1} style={{ color: active ? t.inkText : t.textMuted, fontSize: 14, fontWeight: active ? '600' : '500' }}>
                 {o.label}
@@ -449,12 +448,12 @@ export function ListItem({
       style={({ pressed }) => [styles.listItem, pressed && { backgroundColor: t.surfaceAlt }]}
     >
       {icon && (
-        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name={icon} size={19} color={iconColor ?? t.text} />
         </View>
       )}
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text numberOfLines={1} style={[{ color: t.text, fontSize: 15, lineHeight: 21, fontWeight: '500' }, titleStyle]}>
+        <Text numberOfLines={1} style={[{ color: t.text, fontSize: 15, lineHeight: 21, fontWeight: '600', letterSpacing: -0.15 }, titleStyle]}>
           {title}
         </Text>
         {!!subtitle && (
@@ -464,7 +463,7 @@ export function ListItem({
         )}
       </View>
       {right}
-      {chevron && <Ionicons name="arrow-forward" size={17} color={t.textMuted} />}
+      {chevron && <Ionicons name="chevron-forward" size={16} color={t.textMuted} />}
     </Pressable>
   );
 }
@@ -480,8 +479,8 @@ export function SwitchRow({ title, subtitle, value, onValueChange, disabled }: {
           value={value}
           disabled={disabled}
           onValueChange={onValueChange}
-          trackColor={{ true: t.primary, false: t.surfaceAlt }}
-          thumbColor={t.primaryText}
+          trackColor={{ true: t.primary, false: t.border }}
+          thumbColor={value ? t.primaryText : t.textMuted}
           ios_backgroundColor={t.surfaceAlt}
         />
       }
@@ -494,7 +493,7 @@ export function Badge({ label, color, solid }: { label: string; color?: string; 
   const c = color ?? t.textMuted;
   return (
     <View style={[styles.badge, { backgroundColor: solid ? c : c + '1A' }]}>
-      <Text style={{ color: solid ? '#fff' : c, fontSize: 11, fontWeight: '600', letterSpacing: 0.3 }}>{label}</Text>
+      <Text style={{ color: solid ? '#fff' : c, fontFamily: t.mono, fontSize: 11, fontWeight: '600', letterSpacing: 0.2 }}>{label}</Text>
     </View>
   );
 }
@@ -519,7 +518,7 @@ export function EmptyState({ icon = 'file-tray-outline', title, message, action 
   const t = useTheme();
   return (
     <View style={[styles.center, { paddingVertical: 56 }]}>
-      <View style={[styles.emptyIcon, { backgroundColor: t.surface }, !t.dark && t.shadowSoft]}>
+      <View style={[styles.emptyIcon, { backgroundColor: t.surface }, t.outline]}>
         <Ionicons name={icon} size={34} color={t.text} />
       </View>
       <Title style={{ marginTop: 20, textAlign: 'center' }}>{title}</Title>
@@ -588,7 +587,7 @@ export function ListCard({ children }: { children: ReactNode }) {
   const t = useTheme();
   const items = React.Children.toArray(children).filter(Boolean);
   return (
-    <View style={[styles.listCard, { backgroundColor: t.surface, borderColor: t.dark ? t.border : t.surface }, !t.dark && t.shadowSoft]}>
+    <View style={[styles.listCard, { backgroundColor: t.surface, borderColor: t.border }]}>
       {items.map((child, i) => (
         <React.Fragment key={i}>
           {i > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: t.border, marginHorizontal: spacing.lg }} />}
@@ -601,20 +600,20 @@ export function ListCard({ children }: { children: ReactNode }) {
 
 const styles = StyleSheet.create({
   pageHeader: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md, marginBottom: spacing.xl, marginTop: spacing.xs },
-  sectionLabel: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: spacing.xl, marginBottom: spacing.md },
+  sectionLabel: { flexDirection: 'row', gap: spacing.md, alignItems: 'center', marginTop: spacing.xl, marginBottom: spacing.md },
   card: { borderRadius: radius.lg, padding: spacing.lg },
-  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 24, minHeight: 52, borderRadius: radius.pill, borderWidth: 1 },
-  buttonSmall: { paddingHorizontal: 16, minHeight: 38, borderRadius: radius.pill },
+  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 18, minHeight: 52, borderRadius: radius.md, borderWidth: 1 },
+  buttonSmall: { paddingHorizontal: 16, minHeight: 38, borderRadius: radius.sm },
   buttonGhost: { paddingHorizontal: 4 },
-  input: { borderRadius: radius.md, paddingHorizontal: 18, paddingVertical: 15, fontSize: 16 },
-  search: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.pill, paddingHorizontal: 18 },
-  chip: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: radius.pill, borderWidth: 1 },
+  input: { borderRadius: radius.md, paddingHorizontal: 15, paddingVertical: 15, fontSize: 16 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.md, paddingHorizontal: 18 },
+  chip: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: radius.sm, borderWidth: 1 },
   listItem: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 16, paddingHorizontal: spacing.lg },
-  listCard: { borderRadius: radius.lg, borderWidth: 1 },
-  badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.pill, alignSelf: 'flex-start' },
+  listCard: { borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.sm, alignSelf: 'flex-start' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl },
-  emptyIcon: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center' },
-  banner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: spacing.md + 4, borderRadius: radius.md + 4, borderWidth: 1, marginBottom: spacing.md },
-  output: { borderRadius: radius.md + 4, padding: spacing.md + 4 },
+  emptyIcon: { width: 72, height: 72, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
+  banner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: spacing.md + 4, borderRadius: radius.lg, borderWidth: 1, marginBottom: spacing.md },
+  output: { borderRadius: radius.lg, padding: spacing.md + 4 },
   kv: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.lg, paddingVertical: 7 },
 });

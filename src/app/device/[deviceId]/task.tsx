@@ -1,14 +1,14 @@
 import * as Clipboard from 'expo-clipboard';
 import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { ScrollView, ScrollViewInstance, TextInput, View } from 'react-native';
+import { ScrollView, ScrollViewInstance, StyleSheet, TextInput, View } from 'react-native';
 
 import { confirm, toast } from '../../../components/dialogs';
 import { Badge, Button, InfoBanner, Mono, Muted, Row } from '../../../components/ui';
 import { useCurrentDevice, withConnection } from '../../../lib/hooks';
 import { cleanTerminalOutput, StreamHandle } from '../../../lib/ssh/connection';
 import { useTaskStore } from '../../../lib/tasks';
-import { spacing, useTheme } from '../../../theme';
+import { radius, spacing, useTheme } from '../../../theme';
 
 const MAX_CHARS = 200_000;
 
@@ -75,7 +75,7 @@ export default function TaskScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen options={{ title: spec.title }} />
-      <View style={{ padding: spacing.md, gap: 6, backgroundColor: t.bg }}>
+      <View style={{ padding: spacing.md, gap: 6, backgroundColor: t.bg, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }}>
         <Row style={{ justifyContent: 'space-between' }}>
           <Mono numberOfLines={2} style={{ flex: 1, color: t.textMuted }}>
             {spec.sudo ? 'sudo ' : ''}
@@ -93,7 +93,7 @@ export default function TaskScreen() {
       >
         <Mono style={{ color: '#EDECE8' }}>{text || (state === 'running' ? 'Starting…' : '')}</Mono>
       </ScrollView>
-      <View style={{ padding: spacing.md, gap: spacing.sm, backgroundColor: t.surface }}>
+      <View style={{ padding: spacing.md, gap: spacing.sm, backgroundColor: t.surface, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }}>
         {state === 'done' && spec.successHint && <InfoBanner color={t.success}>{spec.successHint}</InfoBanner>}
         {state === 'running' ? (
           <Row>
@@ -108,7 +108,7 @@ export default function TaskScreen() {
                 handle.current?.write(`${input}\n`);
                 setInput('');
               }}
-              style={{ flex: 1, color: t.text, borderWidth: 1, borderColor: t.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 }}
+              style={{ flex: 1, color: t.text, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, borderRadius: radius.md, paddingHorizontal: 12, paddingVertical: 8 }}
             />
             <Button
               small

@@ -112,7 +112,7 @@ export default function ConfigScreen() {
                     disabled={v === null || v === undefined || busy === i.id}
                     onValueChange={(val) => toggle(i.id, val)}
                     trackColor={{ true: t.success, false: t.border }}
-                    thumbColor={t.primaryText}
+                    thumbColor={v ? t.primaryText : t.textMuted}
                   />
                 }
               />

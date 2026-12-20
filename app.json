@@ -3,7 +3,7 @@
     "name": "OpenPi Manager",
     "slug": "pi-manager",
     "scheme": "pimanager",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -29,7 +29,7 @@
         "android.permission.USE_BIOMETRIC"
       ],
       "predictiveBackGestureEnabled": false,
-      "versionCode": 101
+      "versionCode": 102
     },
     "web": {
       "favicon": "./assets/favicon.png",

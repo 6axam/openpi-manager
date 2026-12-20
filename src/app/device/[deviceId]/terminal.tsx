@@ -14,6 +14,7 @@ import { useCurrentDevice, withConnection } from '../../../lib/hooks';
 import { TERMINAL_HTML } from '../../../lib/terminal/terminalHtml.generated';
 import type { ShellSession } from '../../../lib/ssh/transport';
 import { useAppStore } from '../../../lib/store/appStore';
+import { darkTheme, radius } from '../../../theme';
 
 const BG = '#101011';
 
@@ -302,7 +303,7 @@ export default function TerminalScreen() {
       </View>
       <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 6) }]}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="always" contentContainerStyle={{ paddingHorizontal: 6, gap: 6 }}>
-          <Pressable onPress={showSnippets} style={[styles.key, { backgroundColor: '#383839' }]}>
+          <Pressable onPress={showSnippets} style={[styles.key, { backgroundColor: darkTheme.border }]}>
             <Text style={[styles.keyText, { color: '#FF6469' }]}>⚡</Text>
           </Pressable>
           {KEYS.map((k) => {
@@ -320,9 +321,9 @@ export default function TerminalScreen() {
 }
 
 const styles = StyleSheet.create({
-  bar: { backgroundColor: '#1B1B1C', paddingTop: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#39393A' },
-  key: { minWidth: 42, height: 36, paddingHorizontal: 10, borderRadius: 8, backgroundColor: '#2A2A2B', alignItems: 'center', justifyContent: 'center' },
-  keyText: { color: '#EDECE8', fontSize: 14, fontWeight: '600' },
+  bar: { backgroundColor: darkTheme.surface, paddingTop: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: darkTheme.border },
+  key: { minWidth: 42, height: 36, paddingHorizontal: 10, borderRadius: radius.sm, backgroundColor: darkTheme.surfaceAlt, borderWidth: StyleSheet.hairlineWidth, borderColor: darkTheme.border, alignItems: 'center', justifyContent: 'center' },
+  keyText: { color: '#EDECE8', fontFamily: darkTheme.mono, fontSize: 14, fontWeight: '600' },
   hiddenInput: { position: 'absolute', left: 0, bottom: 0, width: 2, height: 2, opacity: 0.01, color: 'transparent' },
   overlay: { ...StyleSheet.absoluteFill, backgroundColor: '#101011cc', alignItems: 'center', justifyContent: 'center' },
 });

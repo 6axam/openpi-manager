@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Image, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ActionTile, BoardCard, Led, PinHeader, SilkChip, ViaGrid } from '../components/board';
+import { ActionTile, BoardCard, Led, PinHeader, SilkChip } from '../components/board';
 import { actionSheet, confirm } from '../components/dialogs';
 import { Text } from '../components/Text';
 import { Button, IconButton, Muted, Row, SectionLabel } from '../components/ui';
@@ -35,8 +35,7 @@ function MiniBoard({ status }: { status: string }) {
   const t = useTheme();
   const led = status === 'connected' ? t.success : status === 'connecting' ? t.warning : status === 'error' ? t.danger : t.boardMuted;
   return (
-    <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: t.board, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
-      <ViaGrid color={t.via} gap={8} r={1} />
+    <View style={{ width: 52, height: 52, borderRadius: radius.md, backgroundColor: t.board, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
       <View style={{ width: 20, height: 20, borderRadius: 4, backgroundColor: '#313132', borderWidth: 1, borderColor: '#656566' }} />
       <View style={{ position: 'absolute', top: 6, right: 6 }}>
         <Led color={led} size={6} />
@@ -85,22 +84,22 @@ function DeviceRow({ device, index, count }: { device: Device; index: number; co
       onLongPress={menu}
       style={({ pressed }) => [
         { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: radius.lg, backgroundColor: t.surface, marginBottom: spacing.sm + 2 },
-        !t.dark && t.shadowSoft,
+        t.outline,
         pressed && { transform: [{ scale: 0.985 }] },
       ]}
     >
       <MiniBoard status={status} />
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text numberOfLines={1} style={{ color: t.text, fontSize: 16, fontWeight: '600', letterSpacing: -0.2 }}>
+        <Text numberOfLines={1} style={{ color: t.text, fontSize: 17, fontWeight: '600', letterSpacing: -0.4 }}>
           {device.name}
         </Text>
-        <Text numberOfLines={1} style={{ color: t.textMuted, fontSize: 13, marginTop: 3 }}>
+        <Text numberOfLines={1} style={{ color: t.textMuted, fontSize: 12, fontFamily: t.mono, marginTop: 3 }}>
           {status === 'error' && error ? error : `${device.lastModel?.replace(/ Model .*| Rev [\d.]+$/, '') ?? 'Linux'} · ${device.host}`}
         </Text>
       </View>
       <View style={{ alignItems: 'flex-end', gap: 4 }}>
         <Text style={{ color: statusColor, fontSize: 13, fontWeight: '600' }}>{statusLabel}</Text>
-        <Text style={{ color: t.textFaint, fontSize: 11 }}>{device.demo ? 'demo' : timeAgo(device.lastSeenAt)}</Text>
+        <Text style={{ color: t.textFaint, fontSize: 11, fontFamily: t.mono }}>{device.demo ? 'demo' : timeAgo(device.lastSeenAt)}</Text>
       </View>
       <Pressable onPress={menu} hitSlop={10} style={{ paddingLeft: 2 }}>
         <Ionicons name="ellipsis-vertical" size={16} color={t.textMuted} />
@@ -145,16 +144,16 @@ export default function DevicesScreen() {
       >
         {/* Top bar */}
         <Row style={{ justifyContent: 'space-between', marginBottom: spacing.lg }}>
-          <Row gap={12}>
-            <View style={[{ width: 46, height: 46, borderRadius: 23, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' }, t.shadowSoft]}>
+          <Row gap={10} style={{ flex: 1, marginRight: spacing.sm }}>
+            <View style={[{ width: 46, height: 46, borderRadius: radius.md, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' }, t.outline]}>
               <Image source={BERRY} style={{ width: 28, height: 28, tintColor: t.accent }} resizeMode="contain" />
             </View>
-            <View>
-              <Text style={{ color: t.textMuted, fontSize: 13 }}>{greeting()}</Text>
-              <Text style={{ color: t.text, fontSize: 17, fontWeight: '600', letterSpacing: -0.3 }}>OpenPi Manager</Text>
+            <View style={{ flexShrink: 1 }}>
+              <Text style={{ color: t.textMuted, fontFamily: t.mono, fontSize: 11, letterSpacing: 0.7, textTransform: 'uppercase' }}>{greeting()}</Text>
+              <Text style={{ color: t.text, fontSize: 18, fontWeight: '700', letterSpacing: -0.55 }}>OpenPi Manager</Text>
             </View>
           </Row>
-          <Row gap={10}>
+          <Row gap={8}>
             <IconButton icon="key-outline" size={19} filled onPress={() => router.push('/keys')} accessibilityLabel="SSH keys" />
             <IconButton icon="settings-outline" size={19} filled onPress={() => router.push('/settings')} accessibilityLabel="Settings" />
           </Row>
@@ -165,9 +164,9 @@ export default function DevicesScreen() {
           <SilkChip label={devices.length ? `Fleet · ${devices.length} board${devices.length === 1 ? '' : 's'}` : 'No boards yet'} led={online ? t.success : t.boardMuted} />
           {devices.length ? (
             <>
-              <Text style={{ color: t.boardText, fontSize: 52, lineHeight: 58, fontWeight: '600', letterSpacing: -2, marginTop: 18, fontVariant: ['tabular-nums'] }}>
+              <Text style={{ color: t.boardText, fontSize: 62, lineHeight: 68, fontWeight: '700', letterSpacing: -3, marginTop: 18, fontVariant: ['tabular-nums'] }}>
                 {online}
-                <Text style={{ color: t.boardMuted }}>/{devices.length}</Text>
+                <Text style={{ color: t.boardMuted, fontWeight: '400' }}>/{devices.length}</Text>
               </Text>
               <Text style={{ color: t.boardMuted, fontSize: 14, marginTop: -2 }}>boards online{issues ? ` · ${issues} unreachable` : ''}</Text>
               <Row style={{ marginTop: 18, flexWrap: 'wrap' }} gap={6}>
@@ -181,14 +180,14 @@ export default function DevicesScreen() {
             </>
           ) : (
             <>
-              <Text style={{ color: t.boardText, fontSize: 30, lineHeight: 34, fontWeight: '600', letterSpacing: -1, marginTop: 18 }}>
+              <Text style={{ color: t.boardText, fontSize: 36, lineHeight: 39, fontWeight: '700', letterSpacing: -1.5, marginTop: 18 }}>
                 Plug in{'\n'}
-                <Text style={{ color: t.boardMuted }}>your first Pi.</Text>
+                <Text style={{ color: t.boardMuted, fontWeight: '400' }}>your first Pi.</Text>
               </Text>
               <Text style={{ color: t.boardMuted, fontSize: 14, marginTop: 8, maxWidth: 230 }}>Plain SSH. Nothing to install on the board.</Text>
             </>
           )}
-          <Row style={{ justifyContent: 'space-between', marginTop: 18 }}>
+          <Row style={{ justifyContent: 'space-between', marginTop: 20, paddingTop: 14, borderTopWidth: 1, borderTopColor: '#FFFFFF24' }}>
             <Text style={{ color: t.boardMuted, fontSize: 11, fontFamily: t.mono, letterSpacing: 1 }}>{devices.length ? `CHECKED ${new Date(checkedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'GPIO 40 · SSH 22'}</Text>
             <Pressable
               onPress={() => router.push('/device-form')}

@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { confirm, toast, toastError } from '../../../components/dialogs';
 import { Badge, Button, ErrorBanner, IconButton, Loading, Muted, Row } from '../../../components/ui';
@@ -113,14 +113,14 @@ export default function EditorScreen() {
           ),
         }}
       />
-      <Row style={{ paddingHorizontal: spacing.md, paddingVertical: 6, justifyContent: 'space-between' }}>
+      <Row style={{ paddingHorizontal: spacing.md, paddingVertical: 6, justifyContent: 'space-between', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }}>
         <Muted numberOfLines={1} style={{ flex: 1, fontFamily: t.mono, fontSize: 11 }}>
           {path}
         </Muted>
         <Row gap={6}>
           {sudo && <Badge label="SUDO" color={t.danger} />}
           {dirty && <Badge label="MODIFIED" color={t.warning} />}
-          <Muted style={{ fontSize: 11 }}>{lines} lines</Muted>
+          <Muted style={{ fontSize: 11, fontFamily: t.mono }}>{lines} lines</Muted>
         </Row>
       </Row>
       {error ? (

@@ -28,7 +28,7 @@ import {
 import { formatBytes, q } from '../../../lib/shell';
 import { useAppStore } from '../../../lib/store/appStore';
 import { startTask } from '../../../lib/tasks';
-import { spacing, useTheme } from '../../../theme';
+import { spacing, type, useTheme } from '../../../theme';
 
 function healthColor(h: Container['health'], t: ReturnType<typeof useTheme>) {
   return h === 'healthy' ? t.success : h === 'unhealthy' ? t.danger : t.warning;
@@ -146,14 +146,14 @@ export default function DockerScreen() {
         {s && (
           <View style={{ marginTop: 10, gap: 6 }}>
             <Row>
-              <Muted style={{ width: 36, fontSize: 11 }}>CPU</Muted>
+              <Muted style={{ width: 36, fontSize: 11, fontFamily: t.mono }}>CPU</Muted>
               <View style={{ flex: 1 }}>
                 <Bar value={s.cpuPct} />
               </View>
               <Text style={{ width: 64, textAlign: 'right', color: t.text, fontSize: 12, fontVariant: ['tabular-nums'] }}>{s.cpu}</Text>
             </Row>
             <Row>
-              <Muted style={{ width: 36, fontSize: 11 }}>MEM</Muted>
+              <Muted style={{ width: 36, fontSize: 11, fontFamily: t.mono }}>MEM</Muted>
               <View style={{ flex: 1 }}>
                 <Bar value={s.memPct} color={t.textMuted} />
               </View>
@@ -241,7 +241,7 @@ export default function DockerScreen() {
         <>
           {df.data && (
             <Card style={{ marginBottom: spacing.md }}>
-              <Muted style={{ fontWeight: '600', marginBottom: 6 }}>Disk usage</Muted>
+              <Text style={{ ...type.silk, fontFamily: t.mono, color: t.textMuted, textTransform: 'uppercase', marginBottom: 6 }}>Disk usage</Text>
               {df.data.map((r) => (
                 <KeyValue key={r.type} label={`${r.type} (${r.active}/${r.total} active)`} value={`${r.size} · reclaim ${r.reclaimable}`} />
               ))}
@@ -305,7 +305,7 @@ function Summary({ label, value, color }: { label: string; value: string; color?
   return (
     <View style={{ alignItems: 'center' }}>
       <Text style={{ color: color ?? t.text, fontWeight: '700', fontSize: 16, fontVariant: ['tabular-nums'] }}>{value}</Text>
-      <Text style={{ color: t.textFaint, fontSize: 11, marginTop: 2 }}>{label}</Text>
+      <Text style={{ color: t.textMuted, fontSize: 11, fontFamily: t.mono, textTransform: 'uppercase', marginTop: 2 }}>{label}</Text>
     </View>
   );
 }

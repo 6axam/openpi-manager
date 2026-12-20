@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, RefreshControl, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { Text } from '../../../components/Text';
 
@@ -139,7 +139,7 @@ export default function ProcessesScreen() {
                 )
               }
               style={({ pressed }) => [
-                { flexDirection: 'row', alignItems: 'center', gap: 8, paddingRight: spacing.lg, paddingLeft: spacing.lg + p.depth * 14, paddingVertical: 8, borderTopWidth: 0.5, borderTopColor: t.border },
+                { flexDirection: 'row', alignItems: 'center', gap: 8, paddingRight: spacing.lg, paddingLeft: spacing.lg + p.depth * 14, paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border },
                 pressed && { backgroundColor: t.surfaceAlt },
               ]}
             >
@@ -173,7 +173,7 @@ function Stat({ label, value, color }: { label: string; value: string; color?: s
   return (
     <View style={{ alignItems: 'center' }}>
       <Text style={{ color: color ?? t.text, fontWeight: '700', fontSize: 14, fontVariant: ['tabular-nums'] }}>{value}</Text>
-      <Text style={{ color: t.textFaint, fontSize: 10, marginTop: 1 }}>{label}</Text>
+      <Text style={{ color: t.textMuted, fontFamily: t.mono, fontSize: 10, textTransform: 'uppercase', marginTop: 1 }}>{label}</Text>
     </View>
   );
 }

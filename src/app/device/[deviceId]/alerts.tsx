@@ -4,7 +4,7 @@ import * as Crypto from 'expo-crypto';
 import * as Linking from 'expo-linking';
 import { Stack } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, Switch, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { Text } from '../../../components/Text';
 
@@ -29,7 +29,7 @@ import {
   validateConfig,
 } from '../../../lib/pi/alerts';
 import { getPushToken, pushAvailable } from '../../../lib/flavor/push';
-import { radius, spacing, useTheme } from '../../../theme';
+import { radius, spacing, type, useTheme } from '../../../theme';
 
 function ago(ts: number | null) {
   if (!ts) return 'never';
@@ -190,7 +190,7 @@ export default function AlertsScreen() {
               subtitle={`${m.label} ${r.op} ${r.threshold}${m.unit}${r.forMinutes ? ` for ${r.forMinutes} min` : ''}${current ? ` · now ${current}${m.unit}` : ''}`}
               onPress={() => setEditingRule(r)}
               onLongPress={() => ruleMenu(r)}
-              right={<Switch value={r.enabled} onValueChange={(v) => update({ rules: draft.rules.map((x) => (x.id === r.id ? { ...x, enabled: v } : x)) })} trackColor={{ true: t.success, false: t.border }} thumbColor={t.primaryText} />}
+              right={<Switch value={r.enabled} onValueChange={(v) => update({ rules: draft.rules.map((x) => (x.id === r.id ? { ...x, enabled: v } : x)) })} trackColor={{ true: t.success, false: t.border }} thumbColor={r.enabled ? t.primaryText : t.textMuted} />}
             />
           );
         })}
@@ -264,7 +264,7 @@ export default function AlertsScreen() {
       <ListCard>
         <SwitchRow title="Notify when resolved" subtitle="Send a message when a metric is back to normal" value={draft.notifyRecovery} onValueChange={(notifyRecovery) => update({ notifyRecovery })} />
       </ListCard>
-      <Muted style={{ marginTop: spacing.md, marginBottom: 6, fontWeight: '600' }}>Remind while still firing</Muted>
+      <Text style={{ ...type.silk, color: t.textMuted, fontFamily: t.mono, textTransform: 'uppercase', marginTop: spacing.md, marginBottom: 6 }}>Remind while still firing</Text>
       <Segmented
         value={String(draft.repeatMinutes) as '0' | '30' | '60' | '240'}
         onChange={(v) => update({ repeatMinutes: Number(v) })}
@@ -312,7 +312,7 @@ function ChannelHeader({ icon, title, subtitle, enabled, onToggle }: { icon: Rea
         <Body style={{ fontWeight: '600' }}>{title}</Body>
         <Muted style={{ fontSize: 12 }}>{subtitle}</Muted>
       </View>
-      <Switch value={enabled} onValueChange={onToggle} trackColor={{ true: t.success, false: t.border }} thumbColor={t.primaryText} />
+      <Switch value={enabled} onValueChange={onToggle} trackColor={{ true: t.success, false: t.border }} thumbColor={enabled ? t.primaryText : t.textMuted} />
     </Row>
   );
 }
@@ -326,7 +326,7 @@ function RuleEditor({ rule, onCancel, onSave }: { rule: AlertRule; onCancel: () 
   return (
     <Card style={{ marginTop: spacing.md, borderColor: t.primary }}>
       <Field label="Name" value={r.name} onChangeText={(name) => setR({ ...r, name })} autoCapitalize="sentences" />
-      <Text style={{ color: t.textMuted, fontSize: 13, marginBottom: 6, fontWeight: '600' }}>Metric</Text>
+      <Text style={{ ...type.silk, color: t.textMuted, fontFamily: t.mono, textTransform: 'uppercase', marginBottom: 6 }}>Metric</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: spacing.md }}>
         {(Object.keys(METRICS) as AlertMetric[]).map((k) => (
           <Pressable
@@ -335,9 +335,9 @@ function RuleEditor({ rule, onCancel, onSave }: { rule: AlertRule; onCancel: () 
               setR({ ...r, metric: k });
               setThreshold(String(METRICS[k].defaultThreshold));
             }}
-            style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: r.metric === k ? t.primary : t.surfaceAlt }}
+            style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.sm, backgroundColor: r.metric === k ? t.ink : t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: r.metric === k ? t.ink : t.border }}
           >
-            <Text style={{ color: r.metric === k ? t.primaryText : t.text, fontSize: 13 }}>{METRICS[k].label}</Text>
+            <Text style={{ color: r.metric === k ? t.inkText : t.text, fontSize: 13 }}>{METRICS[k].label}</Text>
           </Pressable>
         ))}
       </View>

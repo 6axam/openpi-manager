@@ -122,7 +122,7 @@ export function DialogHost() {
         {toasts.map((x) => (
           <View
             key={x.id}
-            style={[styles.toast, t.shadow, { backgroundColor: x.kind === 'error' ? t.danger : t.dark ? '#303031' : '#222222' }]}
+            style={[styles.toast, { backgroundColor: x.kind === 'error' ? t.danger : t.dark ? '#303031' : '#222222' }]}
           >
             <Ionicons name={x.kind === 'error' ? 'alert-circle' : x.kind === 'success' ? 'checkmark-circle' : 'information-circle'} size={18} color={x.kind === 'success' ? '#59C88A' : '#fff'} />
             <Text style={{ color: '#fff', flexShrink: 1, fontSize: 14 }}>{x.message}</Text>
@@ -186,7 +186,7 @@ function PromptBody({ d }: { d: Extract<Dialog, { kind: 'prompt' }> }) {
         autoCorrect={false}
         onSubmitEditing={submit}
         selectTextOnFocus
-        style={{ borderWidth: 2, borderColor: t.ink, borderRadius: radius.sm + 2, padding: 14, marginTop: 18, color: t.text, backgroundColor: t.surface, fontSize: 16, fontFamily: FONT.regular }}
+        style={{ borderWidth: 1, borderColor: t.ink, borderRadius: radius.md, padding: 14, marginTop: 18, color: t.text, backgroundColor: t.surface, fontSize: 16, fontFamily: FONT.regular }}
       />
       <View style={styles.actions}>
         <Button variant="secondary" title="Cancel" onPress={() => dismiss(d)} style={{ flex: 1 }} />
@@ -214,7 +214,7 @@ function SheetBody({ d }: { d: Extract<Dialog, { kind: 'sheet' }> }) {
             // Let the modal close before the action opens another dialog.
             setTimeout(a.onPress, 250);
           }}
-          style={({ pressed }) => [styles.sheetItem, pressed && { backgroundColor: t.surfaceAlt }]}
+          style={({ pressed }) => [styles.sheetItem, { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }, pressed && { backgroundColor: t.surfaceAlt }]}
         >
           {a.icon && <Ionicons name={a.icon} size={22} color={a.destructive ? t.danger : t.text} />}
           <Text style={{ color: a.destructive ? t.danger : t.text, fontSize: 16, fontWeight: '500' }}>{a.label}</Text>
@@ -231,10 +231,10 @@ const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: '#00000066', justifyContent: 'center', padding: spacing.lg },
   dialog: { borderRadius: radius.xl, padding: spacing.xl, maxWidth: 440, width: '100%', alignSelf: 'center' },
   sheet: { borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingTop: 10, marginHorizontal: -spacing.lg, marginBottom: -spacing.lg },
-  title: { fontSize: 22, lineHeight: 28, fontWeight: '600' },
+  title: { fontSize: 23, lineHeight: 28, fontWeight: '700', letterSpacing: -0.65 },
   actions: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.xl },
   grabber: { width: 36, height: 5, borderRadius: 3, alignSelf: 'center', marginBottom: 14 },
   sheetItem: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 16, paddingHorizontal: spacing.xl },
   toastWrap: { position: 'absolute', left: 16, right: 16, alignItems: 'center', gap: 8 },
-  toast: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 18, paddingVertical: 14, borderRadius: radius.pill, maxWidth: 480 },
+  toast: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 18, paddingVertical: 14, borderRadius: radius.md, maxWidth: 480 },
 });

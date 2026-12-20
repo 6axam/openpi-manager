@@ -1,6 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '../../../components/Text';
 
@@ -181,7 +181,7 @@ function ProcessesTab({ cid, running, deviceId }: { cid: string; running: boolea
             <Pressable
               key={p.pid}
               onPress={() => router.push({ pathname: '/device/[deviceId]/process', params: { deviceId, pid: String(p.pid) } })}
-              style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', padding: spacing.md, gap: 8 }, i > 0 && { borderTopWidth: 0.5, borderTopColor: t.border }, pressed && { backgroundColor: t.surfaceAlt }]}
+              style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', padding: spacing.md, gap: 8 }, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }, pressed && { backgroundColor: t.surfaceAlt }]}
             >
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text numberOfLines={1} style={{ color: t.text, fontFamily: t.mono, fontSize: 12 }}>

@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import React, { useMemo, useState } from 'react';
-import { FlatList, RefreshControl, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { actionSheet } from '../../../components/dialogs';
 import { Badge, EmptyState, ErrorBanner, ListItem, Loading, Muted, Row, SearchBar, Segmented, StatusDot } from '../../../components/ui';
@@ -58,7 +58,7 @@ export default function ServicesScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen options={{ title: 'Services' }} />
-      <View style={{ padding: spacing.md, gap: spacing.sm, backgroundColor: t.bg }}>
+      <View style={{ padding: spacing.md, gap: spacing.sm, backgroundColor: t.bg, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }}>
         <SearchBar value={query} onChangeText={setQuery} placeholder="Search services" />
         <Segmented
           value={filter}
@@ -81,6 +81,7 @@ export default function ServicesScreen() {
         <FlatList
           data={list}
           keyExtractor={(s) => s.unit}
+          ItemSeparatorComponent={() => <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: t.border, marginHorizontal: spacing.lg }} />}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={t.primary} />}
           ListEmptyComponent={<EmptyState icon="cog-outline" title="No services" message={query ? 'Nothing matches your search.' : undefined} />}
           renderItem={({ item: s }) => (

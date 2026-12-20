@@ -5,7 +5,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { BackHandler, FlatList, Pressable, RefreshControl, ScrollView, View } from 'react-native';
+import { BackHandler, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Text } from '../../../components/Text';
 
@@ -291,7 +291,7 @@ export default function FilesScreen() {
           ),
         }}
       />
-      <View style={{ backgroundColor: t.bg }}>
+      <View style={{ backgroundColor: t.bg, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.md, paddingVertical: 10, alignItems: 'center' }}>
           <Pressable onPress={() => setPath('/')} hitSlop={6}>
             <Ionicons name="server-outline" size={16} color={t.primary} />
@@ -300,7 +300,7 @@ export default function FilesScreen() {
             <Row key={i} gap={2}>
               <Ionicons name="chevron-forward" size={14} color={t.textFaint} />
               <Pressable onPress={() => setPath('/' + crumbs.slice(0, i + 1).join('/'))} hitSlop={6}>
-                <Text style={{ color: i === crumbs.length - 1 ? t.text : t.primary, fontWeight: i === crumbs.length - 1 ? '600' : '400', fontSize: 14 }}>{c}</Text>
+                <Text style={{ color: i === crumbs.length - 1 ? t.text : t.primary, fontWeight: i === crumbs.length - 1 ? '600' : '400', fontFamily: t.mono, fontSize: 13 }}>{c}</Text>
               </Pressable>
             </Row>
           ))}
@@ -343,7 +343,7 @@ export default function FilesScreen() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={t.primary} />}
           ListHeaderComponent={
             path && path !== '/' && !searchResults ? (
-              <Pressable onPress={() => setPath(parentPath(path))} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: spacing.md, paddingHorizontal: spacing.lg }, pressed && { backgroundColor: t.surfaceAlt }]}>
+              <Pressable onPress={() => setPath(parentPath(path))} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: spacing.md, paddingHorizontal: spacing.lg, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }, pressed && { backgroundColor: t.surfaceAlt }]}>
                 <Ionicons name="return-up-back" size={20} color={t.textMuted} />
                 <Text style={{ color: t.textMuted }}>..</Text>
               </Pressable>
@@ -356,7 +356,7 @@ export default function FilesScreen() {
               <Pressable
                 onPress={() => openEntry(item)}
                 onLongPress={() => showActions(item)}
-                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingHorizontal: spacing.lg }, pressed && { backgroundColor: t.surfaceAlt }]}
+                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingHorizontal: spacing.lg, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }, pressed && { backgroundColor: t.surfaceAlt }]}
               >
                 <Ionicons name={ic.icon} size={24} color={ic.color} />
                 <View style={{ flex: 1, minWidth: 0 }}>

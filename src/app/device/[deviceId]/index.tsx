@@ -13,7 +13,7 @@ import { cpuPercent, decodeThrottled, getMetrics, getSystemInfo, Metrics, reboot
 import { formatBytes, formatDuration } from '../../../lib/shell';
 import { disconnect } from '../../../lib/ssh/manager';
 import { useAppStore } from '../../../lib/store/appStore';
-import { radius, spacing, useTheme } from '../../../theme';
+import { radius, spacing, type, useTheme } from '../../../theme';
 
 const HISTORY = 48;
 
@@ -194,7 +194,7 @@ export default function Dashboard() {
           </View>
           <Row style={{ marginTop: 8 }} gap={8}>
             {tempDelta !== null && (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: tempDelta > 0.5 ? '#FF646933' : '#59C88A33' }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.sm, backgroundColor: tempDelta > 0.5 ? '#FF646933' : '#59C88A33' }}>
                 <Ionicons name={tempDelta > 0 ? 'trending-up' : 'trending-down'} size={13} color={tempDelta > 0.5 ? '#FF8A8D' : '#6BE39A'} />
                 <Text style={{ color: tempDelta > 0.5 ? '#FF8A8D' : '#6BE39A', fontSize: 12, fontWeight: '600' }}>
                   {tempDelta > 0 ? '+' : ''}
@@ -204,7 +204,7 @@ export default function Dashboard() {
             )}
             {m?.voltage && <Text style={{ color: t.boardMuted, fontSize: 12 }}>{m.voltage.toFixed(2)} V core</Text>}
           </Row>
-          <Row style={{ justifyContent: 'space-between', marginTop: 22 }}>
+          <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginTop: 22 }}>
             <Text style={{ color: t.boardMuted, fontSize: 11, fontFamily: t.mono, letterSpacing: 1.2 }}>
               {soc} · {info.data?.cores ?? '–'} CORES{m?.cpuFreqMhz ? ` · ${(m.cpuFreqMhz / 1000).toFixed(1)} GHZ` : ''}
             </Text>
@@ -227,7 +227,7 @@ export default function Dashboard() {
           <>
             {/* Bento */}
             <Row style={{ marginTop: spacing.lg, alignItems: 'stretch' }} gap={spacing.sm + 2}>
-              <Pressable onPress={() => openTool('processes')} style={[{ flex: 1, borderRadius: radius.lg, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center', paddingVertical: spacing.lg }, !t.dark && t.shadowSoft]}>
+              <Pressable onPress={() => openTool('processes')} style={[{ flex: 1, borderRadius: radius.lg, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center', paddingVertical: spacing.lg }, t.outline]}>
                 <TickGauge value={current.cpu} size={128}>
                   <View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: t.ink, alignItems: 'center', justifyContent: 'center' }}>
                     <Text style={{ color: t.inkText, fontSize: 17, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{Math.round(current.cpu)}%</Text>
@@ -236,9 +236,9 @@ export default function Dashboard() {
                 <Text style={{ color: t.textMuted, fontSize: 12, marginTop: 10 }}>CPU · load {m.load[0].toFixed(2)}</Text>
               </Pressable>
               <View style={{ flex: 1, gap: spacing.sm + 2 }}>
-                <View style={[{ flex: 1, borderRadius: radius.lg, backgroundColor: t.surface, padding: spacing.md + 2 }, !t.dark && t.shadowSoft]}>
-                  <Text style={{ color: t.textMuted, fontSize: 12 }}>Memory</Text>
-                  <Text style={{ color: t.text, fontSize: 22, fontWeight: '600', letterSpacing: -0.6, marginTop: 2, fontVariant: ['tabular-nums'] }}>
+                <View style={[{ flex: 1, borderRadius: radius.lg, backgroundColor: t.surface, padding: spacing.md + 2 }, t.outline]}>
+                  <Text style={{ color: t.textMuted, ...type.silk, fontFamily: t.mono }}>MEMORY</Text>
+                  <Text style={{ color: t.text, ...type.metric, marginTop: 2 }}>
                     {formatBytes(memUsedKb * 1024)}
                     <Text style={{ color: t.textMuted, fontSize: 15 }}> /{formatBytes(m.memTotalKb * 1024, 0)}</Text>
                   </Text>
@@ -247,10 +247,10 @@ export default function Dashboard() {
                   </View>
                 </View>
                 <Pressable onPress={() => openTool('files')} style={{ flex: 1, borderRadius: radius.lg, backgroundColor: t.dark ? t.surfaceAlt : t.ink, padding: spacing.md + 2 }}>
-                  <Text style={{ color: t.dark ? t.textMuted : '#FFFFFF88', fontSize: 12 }}>Storage</Text>
-                  <Row style={{ justifyContent: 'space-between', marginTop: 2 }}>
-                    <Text style={{ color: t.dark ? t.text : '#fff', fontSize: 22, fontWeight: '600', letterSpacing: -0.6, fontVariant: ['tabular-nums'] }}>{Math.round(diskPct)}%</Text>
-                    <Text style={{ color: t.dark ? t.textMuted : '#FFFFFF88', fontSize: 12 }}>{formatBytes((m.diskTotalKb - m.diskUsedKb) * 1024, 0)} free</Text>
+                  <Text style={{ color: t.dark ? t.textMuted : t.boardMuted, ...type.silk, fontFamily: t.mono }}>STORAGE</Text>
+                  <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginTop: 2 }}>
+                    <Text style={{ color: t.dark ? t.text : '#fff', ...type.metric }}>{Math.round(diskPct)}%</Text>
+                    <Text style={{ color: t.dark ? t.textMuted : t.boardMuted, fontSize: 12 }}>{formatBytes((m.diskTotalKb - m.diskUsedKb) * 1024, 0)} free</Text>
                   </Row>
                   <View style={{ marginTop: 10 }}>
                     <DotProgress value={diskPct} count={16} size={6} color={diskPct > 90 ? t.danger : t.success} onBoard />
@@ -260,16 +260,16 @@ export default function Dashboard() {
             </Row>
 
             {/* CPU activity */}
-            <View style={[{ marginTop: spacing.lg, borderRadius: radius.lg, backgroundColor: t.surface, padding: spacing.lg }, !t.dark && t.shadowSoft]}>
+            <View style={[{ marginTop: spacing.lg, borderRadius: radius.lg, backgroundColor: t.surface, padding: spacing.lg }, t.outline]}>
               <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: spacing.lg }}>
                 <View>
-                  <Text style={{ color: t.textMuted, fontSize: 12 }}>CPU activity</Text>
-                  <Text style={{ color: t.text, fontSize: 22, fontWeight: '600', letterSpacing: -0.6, marginTop: 2, fontVariant: ['tabular-nums'] }}>
+                  <Text style={{ color: t.textMuted, ...type.silk, fontFamily: t.mono }}>CPU ACTIVITY</Text>
+                  <Text style={{ color: t.text, ...type.metric, marginTop: 2 }}>
                     {Math.round(current.cpu)}
                     <Text style={{ color: t.textMuted }}>%</Text>
                   </Text>
                 </View>
-                <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: t.bg }}>
+                <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.sm, backgroundColor: t.bg }}>
                   <Text style={{ color: t.text, fontSize: 12, fontWeight: '500' }}>
                     ↓ {formatBytes(last?.rxRate ?? 0, 0)}/s · ↑ {formatBytes(last?.txRate ?? 0, 0)}/s
                   </Text>
@@ -302,9 +302,9 @@ export default function Dashboard() {
 
         {/* System sheet */}
         {m && info.data && (
-          <View style={{ marginTop: spacing.xl, borderRadius: radius.xl, backgroundColor: '#19191A', padding: spacing.lg }}>
+          <View style={{ marginTop: spacing.xl, borderRadius: radius.xl, backgroundColor: t.board, padding: spacing.lg }}>
             <Row style={{ justifyContent: 'space-between' }}>
-              <Text style={{ color: '#F7F6F2', fontSize: 22, fontWeight: '600', letterSpacing: -0.6 }}>
+              <Text style={{ color: t.boardText, ...type.headline }}>
                 System <Text style={{ color: '#A6A5A1' }}>health</Text>
               </Text>
               <Text style={{ color: '#A6A5A1', fontSize: 11, fontFamily: t.mono }}>{info.data.hostname}</Text>
@@ -317,7 +317,7 @@ export default function Dashboard() {
             </View>
             <View style={{ marginTop: spacing.lg, flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               {[info.data.model.replace(/ Rev [\d.]+$/, ''), info.data.os.replace(/^Debian GNU\/Linux/, 'Debian'), `kernel ${info.data.kernel.split('-')[0]}`, `${m.processes} processes`].map((x) => (
-                <View key={x} style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: '#FFFFFF12' }}>
+                <View key={x} style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.sm, backgroundColor: '#FFFFFF12' }}>
                   <Text style={{ color: '#D2D1CD', fontSize: 12 }}>{x}</Text>
                 </View>
               ))}
@@ -357,9 +357,9 @@ function HealthBar({ label, value, detail }: { label: string; value: number; det
 function Pill({ icon, label, led }: { icon?: IconName; label: string; led?: string }) {
   const t = useTheme();
   return (
-    <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: t.surface }, !t.dark && t.shadowSoft]}>
+    <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.sm, backgroundColor: t.surface }, t.outline]}>
       {led ? <Led color={led} size={6} /> : icon ? <Ionicons name={icon} size={13} color={t.text} /> : null}
-      <Text style={{ color: t.text, fontSize: 12, fontWeight: '500' }}>{label}</Text>
+      <Text style={{ color: t.text, fontSize: 12, fontFamily: t.mono }}>{label}</Text>
     </View>
   );
 }
