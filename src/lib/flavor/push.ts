@@ -23,7 +23,7 @@ async function ensureChannel(N: NotificationsModule) {
     name: 'Device alerts',
     description: 'High temperature, CPU, memory or disk alerts from your Raspberry Pis',
     importance: N.AndroidImportance.HIGH,
-    lightColor: '#C51A4A',
+    lightColor: '#D71920',
     vibrationPattern: [0, 250, 150, 250],
   });
 }

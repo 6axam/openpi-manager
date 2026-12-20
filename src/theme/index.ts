@@ -2,11 +2,7 @@ import { Platform, useColorScheme, ViewStyle } from 'react-native';
 
 import { useAppStore } from '../lib/store/appStore';
 
-/**
- * "Board" design language: a calm light-grey canvas with soft raised tiles,
- * dark PCB-green hero cards with vias and gold pins, LED-green accents,
- * dot-matrix data and two-tone headings.
- */
+/** Warm paper, graphite surfaces and a small red accent. */
 export interface Theme {
   dark: boolean;
   /** Canvas behind everything */
@@ -21,7 +17,7 @@ export interface Theme {
   /** Second line of two-tone headings, decimals, secondary labels */
   textMuted: string;
   textFaint: string;
-  /** LED green — the single accent */
+  accent: string;
   primary: string;
   primaryPressed: string;
   primaryText: string;
@@ -48,39 +44,40 @@ const mono = Platform.select({ ios: 'Menlo', android: 'monospace', default: 'mon
 
 export const lightTheme: Theme = {
   dark: false,
-  bg: '#ECEDE9',
-  surface: '#F9F9F7',
-  surfaceAlt: '#E3E5E0',
-  border: '#DADCD6',
-  borderStrong: '#A9ADA5',
-  text: '#0E100E',
-  textMuted: '#9A9E97',
-  textFaint: '#B7BBB3',
-  primary: '#22B35E',
-  primaryPressed: '#1C9A50',
+  bg: '#F3F2EE',
+  surface: '#FFFEFB',
+  surfaceAlt: '#E8E7E3',
+  border: '#DAD9D5',
+  borderStrong: '#A5A4A0',
+  text: '#191919',
+  textMuted: '#666563',
+  textFaint: '#797875',
+  accent: '#D71920',
+  primary: '#303030',
+  primaryPressed: '#484848',
   primaryText: '#FFFFFF',
-  ink: '#0E100E',
+  ink: '#191919',
   inkText: '#FFFFFF',
-  board: '#0F3B2B',
-  boardHi: '#145039',
-  boardText: '#F3F7F2',
-  boardMuted: '#8FB5A3',
-  via: '#2C6A50',
-  gold: '#D9B44A',
-  success: '#22B35E',
-  warning: '#E08A1E',
-  danger: '#E5484D',
-  info: '#3E8EDE',
+  board: '#212122',
+  boardHi: '#303031',
+  boardText: '#F8F7F3',
+  boardMuted: '#BDBCB8',
+  via: '#49494A',
+  gold: '#D3D2CD',
+  success: '#218253',
+  warning: '#B56709',
+  danger: '#C9252D',
+  info: '#326BA1',
   mono,
   shadow: {
-    shadowColor: '#2B3328',
+    shadowColor: '#171717',
     shadowOpacity: 0.1,
     shadowRadius: 18,
     shadowOffset: { width: 0, height: 8 },
     elevation: 3,
   },
   shadowSoft: {
-    shadowColor: '#2B3328',
+    shadowColor: '#171717',
     shadowOpacity: 0.08,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 },
@@ -91,21 +88,27 @@ export const lightTheme: Theme = {
 export const darkTheme: Theme = {
   ...lightTheme,
   dark: true,
-  bg: '#0A0D0B',
-  surface: '#141915',
-  surfaceAlt: '#1D241F',
-  border: '#26302A',
-  borderStrong: '#3D4A41',
-  text: '#F1F4F0',
-  textMuted: '#7D8A80',
-  textFaint: '#56625A',
-  primary: '#34D27A',
-  primaryPressed: '#22B35E',
-  ink: '#F1F4F0',
-  inkText: '#0A0D0B',
-  board: '#0E3427',
-  boardHi: '#13452F',
-  via: '#245A43',
+  bg: '#101011',
+  surface: '#1C1C1D',
+  surfaceAlt: '#29292A',
+  border: '#363637',
+  borderStrong: '#5F5F60',
+  text: '#F5F4F0',
+  textMuted: '#B5B4B0',
+  textFaint: '#92918D',
+  accent: '#FF5156',
+  primaryText: '#141415',
+  success: '#59C88A',
+  warning: '#F2AE52',
+  danger: '#FF6469',
+  info: '#81B8E8',
+  primary: '#E4E3DF',
+  primaryPressed: '#C1C0BC',
+  ink: '#F5F4F0',
+  inkText: '#141415',
+  board: '#242425',
+  boardHi: '#323233',
+  via: '#484849',
   shadow: { shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
   shadowSoft: { shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 1 },
 };

@@ -34,12 +34,12 @@ import { spacing, useTheme } from '../../../theme';
 const TEXT_EXT = /\.(txt|md|py|js|ts|json|ya?ml|toml|ini|conf|cfg|sh|bash|zsh|env|service|timer|log|csv|xml|html?|css|c|h|cpp|rs|go|java|rb|php|lua|sql|properties|list|rules)$/i;
 const ARCHIVE = /\.(zip|tar|tar\.gz|tgz|tar\.xz|tar\.bz2)$/i;
 
-function iconFor(e: FileEntry): { icon: IconName; color: string } {
-  if (e.isDirLike) return { icon: e.type === 'link' ? 'folder-open-outline' : 'folder', color: '#2F81F7' };
-  if (ARCHIVE.test(e.name)) return { icon: 'archive-outline', color: '#D29922' };
-  if (/\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(e.name)) return { icon: 'image-outline', color: '#A371F7' };
-  if (/\.(py|js|ts|sh|c|cpp|rs|go)$/i.test(e.name)) return { icon: 'code-slash-outline', color: '#3FB950' };
-  return { icon: 'document-text-outline', color: '#8B949E' };
+function iconFor(e: FileEntry, t: ReturnType<typeof useTheme>): { icon: IconName; color: string } {
+  if (e.isDirLike) return { icon: e.type === 'link' ? 'folder-open-outline' : 'folder', color: t.text };
+  if (ARCHIVE.test(e.name)) return { icon: 'archive-outline', color: t.textMuted };
+  if (/\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(e.name)) return { icon: 'image-outline', color: t.textMuted };
+  if (/\.(py|js|ts|sh|c|cpp|rs|go)$/i.test(e.name)) return { icon: 'code-slash-outline', color: t.primary };
+  return { icon: 'document-text-outline', color: t.textFaint };
 }
 
 function modeString(mode: string, isDir: boolean) {
@@ -351,7 +351,7 @@ export default function FilesScreen() {
           }
           ListEmptyComponent={<EmptyState icon="folder-open-outline" title={searchResults ? 'No matches' : 'Empty folder'} />}
           renderItem={({ item }) => {
-            const ic = iconFor(item);
+            const ic = iconFor(item, t);
             return (
               <Pressable
                 onPress={() => openEntry(item)}

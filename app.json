@@ -18,7 +18,7 @@
     "android": {
       "package": "me.gd03.openpimanager",
       "adaptiveIcon": {
-        "backgroundColor": "#F1F4F7",
+        "backgroundColor": "#F3F2EE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -43,10 +43,10 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain",
-          "backgroundColor": "#ECEDE9",
+          "backgroundColor": "#F3F2EE",
           "dark": {
             "image": "./assets/splash-icon.png",
-            "backgroundColor": "#0A0D0B"
+            "backgroundColor": "#101011"
           }
         }
       ],
@@ -75,6 +75,6 @@
     "experiments": {
       "typedRoutes": true
     },
-    "backgroundColor": "#ECEDE9"
+    "backgroundColor": "#F3F2EE"
   }
 }

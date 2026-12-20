@@ -111,10 +111,10 @@ export default function RootLayout() {
               name="device/[deviceId]/terminal"
               options={({ navigation }) => ({
                 title: 'Terminal',
-                headerStyle: { backgroundColor: '#0d1117' },
-                headerTintColor: '#e6edf3',
-                headerTitleStyle: { color: '#e6edf3', fontFamily: FONT.semibold, fontSize: 16 },
-                headerLeft: () => <IconButton icon="chevron-back" size={20} color="#e6edf3" onPress={() => navigation.goBack()} accessibilityLabel="Back" />,
+                headerStyle: { backgroundColor: '#101011' },
+                headerTintColor: '#EDECE8',
+                headerTitleStyle: { color: '#EDECE8', fontFamily: FONT.semibold, fontSize: 16 },
+                headerLeft: () => <IconButton icon="chevron-back" size={20} color="#EDECE8" onPress={() => navigation.goBack()} accessibilityLabel="Back" />,
               })}
             />
           </Stack>

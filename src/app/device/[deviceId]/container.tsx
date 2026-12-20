@@ -141,7 +141,7 @@ function MonitorTab({ cid, running, memLimit }: { cid: string; running: boolean;
         <>
           <Card>
             <MetricChart label="CPU (100% = one core)" value={s.cpu} data={hist.cpu} color={t.primary} min={0} max={Math.max(100, ...hist.cpu)} />
-            <MetricChart label="Memory" value={`${formatBytes(s.memBytes)} · ${s.memPerc}`} data={hist.mem} color={t.info} min={0} />
+            <MetricChart label="Memory" value={`${formatBytes(s.memBytes)} · ${s.memPerc}`} data={hist.mem} color={t.textMuted} min={0} />
             {s.memLimitBytes > 0 && (
               <View style={{ marginBottom: 12 }}>
                 <Bar value={(s.memBytes / s.memLimitBytes) * 100} />
@@ -150,8 +150,8 @@ function MonitorTab({ cid, running, memLimit }: { cid: string; running: boolean;
                 </Muted>
               </View>
             )}
-            <MetricChart label="Network ↓" value={`${formatBytes(rates.rx)}/s`} data={hist.rx} color={t.success} min={0} height={32} />
-            <MetricChart label="Network ↑" value={`${formatBytes(rates.tx)}/s`} data={hist.tx} color={t.warning} min={0} height={32} />
+            <MetricChart label="Network ↓" value={`${formatBytes(rates.rx)}/s`} data={hist.rx} color={t.ink} min={0} height={32} />
+            <MetricChart label="Network ↑" value={`${formatBytes(rates.tx)}/s`} data={hist.tx} color={t.textMuted} min={0} height={32} />
           </Card>
           <SectionLabel>Totals</SectionLabel>
           <Card>

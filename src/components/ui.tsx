@@ -481,7 +481,7 @@ export function SwitchRow({ title, subtitle, value, onValueChange, disabled }: {
           disabled={disabled}
           onValueChange={onValueChange}
           trackColor={{ true: t.primary, false: t.surfaceAlt }}
-          thumbColor="#fff"
+          thumbColor={t.primaryText}
           ios_backgroundColor={t.surfaceAlt}
         />
       }
@@ -557,10 +557,10 @@ export function InfoBanner({ children, color, icon = 'information-circle' }: { c
 
 export function OutputBox({ text, maxHeight, style }: { text: string; maxHeight?: number; style?: StyleProp<ViewStyle> }) {
   return (
-    <View style={[styles.output, { backgroundColor: '#0C1511' }, maxHeight ? { maxHeight } : null, style]}>
+    <View style={[styles.output, { backgroundColor: '#131314' }, maxHeight ? { maxHeight } : null, style]}>
       <ScrollView nestedScrollEnabled>
         <ScrollView horizontal nestedScrollEnabled>
-          <Mono style={{ color: '#D7E8DD' }}>{text || ' '}</Mono>
+          <Mono style={{ color: '#EAE9E5' }}>{text || ' '}</Mono>
         </ScrollView>
       </ScrollView>
     </View>

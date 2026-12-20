@@ -8,7 +8,7 @@ import { secrets } from './secrets';
 
 export const newId = () => Crypto.randomUUID();
 
-export const DEVICE_COLORS = ['#C51A4A', '#2F81F7', '#3FB950', '#D29922', '#A371F7', '#F778BA', '#39C5CF', '#F0883E'];
+export const DEVICE_COLORS = ['#D71920', '#373738', '#535354', '#707071', '#8C8C8C', '#A9A8A5', '#C5C4C0', '#E0DFDA'];
 
 export const DEFAULT_SNIPPETS: Snippet[] = [
   { id: 'builtin-temp', name: 'CPU temperature', command: 'vcgencmd measure_temp', sudo: false, deviceId: null },
@@ -40,7 +40,7 @@ export const DEMO_DEVICE: Device = {
   username: 'pi',
   authMethod: 'password',
   sudoWithPassword: false,
-  color: '#C51A4A',
+  color: '#D71920',
   createdAt: 0,
   demo: true,
 };
@@ -112,10 +112,10 @@ export const useAppStore = create<AppState>()(
       },
       addDemoFleet() {
         const fleet: Device[] = [
-          { ...DEMO_DEVICE, id: 'demo-ha', name: 'Home Lab', host: 'homelab.local', color: '#22B35E', lastModel: 'Raspberry Pi 5 Model B Rev 1.0' },
-          { ...DEMO_DEVICE, id: 'demo-dns', name: 'Pi-hole', host: 'pihole.local', color: '#2F81F7', lastModel: 'Raspberry Pi 4 Model B Rev 1.5' },
-          { ...DEMO_DEVICE, id: 'demo-cam', name: 'Bird Cam', host: 'birdcam.local', color: '#D29922', lastModel: 'Raspberry Pi Zero 2 W Rev 1.0' },
-          { ...DEMO_DEVICE, id: 'demo-desk', name: 'Desk 400', host: 'desk-400.local', color: '#A371F7', lastModel: 'Raspberry Pi 400 Rev 1.1' },
+          { ...DEMO_DEVICE, id: 'demo-ha', name: 'Home Lab', host: 'homelab.local', color: '#535354', lastModel: 'Raspberry Pi 5 Model B Rev 1.0' },
+          { ...DEMO_DEVICE, id: 'demo-dns', name: 'Pi-hole', host: 'pihole.local', color: '#373738', lastModel: 'Raspberry Pi 4 Model B Rev 1.5' },
+          { ...DEMO_DEVICE, id: 'demo-cam', name: 'Bird Cam', host: 'birdcam.local', color: '#707071', lastModel: 'Raspberry Pi Zero 2 W Rev 1.0' },
+          { ...DEMO_DEVICE, id: 'demo-desk', name: 'Desk 400', host: 'desk-400.local', color: '#8C8C8C', lastModel: 'Raspberry Pi 400 Rev 1.1' },
         ].map((d) => ({ ...d, createdAt: Date.now(), lastSeenAt: Date.now() }));
         const existing = new Set(get().devices.map((d) => d.id));
         set({ devices: [...get().devices, ...fleet.filter((d) => !existing.has(d.id))] });

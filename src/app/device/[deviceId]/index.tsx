@@ -166,7 +166,7 @@ export default function Dashboard() {
       <Screen refreshing={info.refreshing || metrics.refreshing} onRefresh={refresh}>
         <TwoTone first={h1} second={h2} />
         <Row style={{ flexWrap: 'wrap', marginTop: spacing.md, marginBottom: spacing.lg }} gap={8}>
-          <Pill led={online ? t.primary : status === 'connecting' ? t.warning : t.danger} label={online ? 'Online' : status === 'connecting' ? 'Connecting' : 'Offline'} />
+          <Pill led={online ? t.success : status === 'connecting' ? t.warning : t.danger} label={online ? 'Online' : status === 'connecting' ? 'Connecting' : 'Offline'} />
           {m && <Pill icon="time-outline" label={`up ${formatDuration(m.uptimeSec)}`} />}
           {m?.ips[0] && <Pill icon="globe-outline" label={m.ips[0]} />}
         </Row>
@@ -188,13 +188,13 @@ export default function Dashboard() {
 
         {/* Hero PCB */}
         <BoardCard onPress={() => openTool('processes')}>
-          <SilkChip label="SoC temperature" led={tempNow === null ? t.boardMuted : tempNow >= 75 ? t.danger : t.primary} />
+          <SilkChip label="SoC temperature" led={tempNow === null ? t.boardMuted : tempNow >= 75 ? t.danger : t.success} />
           <View style={{ marginTop: 18 }}>
             <BigNumber value={tempNow === null ? null : toUnit(tempNow)} unit={f ? '°F' : '°C'} size={54} color={t.boardText} mutedColor={t.boardMuted} />
           </View>
           <Row style={{ marginTop: 8 }} gap={8}>
             {tempDelta !== null && (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: tempDelta > 0.5 ? '#E5484D33' : '#22B35E33' }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: tempDelta > 0.5 ? '#FF646933' : '#59C88A33' }}>
                 <Ionicons name={tempDelta > 0 ? 'trending-up' : 'trending-down'} size={13} color={tempDelta > 0.5 ? '#FF8A8D' : '#6BE39A'} />
                 <Text style={{ color: tempDelta > 0.5 ? '#FF8A8D' : '#6BE39A', fontSize: 12, fontWeight: '600' }}>
                   {tempDelta > 0 ? '+' : ''}
@@ -209,7 +209,7 @@ export default function Dashboard() {
               {soc} · {info.data?.cores ?? '–'} CORES{m?.cpuFreqMhz ? ` · ${(m.cpuFreqMhz / 1000).toFixed(1)} GHZ` : ''}
             </Text>
             <Row gap={6}>
-              <Led color={online ? t.primary : t.boardMuted} size={6} />
+              <Led color={online ? t.success : t.boardMuted} size={6} />
               <Text style={{ color: t.boardText, fontSize: 11, fontFamily: t.mono, letterSpacing: 1.2 }}>{online ? 'LIVE' : 'IDLE'}</Text>
             </Row>
           </Row>
@@ -253,7 +253,7 @@ export default function Dashboard() {
                     <Text style={{ color: t.dark ? t.textMuted : '#FFFFFF88', fontSize: 12 }}>{formatBytes((m.diskTotalKb - m.diskUsedKb) * 1024, 0)} free</Text>
                   </Row>
                   <View style={{ marginTop: 10 }}>
-                    <DotProgress value={diskPct} count={16} size={6} color={diskPct > 90 ? t.danger : t.primary} onBoard />
+                    <DotProgress value={diskPct} count={16} size={6} color={diskPct > 90 ? t.danger : t.success} onBoard />
                   </View>
                 </Pressable>
               </View>
@@ -302,12 +302,12 @@ export default function Dashboard() {
 
         {/* System sheet */}
         {m && info.data && (
-          <View style={{ marginTop: spacing.xl, borderRadius: radius.xl, backgroundColor: '#101411', padding: spacing.lg }}>
+          <View style={{ marginTop: spacing.xl, borderRadius: radius.xl, backgroundColor: '#19191A', padding: spacing.lg }}>
             <Row style={{ justifyContent: 'space-between' }}>
-              <Text style={{ color: '#F3F7F2', fontSize: 22, fontWeight: '600', letterSpacing: -0.6 }}>
-                System <Text style={{ color: '#6E7B72' }}>health</Text>
+              <Text style={{ color: '#F7F6F2', fontSize: 22, fontWeight: '600', letterSpacing: -0.6 }}>
+                System <Text style={{ color: '#A6A5A1' }}>health</Text>
               </Text>
-              <Text style={{ color: '#6E7B72', fontSize: 11, fontFamily: t.mono }}>{info.data.hostname}</Text>
+              <Text style={{ color: '#A6A5A1', fontSize: 11, fontFamily: t.mono }}>{info.data.hostname}</Text>
             </Row>
             <View style={{ marginTop: spacing.lg, gap: spacing.lg }}>
               <HealthBar label="Memory" value={memPct} detail={`${formatBytes(memUsedKb * 1024)} / ${formatBytes(m.memTotalKb * 1024, 0)}`} />
@@ -318,7 +318,7 @@ export default function Dashboard() {
             <View style={{ marginTop: spacing.lg, flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               {[info.data.model.replace(/ Rev [\d.]+$/, ''), info.data.os.replace(/^Debian GNU\/Linux/, 'Debian'), `kernel ${info.data.kernel.split('-')[0]}`, `${m.processes} processes`].map((x) => (
                 <View key={x} style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: '#FFFFFF12' }}>
-                  <Text style={{ color: '#C9D5CC', fontSize: 12 }}>{x}</Text>
+                  <Text style={{ color: '#D2D1CD', fontSize: 12 }}>{x}</Text>
                 </View>
               ))}
             </View>
@@ -337,14 +337,14 @@ export default function Dashboard() {
 
 function HealthBar({ label, value, detail }: { label: string; value: number; detail: string }) {
   const pct = Math.max(0, Math.min(100, value));
-  const color = pct > 85 ? '#E5484D' : pct > 70 ? '#E08A1E' : '#34D27A';
+  const color = pct > 85 ? '#FF6469' : pct > 70 ? '#F2AE52' : '#59C88A';
   return (
     <View>
       <Row style={{ justifyContent: 'space-between' }}>
-        <Text style={{ color: '#E7EEE8', fontSize: 14, fontWeight: '500' }}>{label}</Text>
-        <Text style={{ color: '#E7EEE8', fontSize: 13, fontVariant: ['tabular-nums'] }}>
+        <Text style={{ color: '#ECEBE7', fontSize: 14, fontWeight: '500' }}>{label}</Text>
+        <Text style={{ color: '#ECEBE7', fontSize: 13, fontVariant: ['tabular-nums'] }}>
           {detail.split(' / ')[0]}
-          {detail.includes(' / ') && <Text style={{ color: '#6E7B72' }}> / {detail.split(' / ')[1]}</Text>}
+          {detail.includes(' / ') && <Text style={{ color: '#A6A5A1' }}> / {detail.split(' / ')[1]}</Text>}
         </Text>
       </Row>
       <View style={{ height: 4, borderRadius: 2, backgroundColor: '#FFFFFF14', marginTop: 8, overflow: 'hidden' }}>

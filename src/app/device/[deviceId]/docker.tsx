@@ -155,7 +155,7 @@ export default function DockerScreen() {
             <Row>
               <Muted style={{ width: 36, fontSize: 11 }}>MEM</Muted>
               <View style={{ flex: 1 }}>
-                <Bar value={s.memPct} color={t.info} />
+                <Bar value={s.memPct} color={t.textMuted} />
               </View>
               <Text style={{ width: 64, textAlign: 'right', color: t.text, fontSize: 12, fontVariant: ['tabular-nums'] }}>{formatBytes(s.memBytes, 0)}</Text>
             </Row>

@@ -46,7 +46,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     if (googleServicesPlist) ios.googleServicesFile = googleServicesPlist;
 
     plugins.push(
-      ['expo-notifications', { icon: './assets/notification-icon.png', color: '#C51A4A', defaultChannel: 'alerts' }],
+      ['expo-notifications', { icon: './assets/notification-icon.png', color: '#D71920', defaultChannel: 'alerts' }],
       '@react-native-firebase/app',
       '@react-native-firebase/crashlytics'
     );

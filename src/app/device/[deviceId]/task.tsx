@@ -87,11 +87,11 @@ export default function TaskScreen() {
       </View>
       <ScrollView
         ref={scroll}
-        style={{ flex: 1, backgroundColor: '#07090C' }}
+        style={{ flex: 1, backgroundColor: '#101011' }}
         contentContainerStyle={{ padding: spacing.md }}
         onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: false })}
       >
-        <Mono style={{ color: '#D6DEE8' }}>{text || (state === 'running' ? 'Starting…' : '')}</Mono>
+        <Mono style={{ color: '#EDECE8' }}>{text || (state === 'running' ? 'Starting…' : '')}</Mono>
       </ScrollView>
       <View style={{ padding: spacing.md, gap: spacing.sm, backgroundColor: t.surface }}>
         {state === 'done' && spec.successHint && <InfoBanner color={t.success}>{spec.successHint}</InfoBanner>}

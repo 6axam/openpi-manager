@@ -38,7 +38,7 @@ export function PinHeader({ pins = 20, rows = 2, size = 6, gap = 4, lit = [] as 
         <View key={r} style={{ flexDirection: 'row', gap }}>
           {Array.from({ length: pins }, (_, i) => {
             const on = lit.includes(r * pins + i);
-            return <View key={i} style={{ width: size, height: size, borderRadius: 1.5, backgroundColor: on ? t.primary : t.gold, opacity: on ? 1 : 0.85 }} />;
+            return <View key={i} style={{ width: size, height: size, borderRadius: 1.5, backgroundColor: on ? t.accent : t.gold, opacity: on ? 1 : 0.85 }} />;
           })}
         </View>
       ))}
@@ -187,7 +187,7 @@ export function DotBars({
                         width: dot,
                         height: dot,
                         borderRadius: dot / 2,
-                        backgroundColor: on ? (isHi ? t.primary : t.ink) : t.surfaceAlt,
+                        backgroundColor: on ? (isHi ? t.accent : t.ink) : t.surfaceAlt,
                       }}
                     />
                   );
@@ -239,7 +239,7 @@ export function TickGauge({ value, size = 120, ticks = 48, children, color }: { 
               y1={cx + r1 * Math.sin(a)}
               x2={cx + rr2 * Math.cos(a)}
               y2={cx + rr2 * Math.sin(a)}
-              stroke={last ? color ?? t.primary : on ? t.ink : t.border}
+              stroke={last ? color ?? t.accent : on ? t.ink : t.border}
               strokeWidth={last ? 3 : 2}
               strokeLinecap="round"
             />
@@ -269,7 +269,7 @@ export function ActionTile({ icon, label, onPress, accent }: { icon: IconName; l
       ]}
     >
       <View style={[{ width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: accent ? t.primary : t.bg }]}>
-        <Ionicons name={icon} size={20} color={accent ? '#fff' : t.text} />
+        <Ionicons name={icon} size={20} color={accent ? t.primaryText : t.text} />
       </View>
       <Text style={{ color: t.text, fontSize: 12, fontWeight: '500' }} numberOfLines={1}>
         {label}
@@ -291,7 +291,7 @@ export function SwipeButton({ label, onConfirm, icon = 'arrow-forward', color, d
   const max = Math.max(0, width - KNOB - PAD * 2);
   const maxRef = useRef(0);
   maxRef.current = max;
-  const knobColor = color ?? t.primary;
+  const knobColor = color ?? t.accent;
 
   const responder = useRef(
     PanResponder.create({

@@ -33,11 +33,11 @@ function timeAgo(ts?: number) {
 /** A tiny PCB with a status LED — the "avatar" of a device. */
 function MiniBoard({ status }: { status: string }) {
   const t = useTheme();
-  const led = status === 'connected' ? t.primary : status === 'connecting' ? t.warning : status === 'error' ? t.danger : t.boardMuted;
+  const led = status === 'connected' ? t.success : status === 'connecting' ? t.warning : status === 'error' ? t.danger : t.boardMuted;
   return (
     <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: t.board, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
       <ViaGrid color={t.via} gap={8} r={1} />
-      <View style={{ width: 20, height: 20, borderRadius: 4, backgroundColor: '#1D2B24', borderWidth: 1, borderColor: '#3B5A4B' }} />
+      <View style={{ width: 20, height: 20, borderRadius: 4, backgroundColor: '#313132', borderWidth: 1, borderColor: '#656566' }} />
       <View style={{ position: 'absolute', top: 6, right: 6 }}>
         <Led color={led} size={6} />
       </View>
@@ -53,7 +53,7 @@ function DeviceRow({ device, index, count }: { device: Device; index: number; co
   const status = useConnStore((s) => s.status[device.id] ?? 'idle');
   const error = useConnStore((s) => s.errors[device.id]);
   const { removeDevice, moveDevice } = useAppStore.getState();
-  const statusColor = status === 'connected' ? t.primary : status === 'connecting' ? t.warning : status === 'error' ? t.danger : t.textMuted;
+  const statusColor = status === 'connected' ? t.success : status === 'connecting' ? t.warning : status === 'error' ? t.danger : t.textMuted;
   const statusLabel = status === 'connected' ? 'Online' : status === 'connecting' ? 'Connecting' : status === 'error' ? 'Unreachable' : 'Idle';
 
   const menu = () =>
@@ -147,7 +147,7 @@ export default function DevicesScreen() {
         <Row style={{ justifyContent: 'space-between', marginBottom: spacing.lg }}>
           <Row gap={12}>
             <View style={[{ width: 46, height: 46, borderRadius: 23, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' }, t.shadowSoft]}>
-              <Image source={BERRY} style={{ width: 28, height: 28 }} resizeMode="contain" />
+              <Image source={BERRY} style={{ width: 28, height: 28, tintColor: t.accent }} resizeMode="contain" />
             </View>
             <View>
               <Text style={{ color: t.textMuted, fontSize: 13 }}>{greeting()}</Text>
@@ -162,7 +162,7 @@ export default function DevicesScreen() {
 
         {/* Hero board */}
         <BoardCard style={{ minHeight: 200 }}>
-          <SilkChip label={devices.length ? `Fleet · ${devices.length} board${devices.length === 1 ? '' : 's'}` : 'No boards yet'} led={online ? t.primary : t.boardMuted} />
+          <SilkChip label={devices.length ? `Fleet · ${devices.length} board${devices.length === 1 ? '' : 's'}` : 'No boards yet'} led={online ? t.success : t.boardMuted} />
           {devices.length ? (
             <>
               <Text style={{ color: t.boardText, fontSize: 52, lineHeight: 58, fontWeight: '600', letterSpacing: -2, marginTop: 18, fontVariant: ['tabular-nums'] }}>
@@ -174,7 +174,7 @@ export default function DevicesScreen() {
                 {devices.map((d) => {
                   const st = statuses[d.id];
                   return (
-                    <View key={d.id} style={{ width: 14, height: 14, borderRadius: 4, backgroundColor: st === 'connected' ? t.primary : st === 'error' ? t.danger : st === 'connecting' ? t.warning : '#FFFFFF22' }} />
+                    <View key={d.id} style={{ width: 14, height: 14, borderRadius: 4, backgroundColor: st === 'connected' ? t.success : st === 'error' ? t.danger : st === 'connecting' ? t.warning : '#FFFFFF22' }} />
                   );
                 })}
               </Row>
@@ -192,7 +192,7 @@ export default function DevicesScreen() {
             <Text style={{ color: t.boardMuted, fontSize: 11, fontFamily: t.mono, letterSpacing: 1 }}>{devices.length ? `CHECKED ${new Date(checkedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'GPIO 40 · SSH 22'}</Text>
             <Pressable
               onPress={() => router.push('/device-form')}
-              style={({ pressed }) => [{ width: 52, height: 52, borderRadius: 26, backgroundColor: t.primary, alignItems: 'center', justifyContent: 'center' }, pressed && { transform: [{ scale: 0.94 }] }]}
+              style={({ pressed }) => [{ width: 52, height: 52, borderRadius: 26, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' }, pressed && { transform: [{ scale: 0.94 }] }]}
               accessibilityLabel="Add board"
             >
               <Ionicons name="add" size={26} color="#fff" />

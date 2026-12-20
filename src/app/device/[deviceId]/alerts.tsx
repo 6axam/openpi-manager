@@ -185,12 +185,12 @@ export default function AlertsScreen() {
             <ListItem
               key={r.id}
               icon={firingIds.has(r.id) ? 'flame' : 'pulse'}
-              iconColor={firingIds.has(r.id) ? t.danger : r.enabled ? t.primary : t.textFaint}
+              iconColor={firingIds.has(r.id) ? t.danger : r.enabled ? t.success : t.textFaint}
               title={r.name}
               subtitle={`${m.label} ${r.op} ${r.threshold}${m.unit}${r.forMinutes ? ` for ${r.forMinutes} min` : ''}${current ? ` · now ${current}${m.unit}` : ''}`}
               onPress={() => setEditingRule(r)}
               onLongPress={() => ruleMenu(r)}
-              right={<Switch value={r.enabled} onValueChange={(v) => update({ rules: draft.rules.map((x) => (x.id === r.id ? { ...x, enabled: v } : x)) })} trackColor={{ true: t.primary, false: t.border }} thumbColor="#fff" />}
+              right={<Switch value={r.enabled} onValueChange={(v) => update({ rules: draft.rules.map((x) => (x.id === r.id ? { ...x, enabled: v } : x)) })} trackColor={{ true: t.success, false: t.border }} thumbColor={t.primaryText} />}
             />
           );
         })}
@@ -307,12 +307,12 @@ function ChannelHeader({ icon, title, subtitle, enabled, onToggle }: { icon: Rea
   const t = useTheme();
   return (
     <Row>
-      <Ionicons name={icon} size={22} color={enabled ? t.primary : t.textFaint} />
+      <Ionicons name={icon} size={22} color={enabled ? t.success : t.textFaint} />
       <View style={{ flex: 1 }}>
         <Body style={{ fontWeight: '600' }}>{title}</Body>
         <Muted style={{ fontSize: 12 }}>{subtitle}</Muted>
       </View>
-      <Switch value={enabled} onValueChange={onToggle} trackColor={{ true: t.primary, false: t.border }} thumbColor="#fff" />
+      <Switch value={enabled} onValueChange={onToggle} trackColor={{ true: t.success, false: t.border }} thumbColor={t.primaryText} />
     </Row>
   );
 }
@@ -337,7 +337,7 @@ function RuleEditor({ rule, onCancel, onSave }: { rule: AlertRule; onCancel: () 
             }}
             style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: r.metric === k ? t.primary : t.surfaceAlt }}
           >
-            <Text style={{ color: r.metric === k ? '#fff' : t.text, fontSize: 13 }}>{METRICS[k].label}</Text>
+            <Text style={{ color: r.metric === k ? t.primaryText : t.text, fontSize: 13 }}>{METRICS[k].label}</Text>
           </Pressable>
         ))}
       </View>

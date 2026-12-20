@@ -122,9 +122,9 @@ export function DialogHost() {
         {toasts.map((x) => (
           <View
             key={x.id}
-            style={[styles.toast, t.shadow, { backgroundColor: x.kind === 'error' ? t.danger : t.dark ? '#2C2C31' : '#222222' }]}
+            style={[styles.toast, t.shadow, { backgroundColor: x.kind === 'error' ? t.danger : t.dark ? '#303031' : '#222222' }]}
           >
-            <Ionicons name={x.kind === 'error' ? 'alert-circle' : x.kind === 'success' ? 'checkmark-circle' : 'information-circle'} size={18} color={x.kind === 'success' ? '#4ADE80' : '#fff'} />
+            <Ionicons name={x.kind === 'error' ? 'alert-circle' : x.kind === 'success' ? 'checkmark-circle' : 'information-circle'} size={18} color={x.kind === 'success' ? '#59C88A' : '#fff'} />
             <Text style={{ color: '#fff', flexShrink: 1, fontSize: 14 }}>{x.message}</Text>
           </View>
         ))}

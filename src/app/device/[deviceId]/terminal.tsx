@@ -15,7 +15,7 @@ import { TERMINAL_HTML } from '../../../lib/terminal/terminalHtml.generated';
 import type { ShellSession } from '../../../lib/ssh/transport';
 import { useAppStore } from '../../../lib/store/appStore';
 
-const BG = '#0d1117';
+const BG = '#101011';
 
 type Key = { label: string; seq?: string; mod?: 'ctrl' | 'alt' };
 const KEYS: Key[] = [
@@ -241,11 +241,11 @@ export default function TerminalScreen() {
           title: device?.name ?? 'Terminal',
           headerRight: () => (
             <Row gap={0}>
-              <IconButton icon="remove" color="#e6edf3" onPress={() => updateSettings({ terminalFontSize: Math.max(8, fontSize - 1) })} accessibilityLabel="Smaller text" />
-              <IconButton icon="add" color="#e6edf3" onPress={() => updateSettings({ terminalFontSize: Math.min(24, fontSize + 1) })} accessibilityLabel="Larger text" />
+              <IconButton icon="remove" color="#EDECE8" onPress={() => updateSettings({ terminalFontSize: Math.max(8, fontSize - 1) })} accessibilityLabel="Smaller text" />
+              <IconButton icon="add" color="#EDECE8" onPress={() => updateSettings({ terminalFontSize: Math.min(24, fontSize + 1) })} accessibilityLabel="Larger text" />
               <IconButton
                 icon="ellipsis-vertical"
-                color="#e6edf3"
+                color="#EDECE8"
                 onPress={() =>
                   actionSheet([
                     { label: 'Paste', icon: 'clipboard-outline', onPress: paste },
@@ -295,20 +295,20 @@ export default function TerminalScreen() {
         />
         {state === 'closed' && (
           <View style={styles.overlay}>
-            <Text style={{ color: '#e6edf3', marginBottom: 12 }}>Session closed</Text>
+            <Text style={{ color: '#EDECE8', marginBottom: 12 }}>Session closed</Text>
             <Button title="Reconnect" icon="refresh" onPress={open} />
           </View>
         )}
       </View>
       <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 6) }]}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="always" contentContainerStyle={{ paddingHorizontal: 6, gap: 6 }}>
-          <Pressable onPress={showSnippets} style={[styles.key, { backgroundColor: '#3a1d2a' }]}>
-            <Text style={[styles.keyText, { color: '#ff7aa2' }]}>⚡</Text>
+          <Pressable onPress={showSnippets} style={[styles.key, { backgroundColor: '#383839' }]}>
+            <Text style={[styles.keyText, { color: '#FF6469' }]}>⚡</Text>
           </Pressable>
           {KEYS.map((k) => {
             const active = (k.mod === 'ctrl' && mods.ctrl) || (k.mod === 'alt' && mods.alt);
             return (
-              <Pressable key={k.label} onPress={() => pressKey(k)} style={({ pressed }) => [styles.key, (pressed || active) && { backgroundColor: '#C51A4A' }]}>
+              <Pressable key={k.label} onPress={() => pressKey(k)} style={({ pressed }) => [styles.key, (pressed || active) && { backgroundColor: '#C9252D' }]}>
                 <Text style={styles.keyText}>{k.label}</Text>
               </Pressable>
             );
@@ -320,9 +320,9 @@ export default function TerminalScreen() {
 }
 
 const styles = StyleSheet.create({
-  bar: { backgroundColor: '#161b22', paddingTop: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#30363d' },
-  key: { minWidth: 42, height: 36, paddingHorizontal: 10, borderRadius: 8, backgroundColor: '#21262d', alignItems: 'center', justifyContent: 'center' },
-  keyText: { color: '#e6edf3', fontSize: 14, fontWeight: '600' },
+  bar: { backgroundColor: '#1B1B1C', paddingTop: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#39393A' },
+  key: { minWidth: 42, height: 36, paddingHorizontal: 10, borderRadius: 8, backgroundColor: '#2A2A2B', alignItems: 'center', justifyContent: 'center' },
+  keyText: { color: '#EDECE8', fontSize: 14, fontWeight: '600' },
   hiddenInput: { position: 'absolute', left: 0, bottom: 0, width: 2, height: 2, opacity: 0.01, color: 'transparent' },
-  overlay: { ...StyleSheet.absoluteFill, backgroundColor: '#0d1117cc', alignItems: 'center', justifyContent: 'center' },
+  overlay: { ...StyleSheet.absoluteFill, backgroundColor: '#101011cc', alignItems: 'center', justifyContent: 'center' },
 });

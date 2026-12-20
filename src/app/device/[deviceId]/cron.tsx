@@ -177,7 +177,7 @@ export default function CronScreen() {
                       </Muted>
                     </View>
                     <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                      <Switch value={job.enabled} disabled={saving} onValueChange={(v) => toggle(index, v)} trackColor={{ true: t.primary, false: t.border }} thumbColor="#fff" />
+                      <Switch value={job.enabled} disabled={saving} onValueChange={(v) => toggle(index, v)} trackColor={{ true: t.success, false: t.border }} thumbColor={t.primaryText} />
                       <IconButton icon="ellipsis-horizontal" size={18} color={t.textFaint} onPress={() => jobMenu(job, index)} accessibilityLabel="Job actions" />
                     </View>
                   </Row>
@@ -294,7 +294,7 @@ function JobEditor({
                   onPress={() => set({ schedule: p.schedule })}
                   style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: active ? t.primary : t.surfaceAlt, borderWidth: 0.5, borderColor: t.border }}
                 >
-                  <Text style={{ color: active ? '#fff' : t.text, fontSize: 13 }}>{p.label}</Text>
+                  <Text style={{ color: active ? t.primaryText : t.text, fontSize: 13 }}>{p.label}</Text>
                 </Pressable>
               );
             })}

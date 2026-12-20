@@ -115,7 +115,7 @@ export default function ProcessDetailScreen() {
                 {d.owner.kind === 'service' && (
                   <ListItem
                     icon="cog"
-                    iconColor="#A371F7"
+                    iconColor={t.textMuted}
                     title={`Service: ${d.owner.unit.replace(/\.service$/, '')}`}
                     subtitle="Managed by systemd — open to restart or view logs"
                     chevron
@@ -125,7 +125,7 @@ export default function ProcessDetailScreen() {
                 {d.owner.kind === 'container' && (
                   <ListItem
                     icon="cube"
-                    iconColor="#1D9BF0"
+                    iconColor={t.textMuted}
                     title={`Docker container ${d.owner.id.slice(0, 12)}`}
                     subtitle="Runs inside a container — open the container monitor"
                     chevron
@@ -140,7 +140,7 @@ export default function ProcessDetailScreen() {
           <SectionLabel right={<Muted>{gone ? 'stopped' : `every ${pollMs / 1000}s`}</Muted>}>Live usage</SectionLabel>
           <Card>
             <MetricChart label="CPU (100% = one core)" value={cpu === null ? '…' : `${cpu.toFixed(1)}%`} data={cpuHist} color={t.primary} min={0} max={Math.max(100, ...cpuHist)} />
-            <MetricChart label="Memory (RSS)" value={formatBytes(d.rssKb * 1024)} data={memHist} color={t.info} min={0} />
+            <MetricChart label="Memory (RSS)" value={formatBytes(d.rssKb * 1024)} data={memHist} color={t.textMuted} min={0} />
             {d.memTotalKb > 0 && <Muted style={{ fontSize: 12 }}>{((d.rssKb / d.memTotalKb) * 100).toFixed(1)}% of RAM · virtual {formatBytes(d.vmKb * 1024, 0)} · swap {formatBytes(d.swapKb * 1024, 0)}</Muted>}
           </Card>
 

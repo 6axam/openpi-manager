@@ -23,7 +23,7 @@ const bridge = `
     fontSize: 13,
     scrollback: 5000,
     allowProposedApi: true,
-    theme: { background: '#0d1117', foreground: '#e6edf3', cursor: '#ff4d7e', selectionBackground: '#ff4d7e55' }
+    theme: { background: '#101011', foreground: '#EDECE8', cursor: '#FF5156', selectionBackground: '#FF515655' }
   });
   var fit = new FitAddon.FitAddon();
   term.loadAddon(fit);
@@ -67,7 +67,7 @@ const html = `<!DOCTYPE html>
 <html><head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
 <style>${xtermCss}
-html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: #0d1117; overflow: hidden; }
+html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: #101011; overflow: hidden; }
 #terminal { position: absolute; inset: 4px; }
 </style>
 </head><body><div id="terminal"></div>
